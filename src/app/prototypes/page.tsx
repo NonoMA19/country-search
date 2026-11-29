@@ -10,6 +10,7 @@ const PROTOTYPES = [
   ["destinations", "C. Les destinations", "Les 38 pays en grille, un indicateur par carte, les deux mesures dans l’aperçu."],
   ["resultat", "Aperçu du résultat", "Le Japon pour un profil type, avec les vraies données du dépôt."],
   ["visa", "Aperçu de la fiche visa", "Les voies d’entrée au Japon : PVT, visa de travail, VIE."],
+  ["systeme", "Le système visuel", "Palette et contrastes, styles de texte, composants et leurs états, illustrations, grilles, animations."],
 ] as const;
 
 export default function Index() {
@@ -18,8 +19,8 @@ export default function Index() {
       <Logo />
       <h1 className="t-h1 mt-8">Prototypes de direction artistique</h1>
       <p className="t-corps mt-3 max-w-prose">
-        Étape 3 du brief (<code>docs/DA.md</code>, section 16). Pages isolées, non indexées, sans lien depuis le site.
-        Chacune existe en trois intensités de couleur, avec la même structure : utilise le bandeau du haut ou <code>?intensite=1</code>, <code>2</code> ou <code>3</code>.
+        Étapes 3 et 4 du brief (<code>docs/DA.md</code>, sections 16 et 21). Pages isolées, non indexées, sans lien depuis le site.
+        Une seule intensité de couleur (l’intermédiaire) et un seul thème (clair), décidés le 29 novembre.
       </p>
       <ul className="mt-8 grid gap-3">
         {PROTOTYPES.map(([id, titre, texte]) => (

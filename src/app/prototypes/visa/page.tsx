@@ -9,7 +9,8 @@ import Voie from "./Voie";
 export const metadata: Metadata = { title: "Aperçu de la fiche visa : Japon" };
 
 // Aperçu de la fiche visa (brief 10 et 16) pour le Japon. Tout vient de content/portes.json, lu par le vrai moteur
-// (src/app/prototypes/donnees.json). Délais, documents et charge administrative ne sont pas dans les données : « à compléter ».
+// (src/app/prototypes/donnees.json). Décision 7 (29 novembre) : on garde l'éligibilité, l'employeur, les conditions, la source
+// et la date. Délais, documents et charge administrative ne sont plus affichés (charge administrative abandonnée).
 const j = donnees.japon;
 const pvt = j.portes.find((p) => p.type === "pvt")!;
 const travail = j.portes.find((p) => p.type === "visa-travail")!;
@@ -49,7 +50,6 @@ function Officiel({ url, nom }: { url: string; nom: string }) {
   );
 }
 const phrases = (t: string) => t.split(/(?<=\.)\s+/).filter(Boolean);
-const ACOMPLETER = <Statut ton="neutre">À compléter</Statut>;
 
 export default function Visa() {
   const s = j.situation;
@@ -58,7 +58,7 @@ export default function Visa() {
   const vie = j.vieRegle;
   return (
     <div className="anim-ecran">
-      <header className="entete border-b border-(--bord) bg-(--blanc)">
+      <header className="border-b border-(--bord) bg-(--blanc)">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-2 lg:px-8 lg:py-3">
           <Logo />
           <Link href="/prototypes/resultat" className="t-label inline-flex min-h-11 items-center rounded-xl px-3 hover:bg-(--violet-doux)">Retour au Japon</Link>
@@ -68,7 +68,7 @@ export default function Visa() {
       <main className="mx-auto max-w-[1240px] px-5 pt-6 pb-16 lg:px-8 lg:pt-10">
         <span className="pastille cat-mobilite">Mobilité</span>
         <h1 className="t-h1 mt-3">Partir travailler au Japon</h1>
-        <p className="mt-2 max-w-2xl text-lg">Trois voies d’entrée. Pour chacune : si tu sembles éligible, si un employeur est nécessaire, et ce qui reste à vérifier.</p>
+        <p className="mt-2 max-w-2xl text-lg">Trois voies d’entrée. Pour chacune : si tu sembles éligible, si un employeur est nécessaire, et les conditions, avec leur source et leur date.</p>
 
         {/* Ta situation : ce que le moteur sait du profil (les visas se lisent à partir d'elle). */}
         <section aria-labelledby="t-situation" className="mt-6">
@@ -92,17 +92,10 @@ export default function Visa() {
                 <Ligne nom="Éligibilité">
                   <Statut ton={j.faisabilite.aRemplir.length ? "attention" : "ok"}>{j.faisabilite.aRemplir.length ? "À confirmer" : "Conditions remplies d’après tes réponses"}</Statut>
                   <ul className="t-second mt-1.5 space-y-0.5">{j.faisabilite.remplies.map((r) => <li key={r}>{r}</li>)}</ul>
+                  {pvt.saison && <p className="mt-2 text-[0.9375rem]"><span className="statut statut-attention mr-1.5 align-middle"><CircleAlert aria-hidden="true" className="h-4 w-4" />À vérifier</span>{pvt.saison.texte}</p>}
                 </Ligne>
                 <Ligne nom="Employeur nécessaire" note="Règle d’Orizo pour tous les PVT, à confirmer sur la page officielle.">
                   <Statut ton="ok">Non</Statut>
-                </Ligne>
-                <Ligne nom="Charge administrative" note="Pas encore de méthode pour l’estimer.">
-                  <Statut ton="neutre">Non évaluée</Statut>
-                </Ligne>
-                <Ligne nom="Délais publiés">{ACOMPLETER}</Ligne>
-                <Ligne nom="Calendrier">
-                  <Statut ton="attention">À vérifier</Statut>
-                  <p className="t-second mt-1">{pvt.saison?.texte}</p>
                 </Ligne>
               </dl>
             </div>
@@ -110,8 +103,6 @@ export default function Visa() {
             <>
               <h3 className="font-semibold">Conditions</h3>
               <ul className="mt-2 space-y-1.5">{phrases(pvt.texte).map((p) => <li key={p} className="flex gap-2"><CircleCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-(--bleu-fonce)" />{p}</li>)}</ul>
-              <h3 className="mt-5 font-semibold">Documents à fournir</h3>
-              <p className="mt-1">{ACOMPLETER} <span className="t-second">La liste n’est pas encore dans les données.</span></p>
               <Source id={pvt.source} lien={pvt.lien} verifieLe={pvt.verifieLe} datePage={pvt.datePage} />
               {pvt.saison && <Source id={pvt.saison.source} lien={pvt.saison.lien} verifieLe={pvt.saison.verifieLe} />}
               {j.faisabilite.etape && (
@@ -137,10 +128,6 @@ export default function Visa() {
                   <Statut ton="attention">Oui</Statut>
                   <p className="t-second mt-1">{(j.libelleLie as Record<string, string | null>)[d.lieEmployeur] ?? "Lien avec l’employeur à vérifier"}.</p>
                 </Ligne>
-                <Ligne nom="Charge administrative" note="Pas encore de méthode pour l’estimer.">
-                  <Statut ton="neutre">Non évaluée</Statut>
-                </Ligne>
-                <Ligne nom="Délais publiés">{ACOMPLETER}</Ligne>
               </dl>
             </div>
           } detail={
@@ -148,8 +135,6 @@ export default function Visa() {
               {d.jeuneDiplome && <p className="statut-attention rounded-xl p-3 text-[0.9375rem]"><CircleAlert aria-hidden="true" className="mr-1.5 inline h-4 w-4 -translate-y-px" />{d.jeuneDiplome}</p>}
               <h3 className="mt-4 font-semibold">Conditions</h3>
               <ul className="mt-2 space-y-1.5">{d.conditions.map((c) => <li key={c} className="flex gap-2"><CircleCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-(--bleu-fonce)" />{c}</li>)}</ul>
-              <h3 className="mt-5 font-semibold">Documents à fournir</h3>
-              <p className="mt-1">{ACOMPLETER} <span className="t-second">Le certificat d’éligibilité (COE) est cité dans les conditions ; la liste complète n’est pas dans les données.</span></p>
               <p className="t-second mt-3">{travail.texte}</p>
               <Source id={d.source} lien={d.liens[0]?.url} verifieLe={d.verifieLe} />
               <Source id={travail.source} lien={travail.lien} verifieLe={travail.verifieLe} />
@@ -170,12 +155,6 @@ export default function Visa() {
                 <Ligne nom="Employeur nécessaire" note="Il faut décrocher une mission auprès d’une entreprise.">
                   <Statut ton="attention">Oui</Statut>
                 </Ligne>
-                <Ligne nom="Charge administrative" note="Pas encore de méthode pour l’estimer.">
-                  <Statut ton="neutre">Non évaluée</Statut>
-                </Ligne>
-                <Ligne nom="Indemnité" note={j.rappelVie}>
-                  <span className="t-chiffre">{j.vie ?? "à compléter"}</span>
-                </Ligne>
               </dl>
             </div>
           } detail={
@@ -185,8 +164,13 @@ export default function Visa() {
               <h3 className="mt-5 font-semibold">Conditions</h3>
               <ul className="mt-2 space-y-1.5">{phrases(vie.texte).map((p) => <li key={p} className="flex gap-2"><CircleCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-(--bleu-fonce)" />{p}</li>)}</ul>
               <p className="t-second mt-3">Source : <a href={vie.lien} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{vie.source ?? "à compléter"}</a>{vie.verifieLe ? ` · vérifié le ${vie.verifieLe}` : " · date à compléter"}</p>
-              <h3 className="mt-5 font-semibold">Délais et documents</h3>
-              <p className="mt-1">{ACOMPLETER}</p>
+              {j.vie && (
+                <>
+                  <h3 className="mt-5 font-semibold">Indemnité</h3>
+                  <p className="mt-1 t-chiffre">{j.vie}</p>
+                  <p className="t-second mt-1">{j.rappelVie}</p>
+                </>
+              )}
             </>
           } />
         </div>

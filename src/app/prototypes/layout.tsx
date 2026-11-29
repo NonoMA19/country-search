@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
-import BarreProto from "./_composants/BarreProto";
 import "./tokens.css";
 import "./proto.css";
 
@@ -18,15 +17,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 
-// L'intensité (?intensite=1, 2 ou 3) ne change que des variables CSS, jamais la structure.
-// Elle est lue avant l'affichage par un petit script : les pages restent statiques, sans saut de couleur.
-const LIRE_INTENSITE = `(function(){var e=document.currentScript.parentElement;var i=new URLSearchParams(location.search).get("intensite");e.dataset.intensite=(i==="1"||i==="3")?i:"2";})();`;
-
 export default function LayoutPrototypes({ children }: LayoutProps<"/prototypes">) {
   return (
-    <div className={`proto ${figtree.variable}`} data-intensite="2" suppressHydrationWarning>
-      <script dangerouslySetInnerHTML={{ __html: LIRE_INTENSITE }} />
-      <BarreProto />
+    // Thème clair seulement (décision du 29 novembre : pas de mode sombre), même si le téléphone est en mode sombre.
+    <div className={`proto ${figtree.variable}`}>
       {children}
     </div>
   );

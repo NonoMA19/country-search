@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Aperçu du résultat : Japon" };
 // Aperçu du résultat (brief 9.2 et 16) pour le Japon. Tout vient de src/app/prototypes/donnees.json, écrit par le vrai moteur
 // (npm run prototypes). Une donnée absente s'affiche « à compléter », jamais un chiffre inventé.
 const j = donnees.japon;
-const CAT: Record<string, string> = { travailler: "cat-travail", vivre: "cat-vie", culture: "cat-langues" };
+const CAT: Record<string, string> = { travailler: "cat-travail", vivre: "cat-vivre", culture: "cat-culture" };
 const NIVEAU: Record<string, string> = { "donnee-ouverte": "Donnée ouverte", officiel: "Officiel", temoignages: "Témoignages", "notre-avis": "Notre avis", "a-verifier": "À vérifier" };
 type Point = { texte: string; type: string; source: string | null; lien: string | null; verifieLe: string | null; annee: string | null };
 
@@ -84,7 +84,7 @@ export default function Resultat() {
 
   return (
     <div className="anim-ecran">
-      <header className="entete border-b border-(--bord) bg-(--blanc)">
+      <header className="border-b border-(--bord) bg-(--blanc)">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-2 lg:px-8 lg:py-3">
           <Logo />
           <Link href="/prototypes/destinations" className="t-label inline-flex min-h-11 items-center rounded-xl px-3 hover:bg-(--violet-doux)">Toutes les destinations</Link>

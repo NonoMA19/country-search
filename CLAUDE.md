@@ -68,7 +68,7 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 - Secteurs et stages : le poids du secteur dans l'emploi est fait (prompt 3f, ILOSTAT) ; reste à croiser avec les offres ouvertes et les stages (sources ouvertes à trouver), et les salaires par secteur.
 - Couleurs par pays : à décider avec la direction artistique (prompt 5), pas avant.
 - Écran Valeurs : revenu au prompt 3g, facultatif, en fin de chapitre 5 (libertés, stabilité). L'égalité femmes-hommes dans la loi reste masquée (donnée non téléchargée).
-- Nom Orizo (texte en place depuis le prompt 3h), mascotte caméléon, direction artistique « Atlas pop », logo, couleurs, illustrations finales des cartes (aujourd'hui des icônes Lucide sur fond uni, avec texte alternatif) : au prompt 5, pas avant.
+- Direction artistique (logo, couleurs, police, illustrations, composants) : voir `docs/DA.md` (sections 20 et 21) et `/prototypes/systeme`. Pas de mascotte.
 - Prompt 5 : refonte visuelle et animations (vitesse et ambiance du top 3 animé à revoir), mise en page pour ordinateur (le site reste pensé d'abord pour le téléphone), mise en page du PDF, couleurs par pays, carte du monde dessinée.
 - Budget sur 3 mois.
 - Checklist Jour J (J-90 à J+30).
@@ -350,5 +350,11 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 - 5 pages en noindex : `/prototypes/accueil`, `question`, `destinations`, `resultat`, `visa`, chacune en 3 intensités (`?intensite=1`, `2`, `3`).
 - `npm run captures:prototypes` (`scripts/e2e/prototypes.mjs`) : captures 375 et 1440 px dans `docs/prototypes/`, 95 vérifications (clavier, défilement horizontal, console, noindex, mouvement réduit).
 
+**Décisions de Nolhan, puis étape 4** (même branche)
+- Décisions dans `docs/DA.md`, section 21 : intensité intermédiaire seule, pas de mode sombre, cartes pays sans pourcentage sans quiz (« Il te ressemble » seul avec quiz, l'accès dans la fiche), tri alphabétique, favoris retirés, Lucide, logotype provisoire gardé, fiche visa sans délais, documents ni charge administrative, catégories violet, menthe, corail ; #615C80 et #4A3BC4 validés. Section 1.2 et liens de la section 18 corrigés.
+- Page Explorer : plus de profil exemple ; « Il te ressemble » et l'accès viennent de la vraie session du quiz dans le navigateur.
+- Bordure des champs #908AAE, ajustée par `npm run contraste` pour atteindre 3:1.
+- `/prototypes/systeme` : palette et ratios (`src/app/prototypes/contrastes.json`), styles de texte, composants et états, illustrations, grilles, animations rejouables.
+
 **Ce qui reste à faire**
-- Étape 4 : valider le système visuel (voir les décisions listées dans le rapport de la session).
+- Étape 5, lot 1 sur le vrai site : tokens, Figtree, logotype, composants de base (et retrait du mode sombre de `globals.css`).

@@ -31,7 +31,7 @@ décisions les plus récentes décrites ici prévalent**. En particulier :
 le nom Orizo est conservé, Figtree est la police choisie, et la
 mascotte/caméléon est abandonné. Ne réintroduis pas de mascotte.
 
-**Mise à jour du 29 novembre :** la section 20 ajoute les illustrations validées, les deux familles d'images, la liste des 54 images du lot 1 et des corrections. Elle prévaut sur les sections précédentes.
+**Mise à jour du 29 novembre :** la section 20 ajoute les illustrations validées, les deux familles d'images, la liste des 54 images du lot 1 et des corrections. La section 21 ajoute les décisions prises après les prototypes. Chacune prévaut sur les sections qui la précèdent.
 
 # 1. Comprendre Orizo avant de dessiner l'interface
 
@@ -51,23 +51,25 @@ Le résultat doit aider l'utilisateur à prendre une décision qui touche à
 sa carrière, son budget, ses conditions de vie et ses démarches
 administratives.
 
-## 1.2. État du projet au 20 novembre 2026
+## 1.2. État du projet au 29 novembre 2026
 
-Le point d'étape du projet indique notamment :
+Mis à jour d’après le dépôt (CLAUDE.md, `content/quiz.json`) :
 
 -   Application en ligne et code open source.
 
 -   Fonctionnement sans création de compte ; les réponses sont
     conservées dans le navigateur.
 
--   38 pays annoncés après l'évolution des données en cours.
+-   38 pays : 13 en Europe sans visa, 14 en PVT, 11 en visa de travail.
 
--   Quiz adaptatif existant de 20 à 28 écrans répartis en cinq
-    chapitres.
+-   Quiz v2 en cinq chapitres : 52 écrans possibles, environ 33 écrans
+    par parcours (de 27 à 40), 14 formats de question.
 
--   Neuf formats de questions déjà intégrés à cette étape.
+-   16 dilemmes et 66 scènes, avec des options graduées ; chaque option
+    garde son avantage et son prix.
 
--   22 dilemmes et 66 scènes avec des options graduées.
+-   Deux mesures par pays : « Il te ressemble » et « Il t’est
+    accessible ».
 
 -   Résultats expliqués, sources datées, glossaire, badges visa et
     export PDF.
@@ -75,13 +77,8 @@ Le point d'étape du projet indique notamment :
 -   Détection de contradictions et diversité de parcours déjà
     travaillées.
 
--   Prochaine évolution fonctionnelle : quiz v2 avec une banque plus
-    riche, davantage de formats et un moteur plus transparent.
-
-Les objectifs de conception évoqués dans le point d'étape sont un
-parcours d'environ 8 à 10 minutes, 30 à 40 écrans selon le profil et une
-bibliothèque de 100 à 120 éléments. Il s'agit d'objectifs de conception
-: tous les utilisateurs ne doivent pas voir toutes les questions.
+Le parcours vise environ 8 à 10 minutes. Tous les utilisateurs ne voient
+pas toutes les questions.
 
 Le site actuel : https://country-search-pi-blond.vercel.app/\
 La route de résultats :
@@ -1471,7 +1468,7 @@ niveau, des détails et une action. À améliorer : distinguer clairement
 éligibilité, difficulté administrative, dépendance employeur et délais,
 avec sources et dates.
 
-![Référence visa](./media/rId92.png){width="2.398888888888889in"
+![Référence visa](da-media/rId92.png){width="2.398888888888889in"
 height="4.739362423447069in"}
 
 Référence visa
@@ -1482,7 +1479,7 @@ Référence visa
 guident vers des thèmes. À reprendre dans un style plus propre et
 cohérent avec Figtree.
 
-![Référence profil](./media/rId95.png){width="3.2831047681539807in"
+![Référence profil](da-media/rId95.png){width="3.2831047681539807in"
 height="3.6757983377077865in"}
 
 Référence profil
@@ -1493,7 +1490,7 @@ illustration urbaine. Le style final doit être cohérent avec la famille
 d'illustrations Orizo et représenter aussi la vie quotidienne et
 professionnelle.
 
-![Référence ville](./media/rId98.png){width="2.926940069991251in"
+![Référence ville](da-media/rId98.png){width="2.926940069991251in"
 height="2.9360728346456693in"}
 
 Référence ville
@@ -1504,7 +1501,7 @@ source, page 7)**\
 illustrés. Ne pas reprendre les couleurs de façon aussi saturée sur tous
 les écrans.
 
-![Référence liste de catégories](./media/rId101.png){width="2.54in"
+![Référence liste de catégories](da-media/rId101.png){width="2.54in"
 height="4.948698600174978in"}
 
 Référence liste de catégories
@@ -1517,7 +1514,7 @@ finition exacte de cette capture ; la direction souhaitée est fond
 blanc, illustrations colorées, texte encre et sélection violette.
 
 ![Référence cartes de
-questions](./media/rId104.png){width="5.362222222222222in"
+questions](da-media/rId104.png){width="5.362222222222222in"
 height="4.118133202099737in"}
 
 Référence cartes de questions
@@ -1529,7 +1526,7 @@ environnement et une courte description. C'est l'une des références les
 plus proches de la présentation souhaitée pour les questions Orizo.
 
 ![Référence choix
-d'environnements](./media/rId107.png){width="4.515555555555555in"
+d'environnements](da-media/rId107.png){width="4.515555555555555in"
 height="4.48719050743657in"}
 
 Référence choix d'environnements
@@ -1758,6 +1755,47 @@ Chaque ligne donne la ville représentée, le repère proposé, son statut de dr
 5.  **Illustrations à deux niveaux (section 5).** Illustrations pour les questions clés et les pays. Icônes duotone (par exemple Phosphor) pour les autres choix. Plus aucun emoji comme illustration principale.
 6.  **Ne pas attendre toutes les images.** Les prototypes utilisent les images validées et des emplacements vides pour les autres.
 
+
+# 21. Décisions du 29 novembre 2026 (après les prototypes)
+
+Cette section prévaut sur toutes les précédentes, section 20 comprise.
+
+1.  **Intensité de couleur** : l’intermédiaire est la seule version. Les
+    intensités modérée et colorée sont abandonnées.
+
+2.  **Pas de mode sombre.** Le site reste en thème clair, même si le
+    téléphone est réglé en mode sombre.
+
+3.  **Cartes pays** : sans quiz, la ville et la porte d’entrée (Europe
+    sans visa, PVT, visa de travail), sans aucun pourcentage. Avec quiz,
+    seulement « Il te ressemble » en %. « Il t’est accessible » et le
+    niveau d’accès vont uniquement dans la fiche, avec leur détail. Tri
+    par défaut : ordre alphabétique ; « Ton classement » n’est proposé
+    que si le quiz est fait. Pas de profil exemple sur la page Explorer.
+
+4.  **Favoris** : retirés (remplace la correction 20.7, point 3).
+
+5.  **Icônes** : Lucide (remplace la piste Phosphor duotone de 20.7,
+    point 5).
+
+6.  **Logotype** : le logotype provisoire des prototypes est gardé (le
+    nom en Figtree ExtraBold, un trait violet sous le « O »). Le vrai
+    logo viendra plus tard.
+
+7.  **Fiche visa** : on affiche l’éligibilité, la dépendance à
+    l’employeur, les conditions, la source et la date. Les délais et les
+    documents ne sont plus affichés. La charge administrative est
+    abandonnée (remplace la section 10.1, points 3 et 4).
+
+8.  **Couleurs ajoutées et validées** : encre douce #615C80 (texte
+    secondaire) et violet au survol #4A3BC4. La bordure des champs
+    #908AAE est calculée par `npm run contraste` pour atteindre 3:1.
+
+9.  **Catégories** : Travailler = violet, Vivre = menthe, Culture au
+    travail = corail (remplace le tableau de la section 4.3).
+
+Le système visuel qui applique ces décisions est présenté sur
+`/prototypes/systeme`.
 
 # Sources de contexte utilisées pour ce brief
 

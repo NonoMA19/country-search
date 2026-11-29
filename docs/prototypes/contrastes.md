@@ -33,6 +33,7 @@ Les couleurs de marque du brief ne bougent pas. Les versions foncées et le text
 | `--attention-doux` | Attention pâle | #FBF0E2 | #FBF0E2 |  |
 | `--erreur-doux` | Erreur pâle | #FBEAEA | #FBEAEA |  |
 | `--bord` | Bordure gris-lavande | #E4E1EE | #E4E1EE |  |
+| `--bord-champ` | Bordure de champ | #B4B0C8 | #908AAE | oui |
 
 ## Paires utilisées
 
@@ -45,10 +46,6 @@ Les couleurs de marque du brief ne bougent pas. Les versions foncées et le text
 | encre #2A2350 | corail-doux #FFF0EA | titres et texte courant | 4,5:1 | 13,00 | 13,00 | ✓ |
 | encre #2A2350 | jaune-doux #FFF6D8 | titres et texte courant | 4,5:1 | 13,35 | 13,35 | ✓ |
 | encre #2A2350 | bleu-doux #EAF3F8 | titres et texte courant | 4,5:1 | 12,84 | 12,84 | ✓ |
-| encre #2A2350 | menthe #2EC4A0 | texte sur aplat coloré (intensité 3, puces d'étape) | 4,5:1 | 6,54 | 6,54 | ✓ |
-| encre #2A2350 | corail #FF7A59 | texte sur aplat coloré (intensité 3, puces d'étape) | 4,5:1 | 5,62 | 5,62 | ✓ |
-| encre #2A2350 | jaune #F3CA61 | texte sur aplat coloré (intensité 3, puces d'étape) | 4,5:1 | 9,23 | 9,23 | ✓ |
-| encre #2A2350 | bleu #B8DCEC | texte sur aplat coloré (intensité 3, puces d'étape) | 4,5:1 | 9,96 | 9,96 | ✓ |
 | encre-douce #615C80 | blanc #FFFFFF | texte secondaire, sources, dates | 4,5:1 | 6,27 | 6,27 | ✓ |
 | encre-douce #615C80 | canvas #F7F7F3 | texte secondaire, sources, dates | 4,5:1 | 5,84 | 5,84 | ✓ |
 | encre-douce #615C80 | violet-doux #EEEAFE | texte secondaire, sources, dates | 4,5:1 | 5,32 | 5,32 | ✓ |
@@ -63,9 +60,6 @@ Les couleurs de marque du brief ne bougent pas. Les versions foncées et le text
 | corail-fonce #B8432A | blanc #FFFFFF | repère de catégorie (texte de la pastille) | 4,5:1 | 5,42 | 5,42 | ✓ |
 | corail-fonce #B8432A | canvas #F7F7F3 | repère de catégorie (texte de la pastille) | 4,5:1 | 5,05 | 5,05 | ✓ |
 | corail-fonce #B8432A | corail-doux #FFF0EA | repère de catégorie (texte de la pastille) | 4,5:1 | 4,88 | 4,88 | ✓ |
-| jaune-fonce #8A6508 | blanc #FFFFFF | repère de catégorie (texte de la pastille) | 4,5:1 | 5,32 | 5,32 | ✓ |
-| jaune-fonce #8A6508 | canvas #F7F7F3 | repère de catégorie (texte de la pastille) | 4,5:1 | 4,96 | 4,96 | ✓ |
-| jaune-fonce #8A6508 | jaune-doux #FFF6D8 | repère de catégorie (texte de la pastille) | 4,5:1 | 4,92 | 4,92 | ✓ |
 | bleu-fonce #26739A | blanc #FFFFFF | repère de catégorie (texte de la pastille) | 4,5:1 | 5,25 | 5,25 | ✓ |
 | bleu-fonce #26739A | canvas #F7F7F3 | repère de catégorie (texte de la pastille) | 4,5:1 | 4,89 | 4,89 | ✓ |
 | bleu-fonce #26739A | bleu-doux #EAF3F8 | repère de catégorie (texte de la pastille) | 4,5:1 | 4,67 | 4,67 | ✓ |
@@ -85,10 +79,11 @@ Les couleurs de marque du brief ne bougent pas. Les versions foncées et le text
 | menthe-fonce #1B7A64 | canvas #F7F7F3 | icône de catégorie | 3:1 | 4,87 | 4,87 | ✓ |
 | corail-fonce #B8432A | blanc #FFFFFF | icône de catégorie | 3:1 | 5,42 | 5,42 | ✓ |
 | corail-fonce #B8432A | canvas #F7F7F3 | icône de catégorie | 3:1 | 5,05 | 5,05 | ✓ |
-| jaune-fonce #8A6508 | blanc #FFFFFF | icône de catégorie | 3:1 | 5,32 | 5,32 | ✓ |
-| jaune-fonce #8A6508 | canvas #F7F7F3 | icône de catégorie | 3:1 | 4,96 | 4,96 | ✓ |
 | bleu-fonce #26739A | blanc #FFFFFF | icône de catégorie | 3:1 | 5,25 | 5,25 | ✓ |
 | bleu-fonce #26739A | canvas #F7F7F3 | icône de catégorie | 3:1 | 4,89 | 4,89 | ✓ |
+| bord-champ #908AAE | blanc #FFFFFF | contour d'un champ ou d'une liste | 3:1 | 2,10 | 3,26 | ✓ |
+| bord-champ #908AAE | canvas #F7F7F3 | contour d'un champ ou d'une liste | 3:1 | 1,96 | 3,04 | ✓ |
+| erreur #A33E42 | blanc #FFFFFF | contour d'un champ en erreur | 3:1 | 6,32 | 6,32 | ✓ |
 
 ## Contrôles : couleurs vives du brief hors texte
 
@@ -96,6 +91,11 @@ Elles restent réservées aux illustrations, aux aplats et aux décors. Jamais e
 
 | Premier plan | Fond | Ratio | Icône ou trait (3:1) | Texte (4,5:1) |
 |---|---|---|---|---|
+| jaune-fonce #8A6508 | blanc #FFFFFF | 5,32 | ✓ | ✓ |
+| jaune-fonce #8A6508 | jaune-doux #FFF6D8 | 4,92 | ✓ | ✓ |
+| encre #2A2350 | menthe #2EC4A0 | 6,54 | ✓ | ✓ |
+| encre #2A2350 | corail #FF7A59 | 5,62 | ✓ | ✓ |
+| encre #2A2350 | jaune #F3CA61 | 9,23 | ✓ | ✓ |
 | menthe #2EC4A0 | blanc #FFFFFF | 2,21 | ✗ | ✗ |
 | corail #FF7A59 | blanc #FFFFFF | 2,57 | ✗ | ✗ |
 | jaune #F3CA61 | blanc #FFFFFF | 1,56 | ✗ | ✗ |

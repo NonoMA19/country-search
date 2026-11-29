@@ -35,7 +35,7 @@ export default function Question({ titre, texte, theme, max, chapitre, aide, opt
     <div>
       <div className="flex items-center justify-between gap-3">
         <p className="t-label anim-chapitre">Chapitre {chapitre.numero} sur {chapitre.total} · {chapitre.titre}</p>
-        <span className="pastille cat-vie anim-chapitre">{theme}</span>
+        <span className="pastille cat-vivre anim-chapitre">{theme}</span>
       </div>
       <div className="mt-2.5 grid grid-cols-5 gap-1.5" role="img" aria-label={`Chapitre ${chapitre.numero} sur ${chapitre.total}`}>
         {Array.from({ length: chapitre.total }, (_, i) => (
@@ -81,7 +81,7 @@ export default function Question({ titre, texte, theme, max, chapitre, aide, opt
 
   return (
     <div className="flex min-h-[calc(100vh-2.75rem)] flex-col bg-(--fond-page)">
-      <header className="entete border-b border-(--bord) bg-(--blanc)">
+      <header className="border-b border-(--bord) bg-(--blanc)">
         <div className="mx-auto grid max-w-[1240px] grid-cols-[1fr_auto_1fr] items-center px-5 py-2 lg:px-8">
           <button type="button" className="inline-flex min-h-11 items-center gap-1.5 justify-self-start rounded-xl pr-2 font-semibold"><ArrowLeft aria-hidden="true" className="h-5 w-5" /> Retour</button>
           <Logo />

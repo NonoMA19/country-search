@@ -1,11 +1,10 @@
 // Écrit src/app/prototypes/donnees.json : les vraies données que montrent les prototypes de direction artistique
-// (/prototypes/destinations, /prototypes/resultat, /prototypes/visa). Rien n'est écrit à la main : le profil type
+// (/prototypes/resultat, /prototypes/visa et l'exemple « avec quiz » de /prototypes/systeme). Rien n'est écrit à la main : le profil type
 // « Karim » de scripts/profils.ts passe par le vrai moteur (comme dans npm run simulation), puis on garde ce qui s'affiche.
 // Le moteur et content/ ne sont pas modifiés. Usage : npm run prototypes
 import fs from "node:fs";
 import { dateFr, phraseIndemniteVie, portes, RAPPEL_VIE, sources, vie, type Preuve } from "@/lib/donnees";
 import { ageMax, aplatir, budgetDe, calculer, CATEGORIES, completudePays, faisabilite, LIBELLE_ACCES, LIBELLE_LIE, pointsPays, verdict, visaSimple } from "@/lib/moteur";
-import { pays } from "@/lib/pays";
 import { hasard, parcoursAuHasard } from "./hasard";
 import { PROFILS_FIXES, repondeurFixe } from "./profils";
 
@@ -25,14 +24,6 @@ const sortie = {
   genereLe: new Date().toISOString().slice(0, 10),
   profil: PROFIL.nom.replace(/^c\)\s*/, ""),
   ecrans: etat.ordre.length,
-  destinations: pays.map((p) => {
-    const l = lignes.find((x) => x.pays.id === p.id)!;
-    return {
-      id: p.id, nom: p.nom, ville: p.ville, famille: p.famille, zone: p.zone,
-      ressemble: l.sansDonnees ? null : Math.round(l.ressemble), acces: l.acces, score: l.sansDonnees ? null : Math.round(l.score),
-      libelleAcces: LIBELLE_ACCES(l.acces), rang: rang(p.id), ecart: l.ecart,
-    };
-  }),
   japon: {
     rang: rang("japon"),
     top3: classables.slice(0, 3).map((l) => ({ id: l.pays.id, nom: l.pays.nom, score: Math.round(l.score) })),
