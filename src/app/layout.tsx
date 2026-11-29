@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
+import EnTeteSite from "@/components/EnTeteSite";
 import "./globals.css";
 
 // Une seule famille, Figtree (docs/DA.md, section 2.2) : 400 texte, 600 libellés, 700 titres, 800 grands titres.
@@ -23,7 +24,10 @@ export const viewport: Viewport = { colorScheme: "light", themeColor: "#F7F7F3" 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${figtree.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <EnTeteSite />
+        {children}
+      </body>
     </html>
   );
 }
