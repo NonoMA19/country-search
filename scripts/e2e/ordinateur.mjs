@@ -19,12 +19,12 @@ const MODES = {
 };
 async function ouvrir(mode, session, url = "/quiz") {
   const ctx = await browser.newContext(MODES[mode]);
-  await ctx.addInitScript((s) => { if (s && !sessionStorage.getItem("country-search:quiz")) sessionStorage.setItem("country-search:quiz", s); }, session ? JSON.stringify(session) : null);
+  await ctx.addInitScript((s) => { if (s && !localStorage.getItem("country-search:quiz")) localStorage.setItem("country-search:quiz", s); }, session ? JSON.stringify(session) : null);
   const page = await ctx.newPage();
   await page.goto(BASE + url, { waitUntil: "networkidle" });
   return { ctx, page };
 }
-const lireSession = (page) => page.evaluate(() => JSON.parse(sessionStorage.getItem("country-search:quiz")));
+const lireSession = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("country-search:quiz")));
 const titre = (page) => page.locator("#titre-ecran").innerText();
 const visible = (page, sel) => page.locator(sel).first().isVisible();
 
@@ -105,7 +105,7 @@ for (const largeur of [320, 375, 768, 1024, 1440, 1920]) {
   const ctx = await browser.newContext({ viewport: { width: largeur, height: 900 } });
   for (const [url, session] of [["/", null], ["/quiz", S["carte-monde"]], ["/quiz", S.timeline], ["/quiz", S.enveloppe], ["/quiz", S["blind-test"]], ["/quiz", S.seuil], ["/quiz", S["tri-zones"]], ["/resultat", S.resultat], ["/methode", null], ["/pays/japon", null]]) {
     const page = await ctx.newPage();
-    await page.addInitScript((s) => { sessionStorage.clear(); if (s) sessionStorage.setItem("country-search:quiz", s); }, session ? JSON.stringify(session) : null);
+    await page.addInitScript((s) => { localStorage.clear(); if (s) localStorage.setItem("country-search:quiz", s); }, session ? JSON.stringify(session) : null);
     await page.goto(BASE + url, { waitUntil: "networkidle" });
     const deborde = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     verifier(deborde <= 0, `${url} à ${largeur} px : ${deborde} px de défilement horizontal`);

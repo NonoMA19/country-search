@@ -412,7 +412,7 @@ export default function Quiz() {
         ? <DeuxTemps key={`${el.id}:${etat.ordre.length}`} premier={el} second={second} etat={etat} finir={(e) => aller({ t: "quiz" }, { etat: e })} />
         : <F key={`${el.id}:${etat.ordre.length}`} element={el} etat={etat} repondre={suivant} passer={() => suivant(PASSER)} />}
       {/* Le premier écran du quiz : la confidentialité, en petit (avant, sur l'écran « Ce qu'on ne t'a pas demandé »). */}
-      {etat.ordre.length === 0 && <p className="mt-4 text-xs text-encre-douce">Tes réponses restent dans ton navigateur : rien n’est envoyé.</p>}
+      {etat.ordre.length === 0 && <p className="mt-4 text-xs text-encre-douce">Tes réponses restent dans ton navigateur, sur cet appareil : rien n’est envoyé.</p>}
       {/* Le top 3 sous la question (chapitres 3 et 4), sur toutes les tailles. */}
       {adaptatif && top.length > 0 && (
         <TopEnCours top={top.map((l) => ({ id: l.pays.id, nom: l.pays.nom, iso2: l.pays.iso2 }))} change={change} />

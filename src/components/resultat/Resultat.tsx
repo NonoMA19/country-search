@@ -7,6 +7,7 @@ import { DUREE_REVELATION, useFlip } from "@/lib/animation";
 import { ArrowUp, BadgeCheck, ChevronDown, CircleAlert, CircleCheck, DoorOpen, Download, FileCheck, FolderOpen, Hourglass, Lock, RotateCcw, Sparkles } from "lucide-react";
 import { AvecDefinitions } from "@/components/Definition";
 import Drapeau from "@/components/Drapeau";
+import EffacerReponses from "@/components/EffacerReponses";
 import { ErreurPdf } from "@/components/BoutonDossier";
 import Chargement from "@/components/Chargement";
 import Pastille from "@/components/Pastille";
@@ -543,7 +544,8 @@ export default function Resultat() {
         </button>
       </div>
 
-      <p className="mt-10 text-sm text-encre-douce">Tes réponses restent dans ton navigateur : rien n’est envoyé, pas de compte, pas de cookie.</p>
+      <p className="mt-10 text-sm text-encre-douce">Tes réponses restent dans ton navigateur, sur cet appareil, même si tu fermes l’onglet : rien n’est envoyé, pas de compte, pas de cookie.</p>
+      <EffacerReponses className="mt-1" apres={() => router.push("/")} />
       <PiedDePage liens={[{ href: "/methode", texte: "Comment on calcule" }]} />
     </main>
   );

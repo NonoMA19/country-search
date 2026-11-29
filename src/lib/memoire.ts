@@ -1,5 +1,6 @@
-// Garde les réponses dans le navigateur (sessionStorage) : aucun envoi, aucun compte, aucun cookie.
-// Tout s'efface quand on ferme l'onglet.
+// Garde les réponses dans le navigateur (localStorage) : aucun envoi, aucun compte, aucun cookie.
+// Elles restent sur cet appareil, même après avoir fermé l'onglet, jusqu'à « Effacer mes réponses » (effacerTout).
+// Avant le lot 1 de la DA, elles étaient en sessionStorage : une session trouvée là est reprise une fois, puis retirée.
 import { useSyncExternalStore } from "react";
 import { quiz, trouverElement } from "./donnees";
 import { valeurValide } from "./elements";
@@ -32,7 +33,7 @@ export type Session = {
 
 export const SESSION_VIDE: Session = { v: VERSION_SESSION, etat: ETAT_VIDE, etape: { t: "quiz" }, reglages: REGLAGES_DEFAUT, ouvertes: false, chapitresVus: [] };
 
-// Ancien nom de code gardé exprès : changer la clé ferait perdre les quiz en cours.
+// Ancien nom de code gardé exprès : changer la clé ferait perdre les quiz en cours (même clé en localStorage et en sessionStorage).
 const CLE = "country-search:quiz";
 let courant: Session | null = null;
 const ecouteurs = new Set<() => void>();
@@ -101,13 +102,31 @@ export const scenesVues = (e: Etat) => e.ordre.flatMap((id) => {
   return d ? [cleScene(d, sceneDe(d, e))] : [];
 });
 
+// Lit une session dans un stockage ; null si elle est absente, abîmée ou d'une autre version.
+function depuis(stockage: Storage): Session | null {
+  const brut = stockage.getItem(CLE);
+  if (!brut) return null;
+  try { return validerSession(JSON.parse(brut)); } catch { return null; }
+}
+
 function lire(): Session {
   if (courant) return courant;
   try {
-    const brut = window.sessionStorage.getItem(CLE);
-    courant = (brut ? validerSession(JSON.parse(brut)) : null) ?? nouvelleSession();
+    // Un quiz commencé avant la mise à jour (sessionStorage) passe devant : c'est celui de cet onglet.
+    // On le recopie en localStorage, puis on le retire de sessionStorage pour ne le reprendre qu'une fois.
+    let ancienne: Session | null = null;
+    try {
+      ancienne = depuis(window.sessionStorage);
+      window.sessionStorage.removeItem(CLE);
+    } catch { /* sessionStorage indisponible : rien à reprendre */ }
+    if (ancienne) {
+      courant = ancienne;
+      window.localStorage.setItem(CLE, JSON.stringify(ancienne));
+    } else {
+      courant = depuis(window.localStorage) ?? nouvelleSession();
+    }
   } catch {
-    courant = nouvelleSession();
+    courant = courant ?? nouvelleSession();
   }
   return courant;
 }
@@ -115,12 +134,23 @@ function lire(): Session {
 export function ecrire(s: Session) {
   courant = s;
   try {
-    window.sessionStorage.setItem(CLE, JSON.stringify(s));
+    window.localStorage.setItem(CLE, JSON.stringify(s));
   } catch {
     // Stockage indisponible (navigation privée stricte) : on garde tout en mémoire.
   }
   ecouteurs.forEach((f) => f());
 }
+
+// « Effacer mes réponses » : plus rien dans le navigateur (localStorage et l'ancienne copie en sessionStorage),
+// ni les scènes déjà vues. Le quiz repart de zéro.
+export function effacerTout() {
+  try { window.localStorage.removeItem(CLE); } catch { /* stockage indisponible */ }
+  try { window.sessionStorage.removeItem(CLE); } catch { /* stockage indisponible */ }
+  courant = nouvelleSession();
+  ecouteurs.forEach((f) => f());
+}
+// Un quiz existe-t-il ? (au moins une réponse, ou un écran autre que le premier)
+export const quizEntame = (s: Session | null) => !!s && (s.etape.t !== "quiz" || s.etat.ordre.length > 0);
 
 export const modifier = (f: (s: Session) => Session) => ecrire(f(lire()));
 // Pages d'erreur : revenir au portrait si le quiz est fini, sinon à l'écran en cours du quiz.
@@ -130,9 +160,20 @@ export const recommencer = () => {
   ecrire(nouvelleSession([...new Set([...e.dejaVues, ...scenesVues(e)])]));
 };
 
+// Un autre onglet a changé ou effacé les réponses : on relit le stockage (localStorage est partagé entre onglets).
+function surStockage(e: StorageEvent) {
+  if (e.key !== CLE && e.key !== null) return;
+  courant = null;
+  ecouteurs.forEach((f) => f());
+}
+
 function abonner(f: () => void) {
+  if (ecouteurs.size === 0 && typeof window !== "undefined") window.addEventListener("storage", surStockage);
   ecouteurs.add(f);
-  return () => ecouteurs.delete(f);
+  return () => {
+    ecouteurs.delete(f);
+    if (ecouteurs.size === 0 && typeof window !== "undefined") window.removeEventListener("storage", surStockage);
+  };
 }
 
 // Renvoie null tant que la page n'est pas chargée dans le navigateur.

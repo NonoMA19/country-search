@@ -41,9 +41,9 @@ export default function MentionsLegales() {
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Aucune donnée personnelle collectée</h2>
         <p className="mt-3">
-          Pas de compte, pas de cookie, pas de mesure d’audience. Tes réponses au quiz restent dans ton navigateur
-          (stockage de session) et s’effacent quand tu fermes l’onglet. Le dossier PDF est créé sur ton appareil :
-          rien n’est envoyé.
+          Pas de compte, pas de cookie, pas de mesure d’audience. Tes réponses au quiz restent dans ton navigateur,
+          sur cet appareil (stockage local), même après avoir fermé l’onglet. Le bouton « Effacer mes réponses », sur
+          l’accueil et sur ton résultat, les supprime. Le dossier PDF est créé sur ton appareil : rien n’est envoyé.
         </p>
         <p className="mt-3">On ne te demande jamais tes opinions politiques, ta religion ni ta santé.</p>
       </section>

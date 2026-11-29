@@ -33,6 +33,7 @@ Résumé · Visa et statut possible (UE, PVT, VIE, visa de travail) · Double na
 
 ## Technique
 Next.js, TypeScript, Tailwind. Contenu des fiches en fichiers Markdown dans /content. Pas de base de données en version 1. Site pensé d'abord pour le téléphone, accessible, rapide.
+Réponses du quiz gardées dans le navigateur, en localStorage (clé `country-search:quiz`, numéro de version `VERSION_SESSION` dans `src/lib/memoire.ts`) : elles restent après la fermeture de l'onglet, rien n'est envoyé. Un quiz commencé avant le lot 1 de la DA (sessionStorage) est repris une fois puis retiré de sessionStorage. Bouton « Effacer mes réponses » sur l'accueil et sur le résultat (`src/components/EffacerReponses.tsx`). Test : `npm run e2e:memoire`.
 
 ## Design
 La direction artistique est décrite dans `docs/DA.md` (la section 20 prévaut sur le reste). Elle remplace l’ancienne palette « Ardoise et bleu » et abandonne la mascotte : ne pas en réintroduire. Prototypes et diagnostic : `/prototypes` et `docs/prototypes/`.

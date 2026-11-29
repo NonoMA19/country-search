@@ -60,7 +60,7 @@ for (const [mode, options] of [["telephone", { viewport: { width: 375, height: 8
   verifier(!(await page.getByText(/importance \d/).count()), `${mode} : une importance chiffrée est affichée`);
   const deborde = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   verifier(deborde <= 0, `${mode} : le résultat déborde de ${deborde} px`);
-  if (CAPTURES) { await page.screenshot({ path: `${CAPTURES}/${mode}-resultat.png` }); fs.writeFileSync(`${CAPTURES}/${mode}-session.json`, await page.evaluate(() => sessionStorage.getItem("country-search:quiz"))); }
+  if (CAPTURES) { await page.screenshot({ path: `${CAPTURES}/${mode}-resultat.png` }); fs.writeFileSync(`${CAPTURES}/${mode}-session.json`, await page.evaluate(() => localStorage.getItem("country-search:quiz"))); }
   verifier(erreurs.length === 0, `${mode} : erreurs JavaScript : ${erreurs.join(" | ")}`);
   verifier(ecrans >= 28 && ecrans <= 42, `${mode} : ${ecrans} écrans de questions`);
   console.log(`${mode} : ${ecrans} écrans de questions jusqu’au résultat.`);
