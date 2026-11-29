@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import "./tokens.css";
 import "./proto.css";
 
 // Prototypes de direction artistique (docs/DA.md, section 16, étape 3). Pages isolées : liées nulle part, pas indexées.

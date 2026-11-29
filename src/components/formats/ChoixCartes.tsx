@@ -31,16 +31,16 @@ type Opt = ReturnType<typeof optionsDe>[number] & { indispo: string | null; phra
 function Tuile({ o, actif, desactive, onClick, idBase, classe = "" }: { o: Opt; actif: boolean; desactive: boolean; onClick: () => void; idBase: string; classe?: string }) {
   return (
     <button type="button" data-option aria-pressed={actif} disabled={desactive} aria-labelledby={idBase} aria-describedby={o.phrase || o.indispo ? `${idBase}-d` : undefined} onClick={onClick}
-      className={`relative flex h-full min-h-16 w-full min-w-0 items-center gap-2 rounded-2xl border-2 py-2 pr-4 pl-2 min-[400px]:gap-2.5 min-[400px]:pr-5 min-[400px]:pl-2.5 text-left transition-colors disabled:opacity-50 ${actif ? "border-bleu bg-bleu-doux" : "border-bord bg-carte hover:border-bleu"} ${FOCUS} ${classe}`}>
-      <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors min-[400px]:h-11 min-[400px]:w-11 ${actif ? "bg-white" : "bg-bleu-doux"}`}>
-        {o.emoji ? <Emoji nom={o.emoji} className="h-6 w-6 min-[400px]:h-7 min-[400px]:w-7" /> : <Icone nom={o.icone ?? "circle-help"} className="h-5 w-5 text-lien" />}
+      className={`relative flex h-full min-h-16 w-full min-w-0 items-center gap-2 rounded-2xl border-2 py-2 pr-4 pl-2 min-[400px]:gap-2.5 min-[400px]:pr-5 min-[400px]:pl-2.5 text-left transition-colors disabled:opacity-50 ${actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS} ${classe}`}>
+      <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors min-[400px]:h-11 min-[400px]:w-11 ${actif ? "bg-white" : "bg-violet-doux"}`}>
+        {o.emoji ? <Emoji nom={o.emoji} className="h-6 w-6 min-[400px]:h-7 min-[400px]:w-7" /> : <Icone nom={o.icone ?? "circle-help"} className="h-5 w-5 text-violet" />}
       </span>
       <span className="min-w-0 flex-1">
         <span id={idBase} lang="fr" className="block text-sm leading-tight font-semibold hyphens-auto [overflow-wrap:normal]">{o.label}</span>
-        {(o.phrase || o.indispo) && <span id={`${idBase}-d`} className="mt-0.5 block text-xs leading-snug text-gris">{o.indispo ?? o.phrase}</span>}
+        {(o.phrase || o.indispo) && <span id={`${idBase}-d`} className="mt-0.5 block text-xs leading-snug text-encre-douce">{o.indispo ?? o.phrase}</span>}
       </span>
       {actif && (
-        <span aria-hidden="true" className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-bleu">
+        <span aria-hidden="true" className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-violet">
           <Check className="h-3 w-3 text-white" strokeWidth={3} />
         </span>
       )}
@@ -79,21 +79,21 @@ export default function ChoixCartes({ element: el, etat, valeur, repondre, passe
           </div>
           {discrete && (
             <button type="button" aria-pressed={estActif(discrete.id)} onClick={() => toucher(discrete.id)}
-              className={`mt-3 inline-flex min-h-11 items-center gap-2 self-center rounded-full px-4 text-base font-medium sm:hidden ${estActif(discrete.id) ? "bg-bleu-doux text-encre" : "text-lien underline"} ${FOCUS}`}>
+              className={`mt-3 inline-flex min-h-11 items-center gap-2 self-center rounded-full px-4 text-base font-medium sm:hidden ${estActif(discrete.id) ? "bg-violet-doux text-encre" : "text-violet underline"} ${FOCUS}`}>
               {estActif(discrete.id) && <Check aria-hidden="true" className="h-4 w-4" />}{discrete.label}
             </button>
           )}
         </>
       ) : el.multiple ? (
         <>
-          <p className="mt-4 text-sm font-medium text-gris">{el.id === "langues" ? "Coche toutes celles que tu parles." : "Coche tout ce qui compte pour toi."}</p>
+          <p className="mt-4 text-sm font-medium text-encre-douce">{el.id === "langues" ? "Coche toutes celles que tu parles." : "Coche tout ce qui compte pour toi."}</p>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-labelledby={titreId ?? "titre-ecran"}>
             {options.map((o) => {
               const actif = choisies.includes(o.id);
               return (
                 <button key={o.id} type="button" data-option role="checkbox" aria-checked={actif} onClick={() => basculer(o.id)}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 py-1.5 pr-4 pl-2.5 text-base font-medium transition-colors ${actif ? "border-bleu bg-bleu-doux" : "border-bord bg-carte hover:border-bleu"} ${FOCUS}`}>
-                  <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 ${actif ? "border-bleu bg-bleu" : "border-gris bg-carte"}`}>
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 py-1.5 pr-4 pl-2.5 text-base font-medium transition-colors ${actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+                  <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 ${actif ? "border-violet bg-violet" : "border-bord-champ bg-blanc"}`}>
                     {actif && <Check className="h-3.5 w-3.5 text-white" strokeWidth={3} />}
                   </span>
                   {ELEMENTS_LANGUES.has(el.id) && <Drapeaux langue={o.id} />}
@@ -111,15 +111,15 @@ export default function ChoixCartes({ element: el, etat, valeur, repondre, passe
             return (
               <button key={o.id} type="button" data-option aria-pressed={actif} aria-labelledby={idBase} aria-describedby={[o.phrase ? `${idBase}-d` : "", el.avecPlusMoins && o.plus ? `${idBase}-pm` : ""].filter(Boolean).join(" ") || undefined}
                 onClick={() => repondre(o.id)}
-                className={`relative flex min-h-14 w-full min-w-0 items-start gap-3 rounded-2xl border-2 px-4 py-3 text-left transition-colors ${actif ? "border-bleu bg-bleu-doux" : "border-bord bg-carte hover:border-bleu"} ${FOCUS}`}>
+                className={`relative flex min-h-14 w-full min-w-0 items-start gap-3 rounded-2xl border-2 px-4 py-3 text-left transition-colors ${actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
                 {ELEMENTS_LANGUES.has(el.id) && <span className="mt-1"><Drapeaux langue={o.id} /></span>}
                 {o.emoji && <Emoji nom={o.emoji} className="mt-0.5 h-7 w-7" />}
                 <span className="min-w-0 flex-1">
                   <span id={idBase} className="block text-base leading-snug font-semibold break-words">{o.label}</span>
-                  {o.phrase && <span id={`${idBase}-d`} className="mt-0.5 block text-sm leading-snug text-gris">{o.phrase}</span>}
+                  {o.phrase && <span id={`${idBase}-d`} className="mt-0.5 block text-sm leading-snug text-encre-douce">{o.phrase}</span>}
                   {el.avecPlusMoins && o.plus && o.moins && <span id={`${idBase}-pm`} className="block"><PlusMoins plus={o.plus} moins={o.moins} /></span>}
                 </span>
-                {actif && <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-lien" />}
+                {actif && <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-violet" />}
               </button>
             );
           })}
@@ -129,18 +129,18 @@ export default function ChoixCartes({ element: el, etat, valeur, repondre, passe
         <Actions passer={passer} libellePasser={libellePasser}>
           {el.max !== undefined && nombre === undefined ? (
             <>
-              <p className="pb-1 text-center text-sm text-gris" aria-live="polite">{choisies.length} sur {el.max} au plus</p>
+              <p className="pb-1 text-center text-sm text-encre-douce" aria-live="polite">{choisies.length} sur {el.max} au plus</p>
               {choisies.length > 0 ? (
                 <button type="button" onClick={() => repondre(choisies)} data-valider className={BOUTON_PLEIN}>Continuer ({choisies.length})</button>
               ) : el.aucun ? (
-                <button type="button" data-valider onClick={() => repondre([])} className={`min-h-14 w-full rounded-2xl border-2 border-bord bg-carte px-5 text-lg font-semibold hover:border-bleu lg:w-auto lg:min-w-64 ${FOCUS}`}>{el.aucun}</button>
+                <button type="button" data-valider onClick={() => repondre([])} className={`min-h-14 w-full rounded-2xl border-2 border-bord bg-blanc px-5 text-lg font-semibold hover:border-violet lg:w-auto lg:min-w-64 ${FOCUS}`}>{el.aucun}</button>
               ) : (
                 <button type="button" disabled className={BOUTON_PLEIN}>Choisis au moins 1</button>
               )}
             </>
           ) : nombre !== undefined ? (
             <>
-              <p className="pb-1 text-center text-sm text-gris" aria-live="polite">{choisies.length === nombre ? `${nombre} choisies.` : `${choisies.length} sur ${nombre}`}</p>
+              <p className="pb-1 text-center text-sm text-encre-douce" aria-live="polite">{choisies.length === nombre ? `${nombre} choisies.` : `${choisies.length} sur ${nombre}`}</p>
               <button type="button" disabled={choisies.length !== nombre} onClick={() => repondre(choisies)} data-valider className={BOUTON_PLEIN}>
                 {choisies.length === nombre ? "Continuer" : `Encore ${nombre - choisies.length} à choisir`}
               </button>
@@ -148,12 +148,12 @@ export default function ChoixCartes({ element: el, etat, valeur, repondre, passe
           ) : choisies.length > 0 ? (
             <button type="button" onClick={() => repondre(choisies)} data-valider className={BOUTON_PLEIN}>Continuer ({choisies.length})</button>
           ) : (
-            <button type="button" data-valider onClick={() => repondre([])} className={`min-h-14 w-full rounded-2xl border-2 border-bord bg-carte px-5 text-lg font-semibold hover:border-bleu lg:w-auto lg:min-w-64 ${FOCUS}`}>{el.aucun ?? "Aucune"}</button>
+            <button type="button" data-valider onClick={() => repondre([])} className={`min-h-14 w-full rounded-2xl border-2 border-bord bg-blanc px-5 text-lg font-semibold hover:border-violet lg:w-auto lg:min-w-64 ${FOCUS}`}>{el.aucun ?? "Aucune"}</button>
           )}
         </Actions>
       ) : (
         <Actions passer={passer} libellePasser={libellePasser}>
-          {el.aucun && <button type="button" data-valider onClick={() => repondre(AUCUN)} className={`min-h-12 w-full rounded-2xl border-2 border-bord bg-carte px-5 text-base font-semibold hover:border-bleu lg:w-auto ${FOCUS}`}>{el.aucun}</button>}
+          {el.aucun && <button type="button" data-valider onClick={() => repondre(AUCUN)} className={`min-h-12 w-full rounded-2xl border-2 border-bord bg-blanc px-5 text-base font-semibold hover:border-violet lg:w-auto ${FOCUS}`}>{el.aucun}</button>}
         </Actions>
       )}
     </>

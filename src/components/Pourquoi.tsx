@@ -13,11 +13,11 @@ export default function Pourquoi({ aide }: { aide: Aide }) {
   return (
     <div className="mt-3">
       <button type="button" onClick={() => setOuvert(!ouvert)} aria-expanded={ouvert} aria-controls={id}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-bord bg-carte py-1 pr-4 pl-2 text-sm font-semibold text-lien hover:border-bleu focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bleu">
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-bord bg-blanc py-1 pr-4 pl-2 text-sm font-semibold text-violet hover:border-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet">
         <CircleHelp aria-hidden="true" className="h-6 w-6 shrink-0" />
         <span>Pourquoi on te demande ça{"\u00a0"}?</span>
       </button>
-      <div id={id} hidden={!ouvert} className="mt-1 rounded-2xl bg-creux p-3">
+      <div id={id} hidden={!ouvert} className="mt-1 rounded-2xl bg-canvas p-3">
         {ouvert && <ContenuAide aide={aide} />}
       </div>
     </div>
@@ -32,8 +32,8 @@ export function ContenuAide({ aide }: { aide: Aide }) {
         <p className="ligne-une-par-une font-semibold leading-snug"><AvecDefinitions texte={aide.enjeu} /></p>
         <ul className="mt-2 space-y-2">
           {aide.cartes.map((c, i) => (
-            <li key={c.pastille} style={{ animationDelay: `${(i + 1) * 120}ms` }} className="ligne-une-par-une flex items-start gap-2.5 rounded-xl border border-bord bg-carte px-3 py-2 text-sm leading-snug">
-              <span aria-hidden="true" className="mt-px inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-bleu-doux px-2 text-xs font-semibold text-encre">{c.pastille}</span>
+            <li key={c.pastille} style={{ animationDelay: `${(i + 1) * 120}ms` }} className="ligne-une-par-une flex items-start gap-2.5 rounded-xl border border-bord bg-blanc px-3 py-2 text-sm leading-snug">
+              <span aria-hidden="true" className="mt-px inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-violet-doux px-2 text-xs font-semibold text-encre">{c.pastille}</span>
               <span className="min-w-0">
                 <span className="sr-only">{c.pastille.length === 1 ? `Option ${c.pastille}` : c.pastille}{" "}: </span>
                 <AvecDefinitions texte={c.texte} />

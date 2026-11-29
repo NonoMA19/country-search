@@ -23,15 +23,15 @@ export default function Enveloppe({ element: el, valeur, repondre, passer, libel
   return (
     <>
       <EnTete element={el} titreId={titreId} texte={el.texte} />
-      <div className="mt-6 rounded-3xl border border-bord bg-carte p-5">
-        <div aria-hidden="true" className="relative mx-auto h-24 w-40 overflow-hidden rounded-xl border-2 border-encre bg-creux">
-          <span className="absolute inset-x-0 bottom-0 bg-bleu/80 transition-all" style={{ height: `${Math.round(part * 100)}%` }} />
+      <div className="mt-6 rounded-3xl border border-bord bg-blanc p-5">
+        <div aria-hidden="true" className="relative mx-auto h-24 w-40 overflow-hidden rounded-xl border-2 border-encre bg-canvas">
+          <span className="absolute inset-x-0 bottom-0 bg-violet/80 transition-all" style={{ height: `${Math.round(part * 100)}%` }} />
           <span className="absolute inset-x-0 top-0 h-0 border-x-[78px] border-t-[40px] border-x-transparent border-t-encre/15" />
         </div>
         <p className="mt-3 text-center text-3xl font-bold tabular-nums">{v >= el.max ? `${euros(el.max)} ou plus` : euros(v)}</p>
         <input type="range" min={el.min} max={el.max} step={el.pas} value={v} onChange={(e) => setV(Number(e.target.value))}
-          aria-labelledby={titreId ?? "titre-ecran"} aria-valuetext={euros(v)} className="mt-3 h-10 w-full accent-bleu" />
-        <p className="mt-2 text-sm text-gris">
+          aria-labelledby={titreId ?? "titre-ecran"} aria-valuetext={euros(v)} className="mt-3 h-10 w-full accent-violet" />
+        <p className="mt-2 text-sm text-encre-douce">
           {couverts.length ? `Elle couvre les ressources demandées par ${couverts.length} PVT sur ${REPERES.length}.` : "Elle ne couvre encore les ressources d’aucun PVT."}
           {premier ? ` Prochain repère : ${premier.nom}, ${euros(premier.euros)}.` : ""}
         </p>

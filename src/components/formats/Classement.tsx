@@ -33,34 +33,34 @@ type PropsLigne = { id: string; rang: number; total: number; label: string; icon
 function Contenu({ id, rang, total, label, icone, copie = false, poignee, fleche }: PropsLigne & {
   copie?: boolean; poignee?: Record<string, unknown>; fleche?: (id: string, sens: "monter" | "descendre") => void;
 }) {
-  const classePoignee = "flex h-11 w-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-gris [-webkit-touch-callout:none]";
+  const classePoignee = "flex h-11 w-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-encre-douce [-webkit-touch-callout:none]";
   return (
     <>
       {copie ? (
         <span aria-hidden="true" className={`${classePoignee} cursor-grabbing text-encre`}><GripVertical className="h-5 w-5" /></span>
       ) : (
         <button type="button" {...poignee} aria-label={`Déplacer ${label}, position ${rang + 1} sur ${total}`} data-poignee
-          className={`${classePoignee} hover:bg-creux hover:text-encre active:cursor-grabbing ${FOCUS}`}>
+          className={`${classePoignee} hover:bg-canvas hover:text-encre active:cursor-grabbing ${FOCUS}`}>
           <GripVertical aria-hidden="true" className="h-5 w-5" />
         </button>
       )}
-      <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold tabular-nums ${rang === 0 ? "bg-bleu text-white" : "border-2 border-bord text-encre"}`}>{rang + 1}</span>
+      <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold tabular-nums ${rang === 0 ? "bg-violet text-white" : "border-2 border-bord text-encre"}`}>{rang + 1}</span>
       {!copie && <span className="sr-only">{rang + 1}. </span>}
-      <Icone nom={icone} className="h-5 w-5 shrink-0 text-gris" />
+      <Icone nom={icone} className="h-5 w-5 shrink-0 text-encre-douce" />
       <span className="min-w-0 flex-1 leading-snug font-medium [overflow-wrap:normal] [word-break:normal]">{label}</span>
       {copie ? (
-        <span aria-hidden="true" className="flex shrink-0 overflow-hidden rounded-xl border border-bord text-gris">
+        <span aria-hidden="true" className="flex shrink-0 overflow-hidden rounded-xl border border-bord text-encre-douce">
           <span className="flex h-11 w-10 items-center justify-center"><ArrowUp className="h-5 w-5" /></span>
           <span className="flex h-11 w-10 items-center justify-center border-l border-bord"><ArrowDown className="h-5 w-5" /></span>
         </span>
       ) : (
         <span className="flex shrink-0 overflow-hidden rounded-xl border border-bord">
           <button type="button" id={`monter-${id}`} onClick={() => fleche?.(id, "monter")} disabled={rang === 0} aria-label={`Monter ${label}`}
-            className={`flex h-11 w-10 items-center justify-center hover:bg-creux disabled:opacity-30 disabled:hover:bg-transparent ${FOCUS}`}>
+            className={`flex h-11 w-10 items-center justify-center hover:bg-canvas disabled:opacity-30 disabled:hover:bg-transparent ${FOCUS}`}>
             <ArrowUp aria-hidden="true" className="h-5 w-5" />
           </button>
           <button type="button" id={`descendre-${id}`} onClick={() => fleche?.(id, "descendre")} disabled={rang === total - 1} aria-label={`Descendre ${label}`}
-            className={`flex h-11 w-10 items-center justify-center border-l border-bord hover:bg-creux disabled:opacity-30 disabled:hover:bg-transparent ${FOCUS}`}>
+            className={`flex h-11 w-10 items-center justify-center border-l border-bord hover:bg-canvas disabled:opacity-30 disabled:hover:bg-transparent ${FOCUS}`}>
             <ArrowDown aria-hidden="true" className="h-5 w-5" />
           </button>
         </span>
@@ -69,7 +69,7 @@ function Contenu({ id, rang, total, label, icone, copie = false, poignee, fleche
   );
 }
 
-const CLASSE_LIGNE = "flex min-h-16 items-center gap-2 rounded-2xl border-2 bg-carte py-2 pr-2 pl-1";
+const CLASSE_LIGNE = "flex min-h-16 items-center gap-2 rounded-2xl border-2 bg-blanc py-2 pr-2 pl-1";
 
 function Ligne({ reduit, fige, fleche, ...props }: PropsLigne & { reduit: boolean; fige: boolean; fleche: (id: string, sens: "monter" | "descendre") => void }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
@@ -80,7 +80,7 @@ function Ligne({ reduit, fige, fleche, ...props }: PropsLigne & { reduit: boolea
   const style: CSSProperties = { transform: CSS.Translate.toString(transform), transition: transition ?? undefined };
   return (
     <li ref={setNodeRef} style={style} data-item data-flip={props.id} {...(fige || isDragging ? { "data-flip-fige": "" } : {})}
-      className={`${CLASSE_LIGNE} ${isDragging ? "border-dashed border-bleu/60 [&>*]:opacity-30" : "border-bord"}`}>
+      className={`${CLASSE_LIGNE} ${isDragging ? "border-dashed border-violet/60 [&>*]:opacity-30" : "border-bord"}`}>
       <Contenu {...props} fleche={fleche} poignee={{ ref: setActivatorNodeRef, ...attributes, ...listeners }} />
     </li>
   );
@@ -149,7 +149,7 @@ export default function Classement({ element: el, etat, valeur, repondre, passer
     <>
       <EnTete element={el} etat={etat} titreId={titreId} />
       <p className="sr-only" aria-live="polite">{annonce}</p>
-      <p className="mt-2 hidden text-sm text-gris pointeur-fin:block">Au clavier : Espace sur une poignée, puis les flèches, puis Espace.</p>
+      <p className="mt-2 hidden text-sm text-encre-douce pointeur-fin:block">Au clavier : Espace sur une poignée, puis les flèches, puis Espace.</p>
       <DndContext sensors={capteurs} collisionDetection={closestCenter} modifiers={[restrictToVerticalAxis]} onDragStart={soulever} onDragOver={survol} onDragEnd={poser} onDragCancel={finir}
         accessibility={{
           announcements: annonces,
@@ -166,7 +166,7 @@ export default function Classement({ element: el, etat, valeur, repondre, passer
         {typeof document !== "undefined" && createPortal(
           <DragOverlay modifiers={[restrictToVerticalAxis]} dropAnimation={reduit ? null : { duration: 200, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
             {actif ? (
-              <div data-copie={actif} className={`${CLASSE_LIGNE} cursor-grabbing border-bleu shadow-xl ${reduit ? "" : "scale-[1.02]"}`}>
+              <div data-copie={actif} className={`${CLASSE_LIGNE} cursor-grabbing border-violet shadow-xl ${reduit ? "" : "scale-[1.02]"}`}>
                 <Contenu id={actif} rang={visee ?? ordre.indexOf(actif)} total={ordre.length} label={label(actif)} icone={quiz.envies.find((x) => x.id === actif)?.icone ?? ""} copie />
               </div>
             ) : null}

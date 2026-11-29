@@ -22,7 +22,7 @@ export function BadgeFiabilite({ f, paysId }: { f: Fiabilite; paysId?: string })
   const c = paysId ? completudePays(paysId) : null;
   const [ouvert, setOuvert] = useState(false);
   const id = useId();
-  const style = f.niveau === "complete" ? "bg-bleu-doux text-encre" : f.niveau === "partielle" ? "border border-bord bg-carte text-encre" : "border border-dashed border-gris text-gris";
+  const style = f.niveau === "complete" ? "bg-violet-doux text-encre" : f.niveau === "partielle" ? "border border-bord bg-blanc text-encre" : "border border-dashed border-bord-champ text-encre-douce";
   const niveaux = NIVEAUX_PREUVE.filter((n) => f.parNiveau[n] > 0);
   return (
     <div className="mt-3">
@@ -30,8 +30,8 @@ export function BadgeFiabilite({ f, paysId }: { f: Fiabilite; paysId?: string })
         <ShieldCheck aria-hidden="true" className="h-4 w-4" /> {LIBELLE_FIABILITE[f.niveau]}{f.total > 0 && <span className="tabular-nums">{"\u00a0"}({f.disponibles}{"\u00a0"}sur{"\u00a0"}{f.total})</span>}
         <span className="sr-only"> : voir le détail</span>
       </button>
-      {c && <p className="mt-1 text-sm text-gris">Complétude des données du pays : <span className="tabular-nums">{Math.round(c.part * 100)}{"\u00a0"}%</span> ({c.disponibles} mesures sur {c.total})</p>}
-      <div id={id} hidden={!ouvert} className="mt-2 rounded-xl bg-creux px-3 py-2 text-sm">
+      {c && <p className="mt-1 text-sm text-encre-douce">Complétude des données du pays : <span className="tabular-nums">{Math.round(c.part * 100)}{"\u00a0"}%</span> ({c.disponibles} mesures sur {c.total})</p>}
+      <div id={id} hidden={!ouvert} className="mt-2 rounded-xl bg-canvas px-3 py-2 text-sm">
         <p>{f.disponibles} de tes {f.total} critères ont une valeur pour ce pays. « À vérifier » ne compte jamais. 90{"\u00a0"}% ou plus : complètes ; de 60 à 89{"\u00a0"}% : partielles ; sous 60{"\u00a0"}%, le pays ne peut pas entrer dans ton top 3.</p>
         {niveaux.length > 0 && (
           <ul className="mt-1.5 space-y-0.5">
@@ -56,7 +56,7 @@ function Liste({ titre, items, icone }: { titre: string; items: string[]; icone:
       <ul className="mt-1 space-y-1">
         {items.map((t) => (
           <li key={t} className="flex items-start gap-2 text-sm leading-snug">
-            <I aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 ${icone === "ok" ? "text-lien" : "text-gris"}`} />
+            <I aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 ${icone === "ok" ? "text-violet" : "text-encre-douce"}`} />
             <span className="min-w-0">{t}</span>
           </li>
         ))}
@@ -86,13 +86,13 @@ export function FicheFaisabilite({ f }: { f: Faisabilite }) {
 export function VisaCourt({ v, paysId }: { v: VisaSimple; paysId: string }) {
   return (
     <div className="mt-4 rounded-2xl border border-bord p-4">
-      <p className="text-sm font-medium text-gris">Ton visa</p>
+      <p className="text-sm font-medium text-encre-douce">Ton visa</p>
       <p className="font-semibold break-words">{v.nom}</p>
       <ul className="mt-2 flex flex-wrap gap-2 text-sm">
-        {v.points.map((x) => <li key={x} className="rounded-full bg-creux px-2.5 py-1">{x}</li>)}
+        {v.points.map((x) => <li key={x} className="rounded-full bg-canvas px-2.5 py-1">{x}</li>)}
       </ul>
       {v.lien && <LienOfficiel url={v.lien.url} nom={v.lien.nom} className="mt-3" />}
-      <Link href={`/pays/${paysId}`} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-lien underline">Tout le détail dans le dossier du pays</Link>
+      <Link href={`/pays/${paysId}`} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-violet underline">Tout le détail dans le dossier du pays</Link>
     </div>
   );
 }
@@ -104,8 +104,8 @@ export function FaisabilitePourToi({ paysId }: { paysId: string }) {
   if (!p) return null;
   if (!session || !session.etat.profil.age) {
     return (
-      <p className="mt-3 rounded-2xl border border-dashed border-bord p-4 text-sm text-gris">
-        Fais le quiz pour voir ici les conditions que tu remplis déjà (âge, budget, nationalité). <Link href="/quiz" className="text-lien underline">Faire le quiz</Link>
+      <p className="mt-3 rounded-2xl border border-dashed border-bord p-4 text-sm text-encre-douce">
+        Fais le quiz pour voir ici les conditions que tu remplis déjà (âge, budget, nationalité). <Link href="/quiz" className="text-violet underline">Faire le quiz</Link>
       </p>
     );
   }
@@ -113,7 +113,7 @@ export function FaisabilitePourToi({ paysId }: { paysId: string }) {
   const budget = budgetDe(etat);
   const ligne = calculer(etat).find((l) => l.pays.id === paysId);
   return (
-    <div className="mt-3 rounded-2xl border border-bord bg-carte p-4">
+    <div className="mt-3 rounded-2xl border border-bord bg-blanc p-4">
       <p className="font-semibold">D’après tes réponses au quiz</p>
       {ligne && questionnaireFini(etat) && <BadgeFiabilite f={ligne.fiabilite} paysId={ligne.pays.id} />}
       <FicheFaisabilite f={faisabilite(p, etat.profil, budget)} />

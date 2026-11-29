@@ -53,7 +53,7 @@ export default function Seuil({ element: el, etat, valeur, repondre, passer, lib
   return (
     <>
       <EnTete element={el} etat={etat} titreId={titreId} />
-      <div className={`relative mt-6 overflow-hidden rounded-3xl border border-bord p-5 transition-colors duration-500 ${amb ? amb.classe : "bg-carte"}`}>
+      <div className={`relative mt-6 overflow-hidden rounded-3xl border border-bord p-5 transition-colors duration-500 ${amb ? amb.classe : "bg-blanc"}`}>
         {amb?.classe === "fond-neige" && <Flocons />}
         <div className="relative">
           {amb && (
@@ -65,17 +65,17 @@ export default function Seuil({ element: el, etat, valeur, repondre, passer, lib
           {!temperature && el.mesure === "vol" && <Trajet part={part} />}
           <p className="mt-2 text-center text-2xl font-bold" aria-hidden="true">{texte}</p>
           <input type="range" min={el.min} max={el.max} step={el.pas} value={n} onChange={(e) => setN(Number(e.target.value))}
-            aria-labelledby={titreId ?? "titre-ecran"} aria-valuetext={texte} className="mt-3 h-10 w-full accent-bleu" />
+            aria-labelledby={titreId ?? "titre-ecran"} aria-valuetext={texte} className="mt-3 h-10 w-full accent-violet" />
           <div className="mt-1 flex justify-between text-sm font-medium" aria-hidden="true"><span>{el.min}{" "}{el.unite}</span><span>{el.max}{" "}{el.unite}</span></div>
-          <label className="mt-4 flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border-2 border-bord bg-carte px-4 py-2 font-semibold has-[:checked]:border-encre">
-            <input type="checkbox" checked={ferme} onChange={(e) => setFerme(e.target.checked)} className="h-5 w-5 accent-bleu" />
-            <span>C’est non négociable <span className="block text-sm font-normal text-gris">Facultatif. Sinon, tu préfères seulement éviter.</span></span>
+          <label className="mt-4 flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border-2 border-bord bg-blanc px-4 py-2 font-semibold has-[:checked]:border-encre">
+            <input type="checkbox" checked={ferme} onChange={(e) => setFerme(e.target.checked)} className="h-5 w-5 accent-violet" />
+            <span>C’est non négociable <span className="block text-sm font-normal text-encre-douce">Facultatif. Sinon, tu préfères seulement éviter.</span></span>
           </label>
         </div>
       </div>
       <Actions passer={passer} libellePasser={libellePasser}>
         <button type="button" data-valider onClick={() => repondre({ niveau: ferme ? "redhibitoire" : "eviter", seuil: String(n) })} className={BOUTON_PLEIN}>Valider ce seuil</button>
-        <button type="button" onClick={() => repondre({ niveau: "ok" })} className={`min-h-12 w-full rounded-2xl border-2 border-bord bg-carte px-5 text-base font-semibold hover:border-bleu lg:w-auto ${FOCUS}`}>Aucune limite</button>
+        <button type="button" onClick={() => repondre({ niveau: "ok" })} className={`min-h-12 w-full rounded-2xl border-2 border-bord bg-blanc px-5 text-base font-semibold hover:border-violet lg:w-auto ${FOCUS}`}>Aucune limite</button>
       </Actions>
     </>
   );

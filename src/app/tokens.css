@@ -1,6 +1,7 @@
 /* Généré par npm run contraste (scripts/contraste.mjs). Ne pas modifier à la main. */
-/* Tokens de la direction artistique (docs/DA.md, sections 13 et 20.7), seulement pour /prototypes. */
-.proto {
+/* Couleurs de la direction artistique (docs/DA.md, sections 13, 20.7 et 21), pour tout le site et les prototypes. */
+/* Utilisées par globals.css (@theme : bg-violet, text-encre-douce…) et par les prototypes (var(--violet)…). */
+:root {
   --violet: #5B4BDB;
   --menthe: #2EC4A0;
   --corail: #FF7A59;

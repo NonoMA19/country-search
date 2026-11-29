@@ -5,31 +5,82 @@
    « pointeur-fin » : une souris ou un pavé tactile (survol possible) ; le reste du temps, un doigt. */
 @custom-variant pointeur-fin (@media (hover: hover) and (pointer: fine));
 
-/* Palette Ardoise et bleu (provisoire). Thème clair seulement : pas de mode sombre (docs/DA.md, section 21, point 2). */
+/* ---------- Tokens de la direction artistique (docs/DA.md, sections 13, 20.7 et 21) ----------
+   Couleurs : src/app/tokens.css, généré par npm run contraste (ratios contrôlés), chargé par le layout racine.
+   Thème clair seulement : pas de mode sombre (section 21, point 2). Les prototypes lisent les mêmes tokens. */
 :root {
-  --fond: #f8fafc;
-  --encre: #0f172a;
-  --carte: #ffffff;
-  --bord: #e2e8f0;
-  --gris: #5e6e84; /* #64748b assombri : 4,5:1 au moins sur --creux (#f1f5f9) */
-  --lien: #2563eb;
-  --bleu-doux: #dbeafe;
-  --creux: #f1f5f9;
+  /* Rayons (section 13) : boutons et champs 12 px, cartes 16 px, grandes cartes 18 px. */
+  --rayon-bouton: 12px;
+  --rayon-carte: 16px;
+  --rayon-carte-grande: 18px;
+  --rayon-pilule: 999px;
+  /* Espacements : base de 4 px (la même que l'échelle de Tailwind : p-1 = 4 px, p-4 = 16 px…). */
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 12px;
+  --espace-4: 16px;
+  --espace-5: 24px;
+  --espace-6: 32px;
+  --espace-7: 40px;
+  --espace-8: 48px;
+  --espace-9: 64px;
+  /* Ombre légère, seulement pour ce qui doit se détacher. */
+  --ombre-douce: 0 1px 2px rgb(42 35 80 / 0.06), 0 4px 16px rgb(42 35 80 / 0.06);
+  /* Typographie (section 13) : téléphone (-m), puis ordinateur à 1024 px (-d). */
+  --t-h1-m: 2rem;
+  --t-h1-d: 2.75rem;
+  --t-h2-m: 1.625rem;
+  --t-h2-d: 1.875rem;
+  --t-h3-m: 1.25rem;
+  --t-h3-d: 1.375rem;
+  --t-corps: 1rem;
+  --t-second: 0.875rem;
+  --t-label-m: 0.8125rem;
+  --t-label-d: 0.875rem;
+  /* Durées (section 12). */
+  --d-selection: 180ms;
+  --d-ecran: 220ms;
+  --d-chapitre: 260ms;
+  --d-classement: 300ms;
+  --d-revele: 220ms;
+  --d-resultat: 300ms;
+  --d-fiche: 220ms;
 }
 
-
+/* Les couleurs en classes Tailwind : bg-violet, text-encre-douce, border-bord-champ… */
 @theme inline {
-  --color-ardoise: #0f172a;
-  --color-bleu: #2563eb;
-  --color-fond: var(--fond);
+  --color-violet: var(--violet);
+  --color-menthe: var(--menthe);
+  --color-corail: var(--corail);
+  --color-jaune: var(--jaune);
+  --color-bleu: var(--bleu);
   --color-encre: var(--encre);
-  --color-carte: var(--carte);
-  --color-bord: var(--bord);
-  --color-gris: var(--gris);
-  --color-lien: var(--lien);
+  --color-canvas: var(--canvas);
+  --color-blanc: var(--blanc);
+  --color-violet-doux: var(--violet-doux);
+  --color-menthe-doux: var(--menthe-doux);
+  --color-corail-doux: var(--corail-doux);
+  --color-jaune-doux: var(--jaune-doux);
   --color-bleu-doux: var(--bleu-doux);
-  --color-creux: var(--creux);
+  --color-violet-fonce: var(--violet-fonce);
+  --color-menthe-fonce: var(--menthe-fonce);
+  --color-corail-fonce: var(--corail-fonce);
+  --color-jaune-fonce: var(--jaune-fonce);
+  --color-bleu-fonce: var(--bleu-fonce);
+  --color-encre-douce: var(--encre-douce);
+  --color-succes: var(--succes);
+  --color-attention: var(--attention);
+  --color-erreur: var(--erreur);
+  --color-succes-doux: var(--succes-doux);
+  --color-attention-doux: var(--attention-doux);
+  --color-erreur-doux: var(--erreur-doux);
+  --color-bord: var(--bord);
+  --color-bord-champ: var(--bord-champ);
   --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --radius-bouton: var(--rayon-bouton);
+  --radius-carte: var(--rayon-carte);
+  --radius-carte-grande: var(--rayon-carte-grande);
+  --shadow-douce: var(--ombre-douce);
 }
 
 /* La barre d'action collée en bas du quiz ne doit jamais cacher l'élément qui reçoit le focus. */
@@ -41,7 +92,7 @@ html {
 }
 
 body {
-  background: var(--fond);
+  background: var(--canvas);
   color: var(--encre);
   font-family: var(--font-figtree), system-ui, sans-serif;
 }

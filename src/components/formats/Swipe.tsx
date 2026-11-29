@@ -15,11 +15,11 @@ const DUREE_ENVOL = 300; // ms (provisoire, à revoir avec la direction artistiq
 type Geste = { x: number; y: number; dx: number; dy: number };
 const sensDuGeste = (dx: number, dy: number): ReponseSwipe | null =>
   dy > SEUIL && dy > Math.abs(dx) ? "depend" : dx > SEUIL ? "oui" : dx < -SEUIL ? "non" : null;
-const TEINTE: Record<ReponseSwipe, string> = { oui: "border-bleu bg-bleu-doux", non: "border-gris bg-creux", depend: "border-bord bg-creux" };
+const TEINTE: Record<ReponseSwipe, string> = { oui: "border-violet bg-violet-doux", non: "border-bord-champ bg-canvas", depend: "border-bord bg-canvas" };
 const TAMPON: Record<ReponseSwipe, string> = {
-  oui: "left-4 top-4 -rotate-12 border-bleu text-lien",
-  non: "right-4 top-4 rotate-12 border-gris text-gris",
-  depend: "bottom-4 left-1/2 -translate-x-1/2 border-gris text-gris",
+  oui: "left-4 top-4 -rotate-12 border-violet text-violet",
+  non: "right-4 top-4 rotate-12 border-bord-champ text-encre-douce",
+  depend: "bottom-4 left-1/2 -translate-x-1/2 border-bord-champ text-encre-douce",
 };
 
 // Une phrase par carte, deux cartes en pile derrière. Glisser à droite : « Ça me correspond » ; à gauche : « Pas vraiment » ;
@@ -97,19 +97,19 @@ export default function Swipe({ element: el, etat, valeur, repondre, passer, lib
   const tendance: ReponseSwipe | null = !geste ? null
     : sensDuGeste(geste.dx, geste.dy) ?? (Math.abs(geste.dx) > 25 || geste.dy > 25 ? (geste.dy > Math.abs(geste.dx) ? "depend" : geste.dx > 0 ? "oui" : "non") : null);
   const intensite = geste ? Math.min(1, Math.max(Math.abs(geste.dx), Math.max(0, geste.dy)) / SEUIL) : 0;
-  const etatBouton = (r: ReponseSwipe) => `${precedente === r ? "border-bleu bg-bleu-doux" : "border-bord bg-carte hover:border-bleu"}`;
+  const etatBouton = (r: ReponseSwipe) => `${precedente === r ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"}`;
 
   return (
     <>
       <EnTete element={el} etat={etat} titreId={titreId} />
       <div className="mt-4 flex items-center justify-center gap-2" role="img" aria-label={`Phrase ${Math.min(i + 1, phrases.length)} sur ${phrases.length}`}>
-        {phrases.map((p, k) => <span key={p.id} className={`h-2.5 w-2.5 rounded-full transition-colors ${k < i ? "bg-bleu" : k === i ? "bg-bleu/50 ring-2 ring-bleu ring-offset-2 ring-offset-fond" : "bg-bord"}`} />)}
+        {phrases.map((p, k) => <span key={p.id} className={`h-2.5 w-2.5 rounded-full transition-colors ${k < i ? "bg-violet" : k === i ? "bg-violet/50 ring-2 ring-violet ring-offset-2 ring-offset-canvas" : "bg-bord"}`} />)}
       </div>
       <p className="sr-only" aria-live="polite">Phrase {Math.min(i + 1, phrases.length)} sur {phrases.length}{phrase ? ` : ${phrase.texte}` : ""}</p>
       {phrase && (
         <div className="relative mx-auto mt-4 w-full max-w-[340px] select-none">
           {[2, 1].map((k) => phrases[i + k] && (
-            <div key={k} aria-hidden="true" className="absolute inset-x-0 top-0 h-full rounded-3xl border-2 border-bord bg-carte transition-transform duration-300"
+            <div key={k} aria-hidden="true" className="absolute inset-x-0 top-0 h-full rounded-3xl border-2 border-bord bg-blanc transition-transform duration-300"
               style={{ transform: `translateY(${k * 10}px) scale(${1 - k * 0.04})`, opacity: 1 - k * 0.25 }} />
           ))}
           <div
@@ -125,10 +125,10 @@ export default function Swipe({ element: el, etat, valeur, repondre, passer, lib
             onPointerUp={lacher}
             onPointerCancel={() => setGeste(null)}
             style={geste && !mouvementReduitActif() ? { transform: `translate(${geste.dx}px, ${Math.max(0, geste.dy)}px) rotate(${geste.dx / 20}deg)` } : undefined}
-            className={`relative flex min-h-52 touch-none items-center justify-center rounded-3xl border-2 p-6 text-center shadow-md transition-colors ${tendance ? TEINTE[tendance] : "border-bord bg-carte"} ${FOCUS}`}
+            className={`relative flex min-h-52 touch-none items-center justify-center rounded-3xl border-2 p-6 text-center shadow-md transition-colors ${tendance ? TEINTE[tendance] : "border-bord bg-blanc"} ${FOCUS}`}
           >
             {tendance && (
-              <span aria-hidden="true" style={{ opacity: intensite }} className={`absolute rounded-lg border-2 bg-carte px-2 py-0.5 text-sm font-bold tracking-wide uppercase ${TAMPON[tendance]}`}>
+              <span aria-hidden="true" style={{ opacity: intensite }} className={`absolute rounded-lg border-2 bg-blanc px-2 py-0.5 text-sm font-bold tracking-wide uppercase ${TAMPON[tendance]}`}>
                 {LIBELLE_SWIPE[tendance]}
               </span>
             )}
@@ -152,9 +152,9 @@ export default function Swipe({ element: el, etat, valeur, repondre, passer, lib
           {LIBELLE_SWIPE.oui}
         </button>
       </div>
-      <p className="mt-2 text-center text-xs text-gris">« Ça dépend » ne compte pas dans ton classement. Tu peux aussi glisser la carte vers le bas.</p>
+      <p className="mt-2 text-center text-xs text-encre-douce">« Ça dépend » ne compte pas dans ton classement. Tu peux aussi glisser la carte vers le bas.</p>
       {i > 0 && (
-        <button type="button" onClick={annuler} className={`mt-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-xl px-2 text-sm font-medium text-lien ${FOCUS}`}>
+        <button type="button" onClick={annuler} className={`mt-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-xl px-2 text-sm font-medium text-violet ${FOCUS}`}>
           <Undo2 aria-hidden="true" className="h-4 w-4" /> Revenir à la phrase précédente
         </button>
       )}

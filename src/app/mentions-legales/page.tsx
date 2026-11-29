@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function MentionsLegales() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-8">
-      <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-lien underline">Accueil</Link>
+      <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-violet underline">Accueil</Link>
       <h1 className="mt-2 text-3xl font-bold tracking-tight">Mentions légales</h1>
 
       <section className="mt-8">
@@ -33,7 +33,7 @@ export default function MentionsLegales() {
           Site édité par NonoMA19, à titre personnel et non commercial. Projet gratuit, sans publicité et sans affiliation.
           Hébergement : Vercel.
         </p>
-        <p className="mt-3 text-gris">
+        <p className="mt-3 text-encre-douce">
           Il n’y a pas encore d’adresse de contact : elle sera ajoutée ici dès qu’elle existera.
         </p>
       </section>
@@ -59,17 +59,17 @@ export default function MentionsLegales() {
 
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Sources et leurs licences</h2>
-        <p className="mt-3 text-gris">
+        <p className="mt-3 text-encre-douce">
           Quand une licence ne permet pas de réutiliser le contenu, on donne seulement le lien, sans rien recopier.
         </p>
         <ul className="mt-3 space-y-2 text-sm">
           {Object.entries(sources).filter(([id]) => id !== "notre-avis").map(([id, s]) => (
             <li key={id}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-lien underline">{s.nom}</a>. Licence : {s.licence}.
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-violet underline">{s.nom}</a>. Licence : {s.licence}.
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm"><Link href="/methode" className="text-lien underline">Voir la méthode de calcul</Link></p>
+        <p className="mt-3 text-sm"><Link href="/methode" className="text-violet underline">Voir la méthode de calcul</Link></p>
       </section>
 
       <PiedDePage />

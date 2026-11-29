@@ -1,4 +1,4 @@
-# Contrastes des prototypes
+# Contrastes de la direction artistique (prototypes et site)
 
 Généré par `npm run contraste` (`scripts/contraste.mjs`). Formule WCAG 2.2. Seuils : 4,5:1 pour le texte, 3:1 pour les icônes et les traits qui portent une information.
 Les couleurs de marque du brief ne bougent pas. Les versions foncées et le texte secondaire foncent, teinte gardée, jusqu'à passer partout où ils servent.
@@ -84,6 +84,25 @@ Les couleurs de marque du brief ne bougent pas. Les versions foncées et le text
 | bord-champ #908AAE | blanc #FFFFFF | contour d'un champ ou d'une liste | 3:1 | 2,10 | 3,26 | ✓ |
 | bord-champ #908AAE | canvas #F7F7F3 | contour d'un champ ou d'une liste | 3:1 | 1,96 | 3,04 | ✓ |
 | erreur #A33E42 | blanc #FFFFFF | contour d'un champ en erreur | 3:1 | 6,32 | 6,32 | ✓ |
+| encre #2A2350 | bord #E4E1EE | bouton désactivé (site) | 4,5:1 | 11,21 | 11,21 | ✓ |
+| blanc #FFFFFF | encre #2A2350 | badge « porte difficile » (résultat) | 4,5:1 | 14,44 | 14,44 | ✓ |
+| violet #5B4BDB | bord #E4E1EE | barre de progression, thermomètre, jauges sur leur piste (site) | 3:1 | 4,69 | 4,69 | ✓ |
+| encre-douce #615C80 | canvas #F7F7F3 | repère du milieu des jauges du départage (site) | 3:1 | 5,84 | 5,84 | ✓ |
+| erreur #A33E42 | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 4,90 | 4,90 | ✓ |
+| erreur #A33E42 | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 6,32 | 6,32 | ✓ |
+| corail-fonce #B8432A | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 4,21 | 4,21 | ✓ |
+| corail-fonce #B8432A | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 5,42 | 5,42 | ✓ |
+| attention #87521C | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 5,01 | 5,01 | ✓ |
+| attention #87521C | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 6,45 | 6,45 | ✓ |
+| menthe-fonce #1B7A64 | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 4,06 | 4,06 | ✓ |
+| menthe-fonce #1B7A64 | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 5,23 | 5,23 | ✓ |
+| succes #176B4B | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 5,03 | 5,03 | ✓ |
+| succes #176B4B | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 6,48 | 6,48 | ✓ |
+| encre #2A2350 | bleu-doux #EAF3F8 | décor des seuils (site) | 4,5:1 | 12,84 | 12,84 | ✓ |
+| encre #2A2350 | bord #E4E1EE | décor des seuils (site) | 4,5:1 | 11,21 | 11,21 | ✓ |
+| encre #2A2350 | menthe-doux #E3F7F1 | décor des seuils (site) | 4,5:1 | 12,95 | 12,95 | ✓ |
+| encre #2A2350 | jaune-doux #FFF6D8 | décor des seuils (site) | 4,5:1 | 13,35 | 13,35 | ✓ |
+| encre #2A2350 | corail-doux #FFF0EA | décor des seuils (site) | 4,5:1 | 13,00 | 13,00 | ✓ |
 
 ## Contrôles : couleurs vives du brief hors texte
 

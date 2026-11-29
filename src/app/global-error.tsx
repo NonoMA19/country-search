@@ -8,7 +8,7 @@ export default function ErreurGlobale({ error }: { error: unknown; retry: () => 
   if (typeof window !== "undefined") console.error(error);
   return (
     <html lang="fr">
-      <body className="flex min-h-dvh flex-col bg-fond text-encre">
+      <body className="flex min-h-dvh flex-col bg-canvas text-encre">
         <Erreur titre="Oups, le site n’a pas pu s’afficher" />
       </body>
     </html>
