@@ -1,0 +1,30 @@
+/* Généré par npm run contraste (scripts/contraste.mjs). Ne pas modifier à la main. */
+/* Tokens de la direction artistique (docs/DA.md, sections 13 et 20.7), seulement pour /prototypes. */
+.proto {
+  --violet: #5B4BDB;
+  --menthe: #2EC4A0;
+  --corail: #FF7A59;
+  --jaune: #F3CA61;
+  --bleu: #B8DCEC;
+  --encre: #2A2350;
+  --canvas: #F7F7F3;
+  --blanc: #FFFFFF;
+  --violet-doux: #EEEAFE;
+  --menthe-doux: #E3F7F1;
+  --corail-doux: #FFF0EA;
+  --jaune-doux: #FFF6D8;
+  --bleu-doux: #EAF3F8;
+  --violet-fonce: #4A3BC4;
+  --menthe-fonce: #1B7A64;
+  --corail-fonce: #B8432A;
+  --jaune-fonce: #8A6508;
+  --bleu-fonce: #26739A;
+  --encre-douce: #615C80;
+  --succes: #176B4B;
+  --attention: #87521C;
+  --erreur: #A33E42;
+  --succes-doux: #E5F3EC;
+  --attention-doux: #FBF0E2;
+  --erreur-doux: #FBEAEA;
+  --bord: #E4E1EE;
+}

@@ -34,8 +34,8 @@ Résumé · Visa et statut possible (UE, PVT, VIE, visa de travail) · Double na
 ## Technique
 Next.js, TypeScript, Tailwind. Contenu des fiches en fichiers Markdown dans /content. Pas de base de données en version 1. Site pensé d'abord pour le téléphone, accessible, rapide.
 
-## Design (provisoire)
-Sobre, moderne, orienté travail, jamais « vacances ». Palette Ardoise et bleu : #0F172A, #2563EB, #64748B, #F8FAFC. Mascotte pas encore choisie : laisser un emplacement vide.
+## Design
+La direction artistique est décrite dans `docs/DA.md` (la section 20 prévaut sur le reste). Elle remplace l’ancienne palette « Ardoise et bleu » et abandonne la mascotte : ne pas en réintroduire. Prototypes et diagnostic : `/prototypes` et `docs/prototypes/`.
 
 ## Licences
 Code : MIT. Contenu des fiches : CC BY-SA 4.0.
@@ -340,3 +340,15 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 **Ce qui reste à faire**
 - Voir les idées (« Prompt 8, à surveiller », pondération de la langue, lien VIE).
 
+
+### 29 novembre 2026 : audit de la DA et prototypes (brief `docs/DA.md`, étapes 1 à 3)
+**Ce qui est fait** (branche `da/prototypes`, non fusionnée ; site réel, moteur et `content/` inchangés)
+- Diagnostic : `docs/prototypes/diagnostic.md` (à garder, à améliorer, à créer, obsolète ; polices, couleurs codées en dur, emojis).
+- Figtree (400, 600, 700, 800, chiffres tabulaires) et tokens chargés seulement sous `/prototypes` (`src/app/prototypes/layout.tsx`, `tokens.css`, `proto.css`).
+- `npm run contraste` (`scripts/contraste.mjs`) : 51 paires texte et fond réellement utilisées, sur blanc et #F7F7F3 ; les versions foncées de la correction 20.7 passent sans ajustement (`docs/prototypes/contrastes.md`).
+- `npm run prototypes` (`scripts/prototypes.ts`) : le profil type « Karim » passe par le vrai moteur ; `src/app/prototypes/donnees.json` nourrit les prototypes (aucun chiffre écrit à la main).
+- 5 pages en noindex : `/prototypes/accueil`, `question`, `destinations`, `resultat`, `visa`, chacune en 3 intensités (`?intensite=1`, `2`, `3`).
+- `npm run captures:prototypes` (`scripts/e2e/prototypes.mjs`) : captures 375 et 1440 px dans `docs/prototypes/`, 95 vérifications (clavier, défilement horizontal, console, noindex, mouvement réduit).
+
+**Ce qui reste à faire**
+- Étape 4 : valider le système visuel (voir les décisions listées dans le rapport de la session).
