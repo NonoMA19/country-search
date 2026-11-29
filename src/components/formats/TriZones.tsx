@@ -34,7 +34,7 @@ function CartesATouchers({ element: el, valeur, repondre, passer, libellePasser,
           const portrait = !c.mesures.length || !c.mesures.every(mesureClassante);
           return (
             <button key={c.id} type="button" data-option aria-pressed={actif} aria-disabled={bloque || undefined} onClick={() => basculer(c.id)}
-              className={`carte-touche relative flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center ${actif ? "border-violet bg-violet-doux" : bloque ? "border-bord bg-blanc opacity-45" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+              className={`carte-reponse min-h-28 items-center justify-center gap-2 px-2 py-3 text-center ${FOCUS}`}>
               {c.emoji && <Emoji nom={c.emoji} className="h-10 w-10" />}
               <span lang="fr" className="text-sm leading-tight font-semibold hyphens-auto">{c.label}</span>
               {portrait && <span className="text-xs leading-tight text-encre-douce">Enrichit ton portrait</span>}
@@ -68,7 +68,7 @@ function Zones({ element: el, valeur, repondre, passer, libellePasser, titreId }
         {el.cartes.map((c) => {
           const portrait = !c.mesures.length || !c.mesures.every(mesureClassante);
           return (
-            <li key={c.id} className="rounded-2xl border border-bord bg-blanc p-3">
+            <li key={c.id} className="surface p-3">
               <p id={`${el.id}-${c.id}`} className="font-semibold leading-snug">{c.label}</p>
               {(c.phrase || portrait) && <p className="mt-0.5 text-xs text-encre-douce">{portrait ? "Pas encore assez de données pays : enrichit ton portrait." : c.phrase}</p>}
               <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-labelledby={`${el.id}-${c.id}`}>
@@ -77,7 +77,7 @@ function Zones({ element: el, valeur, repondre, passer, libellePasser, titreId }
                   return (
                     <button key={z.id} type="button" aria-pressed={actif} lang="fr"
                       onClick={() => setChoix((x) => { const y = { ...x }; if (actif) delete y[c.id]; else y[c.id] = z.id; return y; })}
-                      className={`min-h-12 min-w-0 rounded-xl border-2 px-0.5 text-center text-[13px] leading-tight font-semibold hyphens-auto min-[360px]:text-sm ${actif ? (z.id === "indispensable" ? "border-encre bg-encre text-canvas" : "border-violet bg-violet-doux") : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+                      className={`carte-reponse min-h-12 min-w-0 items-center justify-center rounded-xl px-0.5 text-center text-[13px] leading-tight font-semibold hyphens-auto min-[360px]:text-sm ${actif && z.id === "indispensable" ? "border-encre bg-encre text-canvas shadow-none" : ""} ${FOCUS}`}>
                       {z.label}
                     </button>
                   );

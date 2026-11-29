@@ -6,7 +6,7 @@ import Drapeau from "@/components/Drapeau";
 import type { BlindTest as TBlind } from "@/lib/donnees";
 import { cartesBlind, paysBlind, type FaitBlind } from "@/lib/blind";
 import { pays } from "@/lib/pays";
-import { Actions, BOUTON_PLEIN, EnTete, FOCUS, type PropsFormat } from "./commun";
+import { Actions, BOUTON_DISCRET, BOUTON_PLEIN, EnTete, FOCUS, type PropsFormat } from "./commun";
 
 const LETTRES = ["A", "B", "C", "D"];
 // Du rouge (défavorable pour toi) au vert (favorable), selon la note de 1 à 5. Thèmes de goût : violet neutre.
@@ -54,8 +54,9 @@ export default function BlindTest({ element: el, etat, repondre, passer, libelle
           const actif = choix === c.pays;
           const p = pays.find((x) => x.id === c.pays)!;
           return (
-            <button key={c.pays} type="button" data-option aria-pressed={actif} disabled={!!choix && !actif} onClick={() => setChoix(c.pays)}
-              className={`rounded-2xl border-2 p-3 text-left transition-colors disabled:opacity-60 ${actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+            <button key={c.pays} type="button" data-option aria-pressed={actif} aria-disabled={(!!choix && !actif) || undefined} aria-describedby={choix && !actif ? `${el.id}-choisi` : undefined}
+              onClick={() => { if (!choix) setChoix(c.pays); }}
+              className={`carte-reponse p-3 ${FOCUS}`}>
               <span className="flex items-center gap-2 text-lg font-semibold">
                 {choix ? <><Drapeau iso2={p.iso2} className="h-4 w-6" /> {p.nom}</> : `Pays ${LETTRES[i]}`}
                 {actif && <Check aria-hidden="true" className="ml-auto h-5 w-5 text-violet" />}
@@ -67,12 +68,12 @@ export default function BlindTest({ element: el, etat, repondre, passer, libelle
           );
         })}
       </div>
-      {choix && <p role="status" className="mt-4 rounded-2xl bg-canvas px-4 py-3">C’était {pays.find((x) => x.id === choix)?.le}. Les pays qui lui ressemblent passent un peu devant.</p>}
+      {choix && <p id={`${el.id}-choisi`} role="status" className="mt-4 rounded-carte bg-blanc px-4 py-3 border border-bord">C’était {pays.find((x) => x.id === choix)?.le}. Les pays qui lui ressemblent passent un peu devant.</p>}
       <Actions passer={passer} libellePasser={libellePasser}>
         <button type="button" disabled={!choix} data-valider onClick={() => choix && repondre({ choix, faits: faits.join(","), pays: cartes.map((c) => c.pays).join(",") })} className={BOUTON_PLEIN}>
           {choix ? "Continuer" : "Choisis un pays"}
         </button>
-        {choix && <button type="button" onClick={() => setChoix(null)} className={`min-h-11 w-full rounded-2xl text-base font-medium text-violet underline lg:w-auto ${FOCUS}`}>Changer de choix</button>}
+        {choix && <button type="button" onClick={() => setChoix(null)} className={`${BOUTON_DISCRET} text-violet underline ${FOCUS}`}>Changer de choix</button>}
       </Actions>
     </>
   );

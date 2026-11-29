@@ -4,7 +4,7 @@ import { ArrowRight, CircleAlert, CircleCheck, DoorOpen, FileDown, Info, Scale, 
 import donnees from "../donnees.json";
 import Illustration from "../_composants/Image";
 import Logo from "../_composants/Logo";
-import Onglets from "../_composants/Onglets";
+import Onglets from "@/components/Onglets";
 
 export const metadata: Metadata = { title: "Aperçu du résultat : Japon" };
 

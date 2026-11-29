@@ -47,7 +47,7 @@ export default function BoutonDossier({ paysId }: { paysId: string }) {
 
   return (
     <>
-      <button type="button" onClick={telecharger} disabled={enCours} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-violet px-5 font-semibold text-blanc hover:bg-violet-fonce disabled:opacity-50 sm:w-auto">
+      <button type="button" onClick={telecharger} disabled={enCours} className="btn-principal w-full sm:w-auto">
         <Download aria-hidden="true" className="h-5 w-5" /> {enCours ? "Préparation…" : "Télécharger mon dossier (PDF)"}
       </button>
       <ErreurPdf visible={erreur} />

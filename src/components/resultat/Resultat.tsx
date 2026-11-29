@@ -157,7 +157,7 @@ function CartePays({ ligne, rang, egalite, etat, points, budget, provisoire = fa
   };
 
   return (
-    <article className="rounded-3xl border border-bord bg-blanc p-4 shadow-sm sm:p-6">
+    <article className="rounded-carte-grande border border-bord bg-blanc p-4 shadow-sm sm:p-6">
       <p className="text-sm font-medium text-encre-douce">
         N° {rang}
         {egalite && ` · ${egalite}`}
@@ -208,10 +208,10 @@ function CartePays({ ligne, rang, egalite, etat, points, budget, provisoire = fa
       </details>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap">
-        <Link href={`/pays/${p.id}`} className="inline-flex min-h-13 min-w-0 items-center justify-center gap-2 rounded-2xl bg-violet px-3 text-center font-semibold break-words text-blanc hover:bg-violet-fonce lg:px-6">
+        <Link href={`/pays/${p.id}`} className="btn-principal min-w-0 px-3 break-words lg:px-6">
           <FolderOpen aria-hidden="true" className="h-5 w-5" /> Ouvrir le dossier
         </Link>
-        <button type="button" onClick={pdf} disabled={enCours} className="inline-flex min-h-13 min-w-0 items-center justify-center gap-2 rounded-2xl border border-bord bg-blanc px-3 text-center font-semibold break-words hover:border-violet disabled:opacity-50 lg:px-6">
+        <button type="button" onClick={pdf} disabled={enCours} className="btn-secondaire min-w-0 px-3 break-words lg:px-6">
           <Download aria-hidden="true" className="h-5 w-5" /> {enCours ? "Préparation…" : "Télécharger le PDF"}
         </button>
       </div>
@@ -225,7 +225,7 @@ function CarteSurprise({ s, remonter, voir }: { s: Surprise; remonter: () => voi
   const p = s.ligne.pays;
   const Le = p.le.charAt(0).toUpperCase() + p.le.slice(1);
   return (
-    <article className="rounded-3xl border border-dashed border-violet bg-blanc p-4 sm:p-6">
+    <article className="rounded-carte-grande border border-dashed border-violet bg-blanc p-4 sm:p-6">
       <div className="flex items-center gap-3">
         <Drapeau iso2={p.iso2} className="h-8 w-12" />
         <h3 className="min-w-0 text-xl font-bold break-words">{p.nom}</h3>
@@ -240,13 +240,13 @@ function CarteSurprise({ s, remonter, voir }: { s: Surprise; remonter: () => voi
       {s.argent && <p className="mt-2 flex items-start gap-2 text-sm font-medium"><CircleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-encre-douce" /><span>{s.argent}</span></p>}
       <div className="mt-4 flex flex-wrap gap-3">
         {s.cause === "priorites" || s.cause === "repli" ? (
-          <button type="button" onClick={voir} className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl bg-violet px-4 font-semibold text-blanc hover:bg-violet-fonce">Voir sa fiche</button>
+          <button type="button" onClick={voir} className="btn-principal px-4">Voir sa fiche</button>
         ) : (
-          <button type="button" onClick={remonter} className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl bg-violet px-4 font-semibold text-blanc hover:bg-violet-fonce">
+          <button type="button" onClick={remonter} className="btn-principal px-4">
             <ArrowUp aria-hidden="true" className="h-5 w-5" /> Le remonter
           </button>
         )}
-        <Link href={`/pays/${p.id}`} className="inline-flex min-h-12 items-center rounded-2xl border border-bord px-4 font-semibold hover:border-violet">Ouvrir le dossier</Link>
+        <Link href={`/pays/${p.id}`} className="btn-secondaire px-4">Ouvrir le dossier</Link>
       </div>
     </article>
   );
@@ -346,7 +346,7 @@ export default function Resultat() {
       <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-10">
         <h1 className="text-2xl font-semibold">Pas encore de résultat</h1>
         <p className="mt-2 text-encre-douce">Fais d’abord le quiz : il ne prend que quelques minutes.</p>
-        <Link href="/quiz" className="mt-6 inline-flex min-h-14 items-center justify-center rounded-2xl bg-violet px-8 text-lg font-semibold text-blanc">Commencer le quiz</Link>
+        <Link href="/quiz" className="btn-principal mt-6 px-8">Commencer le quiz</Link>
       </main>
     );
   }
@@ -406,7 +406,7 @@ export default function Resultat() {
       {provisoire && !rienRepondu && (
         <p role="status" className="mt-4 rounded-2xl border border-bord bg-blanc p-4 font-medium">Résultat provisoire : tu as répondu à peu de questions. Le classement peut encore beaucoup changer. <button type="button" onClick={affiner} className="inline-flex min-h-11 items-center text-violet underline">Répondre à plus de questions</button></p>
       )}
-      <details open className="group mt-5 rounded-3xl border border-bord bg-canvas">
+      <details open className="group mt-5 rounded-carte-grande border border-bord bg-canvas">
         <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 px-4 font-semibold">
           <span>Ton portrait</span>
           <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
@@ -429,7 +429,7 @@ export default function Resultat() {
               <p className="mt-3 font-semibold">Réponds au moins à ces 3 questions, celles qui comptent le plus :</p>
               <div className="mt-2 grid gap-2 lg:flex lg:flex-wrap">
                 {[["envies", "Tes critères"], ["objectif", "Ton projet"], ["valeurs", "Tes valeurs"]].map(([id, nom]) => (
-                  <button key={id} type="button" onClick={() => revoirQuestion(id)} className="min-h-12 rounded-2xl border border-bord px-4 text-left font-semibold hover:border-violet">{nom}</button>
+                  <button key={id} type="button" onClick={() => revoirQuestion(id)} className="btn-secondaire justify-start px-4 text-left">{nom}</button>
                 ))}
               </div>
             </div>
@@ -469,7 +469,7 @@ export default function Resultat() {
       </section>
 
       {surprise && !rienRepondu && (
-        <section aria-labelledby="titre-surprise" className="mt-8 rounded-3xl border-2 border-dashed border-violet bg-violet-doux/40 p-4 sm:p-6">
+        <section aria-labelledby="titre-surprise" className="mt-8 rounded-carte-grande border-2 border-dashed border-violet bg-violet-doux/40 p-4 sm:p-6">
           <h2 id="titre-surprise" className="flex items-center gap-2 text-xl font-semibold"><Sparkles aria-hidden="true" className="h-5 w-5 text-violet" /> Le pays surprise</h2>
           <p className="mt-1 text-sm text-encre-douce">{surprise.cause === "priorites" || surprise.cause === "repli" ? "Un pays auquel tu n’avais peut-être pas pensé, hors de ton top 3." : "Un pays qu’un seul de tes choix fait reculer, alors que sans ce choix il serait ton n° 1 ou ton n° 2."}</p>
           <div className="mt-4"><CarteSurprise s={surprise} remonter={() => remonter(surprise.ligne.pays.id)} voir={() => choisir(surprise.ligne.pays.id)} /></div>
@@ -484,7 +484,7 @@ export default function Resultat() {
       {etat.profil.nationalite === "oui" && (
         <section aria-labelledby="titre-double" className="mt-10">
           <h2 id="titre-double" className="text-xl font-semibold">Ta double nationalité</h2>
-          <div className="mt-3 rounded-3xl border border-bord bg-blanc p-5">
+          <div className="mt-3 rounded-carte-grande border border-bord bg-blanc p-5">
             {cas ? (
               <>
                 <p className="font-semibold">{cas.titre}</p>
@@ -534,11 +534,11 @@ export default function Resultat() {
 
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center">
         {encoreDesDilemmes ? (
-          <button type="button" onClick={affiner} className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-bord bg-blanc px-3 text-center font-semibold hover:border-violet lg:px-6"><span className="min-w-0 hyphens-auto">Continuer pour affiner</span></button>
+          <button type="button" onClick={affiner} className="btn-secondaire px-3 lg:px-6"><span className="min-w-0 hyphens-auto">Continuer pour affiner</span></button>
         ) : (
           <p className="flex min-h-14 items-center text-sm text-encre-douce">Tu as répondu à tous les dilemmes utiles : ton classement ne peut plus s’affiner.</p>
         )}
-        <button type="button" onClick={() => { recommencer(); router.push("/quiz"); }} className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-bord bg-blanc px-3 text-center font-semibold hover:border-violet lg:px-6">
+        <button type="button" onClick={() => { recommencer(); router.push("/quiz"); }} className="btn-secondaire px-3 lg:px-6">
           <RotateCcw aria-hidden="true" className="hidden h-5 w-5 shrink-0 min-[240px]:block" /> <span className="min-w-0 hyphens-auto">Recommencer</span>
         </button>
       </div>

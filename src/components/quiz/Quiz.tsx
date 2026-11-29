@@ -98,7 +98,7 @@ function Cadre({ chapitre, part, retour, children, cle = "" }: { chapitre: numbe
             <div key={cle} className="ecran-entree flex flex-1 flex-col pt-5 lg:pt-8">{children}</div>
           </PanneauContexte.Provider>
         </div>
-        <aside className="hidden rounded-3xl border border-bord bg-blanc p-6 lg:sticky lg:top-8 lg:block" aria-label="Ton avancement">
+        <aside className="hidden rounded-carte-grande border border-bord bg-blanc p-6 lg:sticky lg:top-8 lg:block" aria-label="Ton avancement">
           <h2 className="text-xs font-medium tracking-wide text-encre-douce uppercase">Ton avancement</h2>
           <div className="mt-3"><ProgressionDetaillee chapitre={chapitre} part={part} /></div>
         </aside>
@@ -269,7 +269,7 @@ export default function Quiz() {
       const cible = e.target instanceof HTMLElement ? e.target : null;
       if (cible?.closest("input, textarea, select, [contenteditable='true'], [role='slider'], dialog")) return;
       if (document.querySelector("[data-copie]")) return;
-      const visibles = (sel: string) => [...document.querySelectorAll<HTMLButtonElement>(sel)].filter((b) => b.offsetParent !== null && !b.disabled);
+      const visibles = (sel: string) => [...document.querySelectorAll<HTMLButtonElement>(sel)].filter((b) => b.offsetParent !== null && !b.disabled && b.getAttribute("aria-disabled") !== "true");
       if (/^[1-9]$/.test(e.key)) {
         const b = visibles("main [data-option]")[Number(e.key) - 1];
         if (b) { e.preventDefault(); b.click(); }
@@ -338,7 +338,7 @@ export default function Quiz() {
           {horsLigne && <p role="alert" className="rounded-2xl bg-canvas px-4 py-3 text-sm font-medium lg:basis-full">Tu sembles hors ligne : ton résultat ne peut pas s’ouvrir pour l’instant. Tes réponses sont gardées. Réessaie quand la connexion revient.</p>}
           <button type="button" data-valider onClick={allerAuResultat} className={BOUTON_PLEIN}>C’est moi, voir mon résultat</button>
           {restants > 0 && prochainAffiner(etat) && (
-            <button type="button" onClick={() => aller({ t: "affiner" })} className="min-h-12 w-full rounded-2xl border border-bord bg-blanc px-3 text-base font-semibold hover:border-violet lg:min-h-14 lg:w-auto lg:px-6">
+            <button type="button" onClick={() => aller({ t: "affiner" })} className="btn-secondaire w-full px-3 lg:w-auto lg:px-6">
               Continuer pour affiner <span className="font-normal text-encre-douce">· {phraseRestants(restants)}</span>
             </button>
           )}

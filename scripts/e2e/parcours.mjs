@@ -42,7 +42,7 @@ for (const [mode, options] of [["telephone", { viewport: { width: 375, height: 8
     const groupes = page.locator("main [role='group']");
     const nbGroupes = await groupes.count();
     if (nbGroupes > 1) for (let g = 0; g < nbGroupes; g++) await groupes.nth(g).locator("button").first().click();
-    const options = page.locator("main [data-option]:not([disabled])");
+    const options = page.locator("main [data-option]:not([disabled]):not([aria-disabled='true'])");
     const nbOptions = await options.count();
     const valider = page.locator("main [data-valider]:not([disabled])").first();
     if (titre.startsWith("Choisis jusqu’à 5")) { for (let k = 0; k < 5; k++) await options.nth(k * 2).click(); }

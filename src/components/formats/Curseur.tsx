@@ -14,7 +14,7 @@ export default function Curseur({ element: el, valeur, repondre, passer, libelle
   return (
     <>
       <EnTete element={el} titreId={titreId} />
-      <div className="mt-6 rounded-3xl border border-bord bg-blanc p-5">
+      <div className="mt-6 rounded-carte-grande border border-bord bg-blanc p-5">
         <p className="text-center text-xl font-semibold text-violet" aria-hidden="true">{libelle}</p>
         <input type="range" min={0} max={100} step={1} value={v} onChange={(e) => setV(Number(e.target.value))}
           aria-labelledby={titreId ?? "titre-ecran"} aria-valuetext={`${libelle} (${v} sur 100)`} className="mt-4 h-10 w-full accent-violet" />

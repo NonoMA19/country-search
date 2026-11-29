@@ -266,7 +266,7 @@ export default function Methode() {
           <h2 className="text-xl font-semibold">Famille {NOMS_FAMILLES[f]}</h2>
           <div className="mt-3 space-y-4">
             {criteres.filter((c) => c.famille === f).map((c) => (
-              <article key={c.id} className="rounded-3xl border border-bord bg-blanc p-5">
+              <article key={c.id} className="rounded-carte-grande border border-bord bg-blanc p-5">
                 <h3 className="font-semibold">{c.numero}. {c.nom} <Type type={c.type} /></h3>
                 <p className="mt-1 text-encre-douce">{c.definition}</p>
                 {c.role === "badge" && c.echelle && (

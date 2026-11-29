@@ -15,7 +15,7 @@ export default function Thermometre({ element: el, valeur, repondre, passer, lib
           const actif = valeur === niveau;
           return (
             <button key={niveau} type="button" data-option aria-pressed={actif} onClick={() => repondre(niveau)}
-              className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 px-4 py-2 text-left transition-colors ${actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+              className={`carte-reponse min-h-14 w-full flex-row items-center gap-3 px-4 py-2 ${FOCUS}`}>
               <span aria-hidden="true" className="flex h-8 w-24 shrink-0 items-end gap-1">
                 {Array.from({ length: n }, (_, k) => (
                   <span key={k} className={`w-full rounded-sm ${k < niveau ? "bg-violet" : "bg-bord"}`} style={{ height: `${30 + (70 * (k + 1)) / n}%` }} />

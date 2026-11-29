@@ -41,7 +41,7 @@ export default function Pastille({ preuve, pays, contexte }: { preuve: Preuve; p
       <button
         type="button"
         onClick={() => setOuvert(true)}
-        className={`relative ml-1 inline-flex min-h-7 items-center rounded-full max-w-full px-2.5 text-left align-middle text-[13px] font-medium after:absolute after:-inset-x-2 after:-inset-y-2 after:content-[''] ${STYLE[preuve.type]}`}
+        className={`relative ml-1 inline-flex min-h-7 items-center rounded-full max-w-full px-2.5 text-left align-middle text-[13px] font-semibold after:absolute after:-inset-x-2 after:-inset-y-2 after:content-[''] ${STYLE[preuve.type]}`}
         aria-label={`${libelle(preuve)} : voir la preuve pour ${contexte ?? preuve.titre}${pays ? `, ${pays}` : ""}`}
         aria-haspopup="dialog"
       >
@@ -75,7 +75,7 @@ function Fenetre({ preuve, pays, fermer }: { preuve: Preuve; pays?: string; ferm
         onClose={fermer}
         aria-labelledby={idTitre}
         onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-blanc p-0 text-encre shadow-xl"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-carte-grande bg-blanc p-0 text-encre shadow-xl"
       >
         <div className="p-5 text-left text-base font-normal">
           <div className="flex items-start justify-between gap-3">
@@ -182,11 +182,11 @@ function Fenetre({ preuve, pays, fermer }: { preuve: Preuve; pays?: string; ferm
           </dl>
           <div className="mt-5 border-t border-bord pt-4">
             {CONTACT_EMAIL === "" ? (
-              <button type="button" disabled className="min-h-11 w-full rounded-xl border border-bord px-4 text-sm text-encre-douce">
+              <button type="button" disabled className="btn-secondaire min-h-11 w-full px-4 text-sm">
                 Les signalements seront ouverts bientôt.
               </button>
             ) : !signale ? (
-              <button type="button" onClick={() => setSignale(true)} className="min-h-11 w-full rounded-xl border border-bord px-4 text-sm font-medium hover:border-violet">
+              <button type="button" onClick={() => setSignale(true)} className="btn-secondaire min-h-11 w-full px-4 text-sm">
                 Signaler un problème
               </button>
             ) : (
@@ -194,17 +194,17 @@ function Fenetre({ preuve, pays, fermer }: { preuve: Preuve; pays?: string; ferm
                 <p className="text-sm font-medium">Quel est le problème ?</p>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {MOTIFS.map((m) => (
-                    <button key={m} type="button" aria-pressed={motif === m} onClick={() => setMotif(m)} className={`min-h-11 rounded-xl border px-2 text-sm ${motif === m ? "border-violet bg-violet-doux font-medium" : "border-bord"}`}>
+                    <button key={m} type="button" aria-pressed={motif === m} onClick={() => setMotif(m)} className="carte-reponse min-h-11 items-center justify-center rounded-xl px-2 text-center text-sm">
                       {m}
                     </button>
                   ))}
                 </div>
                 <label className="mt-3 block text-sm">
                   Détails (facultatif)
-                  <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-bord bg-canvas p-2" />
+                  <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={3} className="champ mt-1" />
                 </label>
                 {motif && (
-                  <a href={courriel()} className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-violet px-4 text-sm font-semibold text-blanc">
+                  <a href={courriel()} className="btn-principal mt-3 min-h-11 w-full px-4 text-sm">
                     Envoyer par e-mail
                   </a>
                 )}

@@ -42,7 +42,7 @@ export default function Timeline({ element: el, valeur, repondre, passer, libell
             const actif = o.id === apres;
             return (
               <button key={o.id} type="button" aria-pressed={actif} onClick={() => setApres(o.id)}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 text-base font-medium ${actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+                className={`carte-reponse min-h-11 flex-row items-center gap-2 rounded-full px-4 text-base font-semibold ${FOCUS}`}>
                 {actif && <Check aria-hidden="true" className="h-4 w-4 text-violet" />}{o.label}
               </button>
             );

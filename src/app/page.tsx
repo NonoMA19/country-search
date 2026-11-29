@@ -36,7 +36,7 @@ export default function Accueil() {
         </p>
       </header>
 
-      <section className="mt-12 lg:mt-0 lg:rounded-3xl lg:border lg:border-bord lg:bg-blanc lg:p-8" aria-labelledby="titre-pays">
+      <section className="mt-12 lg:mt-0 lg:rounded-carte-grande lg:border lg:border-bord lg:bg-blanc lg:p-8" aria-labelledby="titre-pays">
         <h2 id="titre-pays" className="text-xl font-semibold">
           {pays.length} pays, 3 familles
         </h2>

@@ -21,7 +21,7 @@ export default function BlocVie({ etat, top }: { etat: Etat; top: Ligne[] }) {
   return (
     <section aria-labelledby="titre-vie" className="mt-10">
       <h2 id="titre-vie" className="text-xl font-semibold">Le VIE pour toi</h2>
-      <div className="mt-3 rounded-3xl border border-bord bg-blanc p-5">
+      <div className="mt-3 rounded-carte-grande border border-bord bg-blanc p-5">
         <p>
           <AvecDefinitions texte={vie.resume.join(" ")} />
           <Pastille preuve={preuve} contexte="les règles du VIE" />

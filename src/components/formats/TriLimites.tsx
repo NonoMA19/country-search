@@ -6,7 +6,8 @@ import { LIBELLE_LIMITE, REPONSES_LIMITE, type ReponseLimite } from "@/lib/eleme
 import { situationsLimites } from "@/lib/parcours";
 import { Actions, BOUTON_PLEIN, EnTete, FOCUS, type PropsFormat } from "./commun";
 
-const STYLE: Record<ReponseLimite, string> = { ok: "border-violet bg-violet-doux", eviter: "border-violet bg-violet-doux", redhibitoire: "border-encre bg-encre text-canvas" };
+// Choisie : l'état « choisi » de la carte de réponse (composants.css) ; « Rédhibitoire » en plus foncé.
+const STYLE: Record<ReponseLimite, string> = { ok: "", eviter: "", redhibitoire: "border-encre bg-encre text-canvas shadow-none" };
 
 // Une mini-carte : l'Europe (au centre) et trois autres régions, plus ou moins allumées.
 function Dessin({ dessin }: { dessin: CarteLimite["dessin"] }) {
@@ -35,12 +36,12 @@ function CartesIllustrees({ element: el, situation, valeur, repondre, passer, li
           const actif = choix === c.reponse;
           return (
             <button key={c.reponse} type="button" data-option aria-pressed={actif} onClick={() => setChoix(c.reponse)}
-              className={`grid min-h-20 grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-3 rounded-2xl border-2 p-2.5 text-left ${actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+              className={`carte-reponse grid min-h-20 grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-3 p-2.5 ${FOCUS}`}>
               <Dessin dessin={c.dessin} />
               <span className="min-w-0">
                 <span className="block font-semibold leading-snug">{c.titre}</span>
                 <span className={`block text-sm leading-snug ${actif ? "text-encre" : "text-encre-douce"}`}>{c.texte}</span>
-                <span className="mt-1 inline-block rounded-full bg-canvas px-2 py-0.5 text-xs font-semibold">{LIBELLE_LIMITE[c.reponse]}</span>
+                <span className="pastille pastille-theme mt-1">{LIBELLE_LIMITE[c.reponse]}</span>
               </span>
             </button>
           );
@@ -74,14 +75,14 @@ function TriBoutons({ element: el, etat, valeur, repondre, passer, libellePasser
       <EnTete element={el} etat={etat} titreId={titreId} />
       <ul className="mt-5 grid gap-3 xl:grid-cols-2">
         {situations.map((s) => (
-          <li key={s.id} className="rounded-2xl border border-bord bg-blanc p-3">
+          <li key={s.id} className="surface p-3">
             <p id={`${el.id}-${s.id}`} className="font-semibold leading-snug">{s.texte}</p>
             <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-labelledby={`${el.id}-${s.id}`}>
               {REPONSES_LIMITE.map((r) => {
                 const actif = choix[s.id] === r;
                 return (
                   <button key={r} type="button" aria-pressed={actif} onClick={() => setChoix({ ...choix, [s.id]: r })}
-                    lang="fr" className={`min-h-12 min-w-0 rounded-xl border-2 px-0.5 text-center text-[13px] leading-tight font-semibold hyphens-auto min-[360px]:px-1 min-[360px]:text-sm ${actif ? STYLE[r] : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+                    lang="fr" className={`carte-reponse min-h-12 min-w-0 items-center justify-center rounded-xl px-0.5 text-center text-[13px] leading-tight font-semibold hyphens-auto min-[360px]:px-1 min-[360px]:text-sm ${actif ? STYLE[r] : ""} ${FOCUS}`}>
                     {LIBELLE_LIMITE[r]}
                   </button>
                 );

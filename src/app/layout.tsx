@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
-import "./tokens.css";
 import "./globals.css";
 
 // Une seule famille, Figtree (docs/DA.md, section 2.2) : 400 texte, 600 libellés, 700 titres, 800 grands titres.

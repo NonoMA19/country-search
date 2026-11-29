@@ -12,7 +12,8 @@ export type EtatDepartage =
   | { t: "fin"; a: string; b: string; message: string; egalite: boolean }
   | { t: "comparaison"; a: string; b: string };
 
-const BOUTON = "inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl px-4 text-center font-semibold lg:w-auto lg:px-6";
+// Les boutons de la DA (btn-principal, btn-secondaire) : pleine largeur au téléphone.
+const BOUTON = "w-full lg:w-auto lg:px-6";
 
 // Les deux pays côte à côte, sans nouveau calcul : une ligne par critère qui compte pour toi,
 // la vraie valeur de chaque pays, et au centre une barre qui part du milieu vers le pays qui gagne.
@@ -95,9 +96,9 @@ export default function Departage({ etat, top, lignes, etatDep, setEtatDep, ecri
     if (!d) {
       // Plus rien à demander (le classement a changé entre-temps) : on propose le bilan.
       return (
-        <section className="mt-6 rounded-3xl border border-bord bg-canvas p-4 sm:p-6">
+        <section className="mt-6 rounded-carte-grande border border-bord bg-canvas p-4 sm:p-6">
           <p className="font-medium">{reflexionDuo(etat, a, b)}</p>
-          <button type="button" onClick={() => finir(etatDep.avant, etat)} className={`${BOUTON} mt-3 border border-bord bg-blanc hover:border-violet`}>Voir ce qui a changé</button>
+          <button type="button" onClick={() => finir(etatDep.avant, etat)} className={`${BOUTON} mt-3 btn-secondaire`}>Voir ce qui a changé</button>
         </section>
       );
     }
@@ -111,7 +112,7 @@ export default function Departage({ etat, top, lignes, etatDep, setEtatDep, ecri
       else finir(etatDep.avant, suivant);
     };
     return (
-      <section aria-label={`Départage : ${nomA} ou ${nomB}`} className="mt-6 rounded-3xl border-2 border-violet bg-blanc p-4 sm:p-6">
+      <section aria-label={`Départage : ${nomA} ou ${nomB}`} className="mt-6 rounded-carte-grande border-2 border-violet bg-blanc p-4 sm:p-6">
         <p className="text-sm font-medium text-encre-douce">{nomA} ou {nomB} ? Question {etatDep.poses.length + 1} sur {MAX_DEPARTAGE} au plus</p>
         <p className="mt-2 rounded-xl bg-canvas px-3 py-2 text-sm leading-snug">{raisonDepartage(d, etat, a, b)}</p>
         <div className="mt-3"><CarteDilemme key={d.id} dilemme={d} scene={sceneDe(d, etat)} repond={repond} titreId="titre-departage" niveau="h3" /></div>
@@ -121,7 +122,7 @@ export default function Departage({ etat, top, lignes, etatDep, setEtatDep, ecri
   }
 
   return (
-    <section aria-labelledby="titre-bilan-departage" className="mt-6 rounded-3xl border border-bord bg-canvas p-4 sm:p-6">
+    <section aria-labelledby="titre-bilan-departage" className="mt-6 rounded-carte-grande border border-bord bg-canvas p-4 sm:p-6">
       <h3 id="titre-bilan-departage" tabIndex={-1} className="flex items-center gap-2 text-lg font-semibold outline-none">
         <Scale aria-hidden="true" className="h-5 w-5 shrink-0 text-violet" /> {nomA} ou {nomB} ?
       </h3>
@@ -135,27 +136,27 @@ export default function Departage({ etat, top, lignes, etatDep, setEtatDep, ecri
               <Comparaison la={la} lb={lb} etat={etat} />
             </>
           )}
-          <button type="button" onClick={() => setEtatDep(null)} className={`${BOUTON} mt-3 border border-bord bg-blanc hover:border-violet`}>Fermer</button>
+          <button type="button" onClick={() => setEtatDep(null)} className={`${BOUTON} mt-3 btn-secondaire`}>Fermer</button>
         </>
       ) : etatDep?.t === "comparaison" ? (
         <>
           <p className="mt-2">Les deux pays côte à côte, sur ce qui compte pour toi.</p>
           <Comparaison la={la} lb={lb} etat={etat} />
-          <button type="button" onClick={() => setEtatDep(null)} className={`${BOUTON} mt-3 border border-bord bg-blanc hover:border-violet`}>Fermer</button>
+          <button type="button" onClick={() => setEtatDep(null)} className={`${BOUTON} mt-3 btn-secondaire`}>Fermer</button>
         </>
       ) : peutTrancher ? (
         <>
           <p className="mt-1 text-encre-douce">Ils sont très proches. Quelques questions peuvent t’aider à trancher : elles portent sur ce qui les sépare vraiment.</p>
           <div className="lg:mt-3 lg:flex lg:flex-wrap lg:gap-3">
-            <button type="button" onClick={lancer} className={`${BOUTON} mt-3 bg-violet text-blanc hover:bg-violet-fonce lg:mt-0`}>Trancher entre les deux</button>
-            <button type="button" onClick={() => setEtatDep({ t: "comparaison", a, b })} className={`${BOUTON} mt-2 border border-bord bg-blanc hover:border-violet lg:mt-0`}>Les comparer côte à côte</button>
+            <button type="button" onClick={lancer} className={`${BOUTON} mt-3 btn-principal lg:mt-0`}>Trancher entre les deux</button>
+            <button type="button" onClick={() => setEtatDep({ t: "comparaison", a, b })} className={`${BOUTON} mt-2 btn-secondaire lg:mt-0`}>Les comparer côte à côte</button>
           </div>
         </>
       ) : (
         <>
           {/* Plus aucune question ne les sépare : pas de bouton qui mène à rien, mais de quoi réfléchir. */}
           <p className="mt-2">{reflexionDuo(etat, a, b)}</p>
-          <button type="button" onClick={() => setEtatDep({ t: "comparaison", a, b })} className={`${BOUTON} mt-3 border border-bord bg-blanc hover:border-violet`}>Les comparer côte à côte</button>
+          <button type="button" onClick={() => setEtatDep({ t: "comparaison", a, b })} className={`${BOUTON} mt-3 btn-secondaire`}>Les comparer côte à côte</button>
         </>
       )}
     </section>

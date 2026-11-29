@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Couleurs (générées par npm run contraste) puis composants de base de la DA. */
+@import "./tokens.css";
+@import "./composants.css";
 
 /* Trois modes, détectés par CSS uniquement (jamais par le navigateur annoncé) :
    mobile sous 768 px, tablette de 768 à 1023 px (md:), ordinateur à 1024 px et plus (lg:).

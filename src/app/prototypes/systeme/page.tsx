@@ -6,7 +6,7 @@ import contrastes from "../contrastes.json";
 import donnees from "../donnees.json";
 import Illustration from "../_composants/Image";
 import Logo from "../_composants/Logo";
-import Onglets from "../_composants/Onglets";
+import Onglets from "@/components/Onglets";
 import Animations from "./Animations";
 
 export const metadata: Metadata = { title: "Le système visuel" };

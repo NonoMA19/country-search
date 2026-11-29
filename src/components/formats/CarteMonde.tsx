@@ -212,7 +212,7 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
       {cercles.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Tes zones">
           {cercles.map((c, i) => (
-            <li key={`z${i}`} className={`flex items-center rounded-full border-2 ${i === actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc"}`}>
+            <li key={`z${i}`} className={`flex items-center rounded-full border ${i === actif ? "border-violet bg-violet-doux shadow-[inset_0_0_0_1px_var(--violet)]" : "border-bord bg-blanc"}`}>
               <button type="button" aria-pressed={i === actif} onClick={() => setActif(i)} className={`min-h-11 rounded-l-full py-1 pr-2 pl-4 text-left text-sm font-medium ${FOCUS}`}>
                 Zone {i + 1}{" "}: {nomCercle(c)}, {km(c.km)}
               </button>
@@ -231,8 +231,8 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
             const on = groupes.includes(g.id);
             return (
               <button key={g.id} type="button" aria-pressed={on} onClick={() => basculerGroupe(g.id)}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-4 text-sm font-medium ${on ? "border-violet bg-violet text-blanc" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
-                {on && <Check aria-hidden="true" className="h-4 w-4 shrink-0" />}{g.label}
+                className={`carte-reponse min-h-11 flex-row items-center gap-1.5 rounded-full px-4 text-sm font-semibold ${FOCUS}`}>
+                {on && <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-violet" />}{g.label}
               </button>
             );
           })}
@@ -240,8 +240,8 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
       </fieldset>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {aUneZone && <button type="button" onClick={toutEffacer} className={`inline-flex min-h-11 items-center rounded-full border border-bord px-4 text-sm font-medium hover:border-violet ${FOCUS}`}>Effacer</button>}
-        <button type="button" onClick={() => repondre([AUCUNE_ZONE])} className={`inline-flex min-h-11 items-center rounded-full border border-dashed border-bord-champ px-4 text-sm font-medium hover:border-violet ${FOCUS}`}>Je n’ai pas de zone précise</button>
+        {aUneZone && <button type="button" onClick={toutEffacer} className={`btn-secondaire min-h-11 rounded-full px-4 text-sm ${FOCUS}`}>Effacer</button>}
+        <button type="button" onClick={() => repondre([AUCUNE_ZONE])} className={`btn-secondaire min-h-11 rounded-full border-dashed border-bord-champ px-4 text-sm ${FOCUS}`}>Je n’ai pas de zone précise</button>
       </div>
 
       <Actions passer={passer} libellePasser={libellePasser}>

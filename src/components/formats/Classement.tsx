@@ -69,7 +69,7 @@ function Contenu({ id, rang, total, label, icone, copie = false, poignee, fleche
   );
 }
 
-const CLASSE_LIGNE = "flex min-h-16 items-center gap-2 rounded-2xl border-2 bg-blanc py-2 pr-2 pl-1";
+const CLASSE_LIGNE = "flex min-h-16 items-center gap-2 rounded-carte border bg-blanc py-2 pr-2 pl-1";
 
 function Ligne({ reduit, fige, fleche, ...props }: PropsLigne & { reduit: boolean; fige: boolean; fleche: (id: string, sens: "monter" | "descendre") => void }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({

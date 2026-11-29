@@ -23,7 +23,7 @@ export default function Enveloppe({ element: el, valeur, repondre, passer, libel
   return (
     <>
       <EnTete element={el} titreId={titreId} texte={el.texte} />
-      <div className="mt-6 rounded-3xl border border-bord bg-blanc p-5">
+      <div className="surface mt-6 p-5">
         <div aria-hidden="true" className="relative mx-auto h-24 w-40 overflow-hidden rounded-xl border-2 border-encre bg-canvas">
           <span className="absolute inset-x-0 bottom-0 bg-violet/80 transition-all" style={{ height: `${Math.round(part * 100)}%` }} />
           <span className="absolute inset-x-0 top-0 h-0 border-x-[78px] border-t-[40px] border-x-transparent border-t-encre/15" />
