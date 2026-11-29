@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
 import "./globals.css";
 
@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   description:
     "Un quiz gratuit, sans compte, pour choisir le pays où partir travailler. Chaque score est expliqué, chaque information a sa source.",
 };
+
+// Pas de mode sombre (docs/DA.md, section 21) : le navigateur garde ses commandes claires.
+export const viewport: Viewport = { colorScheme: "light", themeColor: "#F7F7F3" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

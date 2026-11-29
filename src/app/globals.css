@@ -5,7 +5,7 @@
    « pointeur-fin » : une souris ou un pavé tactile (survol possible) ; le reste du temps, un doigt. */
 @custom-variant pointeur-fin (@media (hover: hover) and (pointer: fine));
 
-/* Palette Ardoise et bleu (provisoire), avec un mode sombre. */
+/* Palette Ardoise et bleu (provisoire). Thème clair seulement : pas de mode sombre (docs/DA.md, section 21, point 2). */
 :root {
   --fond: #f8fafc;
   --encre: #0f172a;
@@ -17,18 +17,6 @@
   --creux: #f1f5f9;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #0f172a;
-    --encre: #f8fafc;
-    --carte: #1e293b;
-    --bord: #334155;
-    --gris: #94a3b8;
-    --lien: #93c5fd;
-    --bleu-doux: #1e3a8a;
-    --creux: #0b1220;
-  }
-}
 
 @theme inline {
   --color-ardoise: #0f172a;
@@ -46,6 +34,8 @@
 
 /* La barre d'action collée en bas du quiz ne doit jamais cacher l'élément qui reçoit le focus. */
 html {
+  /* Thème clair même si le téléphone est en mode sombre : champs, barres de défilement et listes restent clairs. */
+  color-scheme: light;
   scroll-padding-bottom: 8.5rem;
   scroll-padding-top: 1rem;
 }
@@ -226,7 +216,7 @@ input[type="range"] {
   }
 }
 
-/* Prompt 7 : le décor du seuil de température (janvier). Teintes douces, en clair comme en sombre ; le texte garde l'encre du thème. */
+/* Prompt 7 : le décor du seuil de température (janvier). Teintes douces ; le texte garde l'encre. */
 .fond-neige {
   background: linear-gradient(180deg, #dbeafe 0%, #f1f5f9 100%);
   color: var(--encre);
@@ -242,20 +232,6 @@ input[type="range"] {
 .fond-soleil {
   background: linear-gradient(180deg, #fef3c7 0%, #fff7ed 100%);
   color: var(--encre);
-}
-@media (prefers-color-scheme: dark) {
-  .fond-neige {
-    background: linear-gradient(180deg, #1e3a5f 0%, #1e293b 100%);
-  }
-  .fond-gris {
-    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
-  }
-  .fond-doux {
-    background: linear-gradient(180deg, #14532d 0%, #1e293b 100%);
-  }
-  .fond-soleil {
-    background: linear-gradient(180deg, #78350f 0%, #1e293b 100%);
-  }
 }
 .flocon {
   position: absolute;

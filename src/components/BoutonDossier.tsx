@@ -11,7 +11,7 @@ import { trouverPays } from "@/lib/pays";
 
 export function ErreurPdf({ visible }: { visible: boolean }) {
   return (
-    <p role="alert" className="mt-2 text-sm font-medium text-red-700 empty:hidden dark:text-red-300">
+    <p role="alert" className="mt-2 text-sm font-medium text-red-700 empty:hidden">
       {visible ? "Le PDF n’a pas pu être créé, vérifie ta connexion et réessaie." : ""}
     </p>
   );
