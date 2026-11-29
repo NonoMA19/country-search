@@ -1,0 +1,261 @@
+/* Styles des prototypes de direction artistique (docs/DA.md, sections 13, 20 et 21). Seulement sous .proto :
+   le reste du site n'est pas touché. Couleurs : tokens.css (généré par npm run contraste). Durées : section 12.
+   Une seule intensité (l'intermédiaire, décision du 29 novembre) et un seul thème (clair). */
+
+.proto {
+  --fond-page: var(--canvas);
+  --rayon-carte: 16px;
+  --ombre-douce: 0 1px 2px rgb(42 35 80 / 0.06), 0 4px 16px rgb(42 35 80 / 0.06);
+  /* Typographie (section 13) : mobile, puis ordinateur à 1024 px. La page /prototypes/systeme lit les mêmes valeurs. */
+  --t-h1-m: 2rem; --t-h1-d: 2.75rem;
+  --t-h2-m: 1.625rem; --t-h2-d: 1.875rem;
+  --t-h3-m: 1.25rem; --t-h3-d: 1.375rem;
+  --t-corps: 1rem;
+  --t-second: 0.875rem;
+  --t-label-m: 0.8125rem; --t-label-d: 0.875rem;
+  /* Durées (section 12). */
+  --d-selection: 180ms;
+  --d-ecran: 220ms;
+  --d-chapitre: 260ms;
+  --d-classement: 300ms;
+  --d-revele: 220ms;
+  --d-resultat: 300ms;
+  --d-fiche: 220ms;
+
+  min-height: 100vh;
+  background: var(--fond-page);
+  color: var(--encre);
+  color-scheme: light;
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  font-feature-settings: "kern";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Catégories (décision 9) : un petit repère, jamais un fond d'onglet plein (20.7, point 2) ---------- */
+.cat-travail { --pastille-doux: var(--violet-doux); --pastille-fonce: var(--violet); --pastille-vif: var(--violet); }
+.cat-vivre { --pastille-doux: var(--menthe-doux); --pastille-fonce: var(--menthe-fonce); --pastille-vif: var(--menthe); }
+.cat-culture { --pastille-doux: var(--corail-doux); --pastille-fonce: var(--corail-fonce); --pastille-vif: var(--corail); }
+/* Hors catégories : la mobilité et les visas gardent le bleu (à confirmer, voir le rapport). */
+.cat-mobilite { --pastille-doux: var(--bleu-doux); --pastille-fonce: var(--bleu-fonce); --pastille-vif: var(--bleu); }
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.75rem;
+  border-radius: 999px;
+  padding: 0 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--pastille-doux);
+  color: var(--pastille-fonce);
+  border: 1px solid color-mix(in srgb, var(--pastille-fonce) 25%, transparent);
+}
+.pastille::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--pastille-vif);
+  box-shadow: inset 0 0 0 1px var(--pastille-fonce);
+}
+
+/* ---------- Typographie ---------- */
+.t-h1 { font-size: var(--t-h1-m); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }
+.t-h2 { font-size: var(--t-h2-m); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+.t-h3 { font-size: var(--t-h3-m); line-height: 1.3; font-weight: 600; }
+.t-corps { font-size: var(--t-corps); line-height: 1.55; }
+.t-second { font-size: var(--t-second); line-height: 1.45; color: var(--encre-douce); }
+.t-label { font-size: var(--t-label-m); line-height: 1.3; font-weight: 600; letter-spacing: 0.01em; }
+.t-chiffre { font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) {
+  .t-h1 { font-size: var(--t-h1-d); }
+  .t-h2 { font-size: var(--t-h2-d); }
+  .t-h3 { font-size: var(--t-h3-d); }
+  .t-label { font-size: var(--t-label-d); }
+}
+.mot-cle {
+  background: linear-gradient(to top, var(--jaune) 0.32em, transparent 0.32em);
+  border-radius: 0.15em;
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---------- Surfaces ---------- */
+.surface { background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--rayon-carte); }
+.surface-ombre { box-shadow: var(--ombre-douce); }
+.mise-en-avant { background: var(--violet-doux); color: var(--encre); }
+
+/* ---------- Boutons (section 13 : 48 à 52 px, rayon 12) ---------- */
+.btn-principal, .btn-secondaire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  border-radius: 12px;
+  padding: 0 1.5rem;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+}
+.btn-principal { background: var(--violet); color: var(--blanc); }
+.btn-principal:hover, .btn-principal.est-survol { background: var(--violet-fonce); }
+.btn-principal:active, .btn-principal.est-appui { transform: translateY(1px); background: var(--violet-fonce); }
+.btn-principal[aria-disabled="true"], .btn-principal:disabled, .btn-principal[data-etat="desactive"] { background: var(--bord); color: var(--encre-douce); cursor: not-allowed; transform: none; }
+.btn-secondaire { background: var(--blanc); color: var(--encre); border: 1px solid var(--bord); }
+.btn-secondaire:hover, .btn-secondaire.est-survol { border-color: var(--violet); }
+.btn-secondaire:active, .btn-secondaire.est-appui { transform: translateY(1px); background: var(--violet-doux); }
+.btn-secondaire[aria-disabled="true"], .btn-secondaire[data-etat="desactive"] { color: var(--encre-douce); border-style: dashed; cursor: not-allowed; transform: none; }
+.lien { color: var(--violet); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.lien:hover { text-decoration-thickness: 2px; }
+
+/* Focus clavier : visible partout, violet (6:1 sur blanc). « .est-focus » le montre sur la page système. */
+.proto :where(a, button, [tabindex], input, select, summary):focus-visible,
+.proto .est-focus {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.proto .btn-principal.est-focus, .proto .btn-secondaire.est-focus { border-radius: 12px; }
+
+/* ---------- Champ (recherche, texte, liste) ---------- */
+.champ {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 12px;
+  border: 1px solid var(--bord-champ); /* 3:1 au moins (npm run contraste) */
+  background: var(--blanc);
+  padding: 0 0.875rem;
+  font-size: 1rem;
+  color: var(--encre);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.champ::placeholder { color: var(--encre-douce); }
+.champ:hover, .champ.est-survol { border-color: var(--violet); }
+.proto .champ:focus-visible, .proto .champ.est-focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px color-mix(in srgb, var(--violet) 30%, transparent); border-radius: 12px; }
+.champ[aria-invalid="true"] { border-color: var(--erreur); box-shadow: 0 0 0 1px var(--erreur); }
+.champ:disabled { background: var(--canvas); color: var(--encre-douce); border-style: dashed; cursor: not-allowed; }
+.champ-pilule { border-radius: 999px; padding-left: 1.125rem; }
+.champ-icone { padding-left: 2.75rem; } /* place pour une icône de 20 px à gauche */
+
+/* ---------- Carte de réponse illustrée (section 7.2) ---------- */
+.carte-reponse {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+  background: var(--blanc);
+  border: 1px solid var(--bord);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--d-selection) ease-out, background-color var(--d-selection) ease-out, box-shadow var(--d-selection) ease-out, transform var(--d-selection) ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .carte-reponse:hover:not([aria-disabled="true"]) { border-color: color-mix(in srgb, var(--violet) 55%, var(--bord)); box-shadow: var(--ombre-douce); transform: translateY(-2px); }
+}
+.carte-reponse.est-survol { border-color: color-mix(in srgb, var(--violet) 55%, var(--bord)); box-shadow: var(--ombre-douce); transform: translateY(-2px); }
+.proto .carte-reponse:focus-visible, .proto .carte-reponse.est-focus { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 16px; }
+.carte-reponse[aria-pressed="true"], .carte-reponse[data-etat="choisi"] { border-color: var(--violet); background: var(--violet-doux); box-shadow: inset 0 0 0 1px var(--violet); }
+.carte-reponse[aria-disabled="true"], .carte-reponse[data-etat="desactive"] { cursor: not-allowed; }
+.carte-reponse[aria-disabled="true"] .carte-image, .carte-reponse[data-etat="desactive"] .carte-image { filter: grayscale(0.7); opacity: 0.6; }
+.carte-reponse[aria-disabled="true"] .carte-texte, .carte-reponse[data-etat="desactive"] .carte-texte { color: var(--encre-douce); }
+.carte-coche {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  background: var(--violet);
+  color: var(--blanc);
+  padding: 0.25rem 0.625rem 0.25rem 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity var(--d-selection) ease-out, transform var(--d-selection) ease-out;
+}
+.carte-reponse[aria-pressed="true"] .carte-coche, .carte-reponse[data-etat="choisi"] .carte-coche { opacity: 1; transform: none; }
+.carte-image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--canvas); transition: filter var(--d-selection) ease-out, opacity var(--d-selection) ease-out; }
+
+/* Recadrage des scènes (20.2) : le ciel est vide, on garde les deux tiers du bas (agrandi 1,5 fois, ancré en bas au centre). */
+.recadre-bas { position: absolute; bottom: 0; left: 50%; width: 150%; max-width: none; height: auto; transform: translateX(-50%); }
+.recadre-plein { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Emplacement d'une image pas encore produite : il montre le nom du fichier attendu. */
+.emplacement {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  text-align: center;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 10px, rgb(91 75 219 / 0.05) 10px 20px),
+    var(--canvas);
+  border: 1.5px dashed color-mix(in srgb, var(--encre-douce) 45%, transparent);
+  color: var(--encre-douce);
+}
+.emplacement code { font-size: 0.8125rem; font-weight: 600; color: var(--encre); overflow-wrap: anywhere; }
+
+/* ---------- Jauges des deux mesures ---------- */
+.jauge { height: 0.5rem; border-radius: 999px; background: var(--violet-doux); overflow: hidden; }
+.jauge > span { display: block; height: 100%; border-radius: inherit; background: var(--violet); transform-origin: left; }
+.jauge-acces { background: var(--bleu-doux); }
+.jauge-acces > span { background: var(--bleu-fonce); }
+
+/* ---------- Statuts (texte + icône + couleur, jamais la couleur seule) ---------- */
+.statut { display: inline-flex; align-items: center; gap: 0.375rem; border-radius: 999px; padding: 0.25rem 0.625rem; font-size: 0.875rem; font-weight: 600; }
+.statut-ok { background: var(--succes-doux); color: var(--succes); }
+.statut-attention { background: var(--attention-doux); color: var(--attention); }
+.statut-non { background: var(--erreur-doux); color: var(--erreur); }
+.statut-neutre { background: var(--canvas); color: var(--encre-douce); border: 1px dashed color-mix(in srgb, var(--encre-douce) 50%, transparent); }
+
+/* ---------- Animations (section 12 seulement) ---------- */
+/* Changement de question : 180 à 240 ms. */
+.anim-ecran { animation: proto-ecran var(--d-ecran) ease-out both; }
+@keyframes proto-ecran { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Transition de chapitre : titre et couleur repère, 200 à 280 ms. */
+.anim-chapitre { animation: proto-chapitre var(--d-chapitre) ease-out both; }
+@keyframes proto-chapitre { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+/* Mise à jour d'un résultat : 200 à 300 ms. */
+.anim-jauge { animation: proto-jauge var(--d-resultat) ease-out both; }
+@keyframes proto-jauge { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Apparition des villes au défilement : 180 à 250 ms. */
+.anim-revele { animation: proto-revele var(--d-revele) ease-out both; }
+@keyframes proto-revele { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* Ouverture d'une fiche (visa, aperçu pays) : expansion contrôlée, 180 à 240 ms. */
+.depliable { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--d-fiche) ease-out; }
+.depliable[data-ouvert="true"] { grid-template-rows: 1fr; }
+.depliable > div { overflow: hidden; min-height: 0; }
+.anim-apercu { animation: proto-apercu var(--d-fiche) ease-out both; }
+@keyframes proto-apercu { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.anim-fond { animation: proto-fondu 200ms ease-out both; }
+@keyframes proto-fondu { from { opacity: 0; } to { opacity: 1; } }
+/* Réorganisation d'un classement (250 à 350 ms), avec les transitions de vue du navigateur. */
+::view-transition-group(*) { animation-duration: var(--d-classement, 300ms); animation-timing-function: ease-out; }
+.apercu[open] { display: block; }
+.apercu::backdrop { animation: proto-fondu 200ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .proto *, .proto *::before, .proto *::after { transition-duration: 0.01ms !important; }
+  .anim-ecran, .anim-chapitre, .anim-apercu, .anim-fond, .anim-revele { animation: proto-fondu 120ms linear both; }
+  .anim-jauge { animation: none; }
+  .carte-reponse:hover, .carte-reponse.est-survol { transform: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Mode contraste forcé : la sélection reste visible. */
+@media (forced-colors: active) {
+  .carte-reponse[aria-pressed="true"] { outline: 3px solid Highlight; }
+  .jauge { border: 1px solid CanvasText; }
+  .jauge > span { forced-color-adjust: none; background: Highlight; }
+}

@@ -1,0 +1,593 @@
+{
+  "_": "Généré par npm run contraste (scripts/contraste.mjs). Ne pas modifier à la main.",
+  "couleurs": [
+    {
+      "token": "violet",
+      "nom": "Violet Orizo",
+      "role": "Action principale : boutons, sélection, liens, focus, progression",
+      "hex": "#5B4BDB",
+      "ajuste": false
+    },
+    {
+      "token": "menthe",
+      "nom": "Menthe",
+      "role": "Catégorie « Vivre » (repère vif) ; illustrations",
+      "hex": "#2EC4A0",
+      "ajuste": false
+    },
+    {
+      "token": "corail",
+      "nom": "Corail",
+      "role": "Catégorie « Culture au travail » (repère vif) ; illustrations",
+      "hex": "#FF7A59",
+      "ajuste": false
+    },
+    {
+      "token": "jaune",
+      "nom": "Jaune solaire",
+      "role": "Mot mis en avant ; illustrations",
+      "hex": "#F3CA61",
+      "ajuste": false
+    },
+    {
+      "token": "bleu",
+      "nom": "Bleu clair",
+      "role": "Mobilité et visas (repère vif) ; illustrations",
+      "hex": "#B8DCEC",
+      "ajuste": false
+    },
+    {
+      "token": "encre",
+      "nom": "Encre",
+      "role": "Titres et texte courant",
+      "hex": "#2A2350",
+      "ajuste": false
+    },
+    {
+      "token": "canvas",
+      "nom": "Blanc cassé",
+      "role": "Fond de page",
+      "hex": "#F7F7F3",
+      "ajuste": false
+    },
+    {
+      "token": "blanc",
+      "nom": "Blanc",
+      "role": "Surfaces : cartes, champs, panneaux",
+      "hex": "#FFFFFF",
+      "ajuste": false
+    },
+    {
+      "token": "violet-doux",
+      "nom": "Violet pâle",
+      "role": "Fond sélectionné, catégorie « Travailler », mise en avant",
+      "hex": "#EEEAFE",
+      "ajuste": false
+    },
+    {
+      "token": "menthe-doux",
+      "nom": "Menthe pâle",
+      "role": "Fond pâle « Vivre »",
+      "hex": "#E3F7F1",
+      "ajuste": false
+    },
+    {
+      "token": "corail-doux",
+      "nom": "Corail pâle",
+      "role": "Fond pâle « Culture au travail »",
+      "hex": "#FFF0EA",
+      "ajuste": false
+    },
+    {
+      "token": "jaune-doux",
+      "nom": "Jaune pâle",
+      "role": "Fond pâle (réserve)",
+      "hex": "#FFF6D8",
+      "ajuste": false
+    },
+    {
+      "token": "bleu-doux",
+      "nom": "Bleu pâle",
+      "role": "Fond pâle mobilité, piste de la jauge d’accès",
+      "hex": "#EAF3F8",
+      "ajuste": false
+    },
+    {
+      "token": "violet-fonce",
+      "nom": "Violet foncé (survol du bouton)",
+      "role": "Survol et appui du bouton principal",
+      "hex": "#4A3BC4",
+      "ajuste": false
+    },
+    {
+      "token": "menthe-fonce",
+      "nom": "Menthe foncée",
+      "role": "Texte et icône « Vivre »",
+      "hex": "#1B7A64",
+      "ajuste": false
+    },
+    {
+      "token": "corail-fonce",
+      "nom": "Corail foncé",
+      "role": "Texte et icône « Culture au travail »",
+      "hex": "#B8432A",
+      "ajuste": false
+    },
+    {
+      "token": "jaune-fonce",
+      "nom": "Jaune foncé",
+      "role": "Texte et icône sur jaune (réserve, aucun usage aujourd’hui)",
+      "hex": "#8A6508",
+      "ajuste": false
+    },
+    {
+      "token": "bleu-fonce",
+      "nom": "Bleu foncé",
+      "role": "Texte et icône mobilité, jauge d’accès",
+      "hex": "#26739A",
+      "ajuste": false
+    },
+    {
+      "token": "encre-douce",
+      "nom": "Encre douce (texte secondaire)",
+      "role": "Texte secondaire : sources, dates, descriptions",
+      "hex": "#615C80",
+      "ajuste": false
+    },
+    {
+      "token": "succes",
+      "nom": "Succès",
+      "role": "Statut positif, toujours avec un libellé",
+      "hex": "#176B4B",
+      "ajuste": false
+    },
+    {
+      "token": "attention",
+      "nom": "Attention",
+      "role": "Statut à vérifier ou à confirmer",
+      "hex": "#87521C",
+      "ajuste": false
+    },
+    {
+      "token": "erreur",
+      "nom": "Erreur / impossible",
+      "role": "Statut impossible ou erreur de champ",
+      "hex": "#A33E42",
+      "ajuste": false
+    },
+    {
+      "token": "succes-doux",
+      "nom": "Succès pâle",
+      "role": "Fond du statut positif",
+      "hex": "#E5F3EC",
+      "ajuste": false
+    },
+    {
+      "token": "attention-doux",
+      "nom": "Attention pâle",
+      "role": "Fond du statut « attention »",
+      "hex": "#FBF0E2",
+      "ajuste": false
+    },
+    {
+      "token": "erreur-doux",
+      "nom": "Erreur pâle",
+      "role": "Fond du statut « erreur »",
+      "hex": "#FBEAEA",
+      "ajuste": false
+    },
+    {
+      "token": "bord",
+      "nom": "Bordure gris-lavande",
+      "role": "Bordure des cartes (décorative)",
+      "hex": "#E4E1EE",
+      "ajuste": false
+    },
+    {
+      "token": "bord-champ",
+      "nom": "Bordure de champ",
+      "role": "Contour des champs et des listes déroulantes",
+      "hex": "#908AAE",
+      "ajuste": true
+    }
+  ],
+  "paires": [
+    {
+      "avant": "encre",
+      "fond": "blanc",
+      "usage": "titres et texte courant",
+      "seuil": 4.5,
+      "ratio": 14.44
+    },
+    {
+      "avant": "encre",
+      "fond": "canvas",
+      "usage": "titres et texte courant",
+      "seuil": 4.5,
+      "ratio": 13.44
+    },
+    {
+      "avant": "encre",
+      "fond": "violet-doux",
+      "usage": "titres et texte courant",
+      "seuil": 4.5,
+      "ratio": 12.26
+    },
+    {
+      "avant": "encre",
+      "fond": "menthe-doux",
+      "usage": "titres et texte courant",
+      "seuil": 4.5,
+      "ratio": 12.95
+    },
+    {
+      "avant": "encre",
+      "fond": "corail-doux",
+      "usage": "titres et texte courant",
+      "seuil": 4.5,
+      "ratio": 13
+    },
+    {
+      "avant": "encre",
+      "fond": "jaune-doux",
+      "usage": "titres et texte courant",
+      "seuil": 4.5,
+      "ratio": 13.35
+    },
+    {
+      "avant": "encre",
+      "fond": "bleu-doux",
+      "usage": "titres et texte courant",
+      "seuil": 4.5,
+      "ratio": 12.84
+    },
+    {
+      "avant": "encre-douce",
+      "fond": "blanc",
+      "usage": "texte secondaire, sources, dates",
+      "seuil": 4.5,
+      "ratio": 6.27
+    },
+    {
+      "avant": "encre-douce",
+      "fond": "canvas",
+      "usage": "texte secondaire, sources, dates",
+      "seuil": 4.5,
+      "ratio": 5.84
+    },
+    {
+      "avant": "encre-douce",
+      "fond": "violet-doux",
+      "usage": "texte secondaire, sources, dates",
+      "seuil": 4.5,
+      "ratio": 5.32
+    },
+    {
+      "avant": "blanc",
+      "fond": "violet",
+      "usage": "bouton principal (repos, survol)",
+      "seuil": 4.5,
+      "ratio": 6.04
+    },
+    {
+      "avant": "blanc",
+      "fond": "violet-fonce",
+      "usage": "bouton principal (repos, survol)",
+      "seuil": 4.5,
+      "ratio": 7.74
+    },
+    {
+      "avant": "violet",
+      "fond": "blanc",
+      "usage": "liens, libellé « Sélectionné »",
+      "seuil": 4.5,
+      "ratio": 6.04
+    },
+    {
+      "avant": "violet",
+      "fond": "canvas",
+      "usage": "liens, libellé « Sélectionné »",
+      "seuil": 4.5,
+      "ratio": 5.63
+    },
+    {
+      "avant": "violet",
+      "fond": "violet-doux",
+      "usage": "liens, libellé « Sélectionné »",
+      "seuil": 4.5,
+      "ratio": 5.13
+    },
+    {
+      "avant": "menthe-fonce",
+      "fond": "blanc",
+      "usage": "repère de catégorie (texte de la pastille)",
+      "seuil": 4.5,
+      "ratio": 5.23
+    },
+    {
+      "avant": "menthe-fonce",
+      "fond": "canvas",
+      "usage": "repère de catégorie (texte de la pastille)",
+      "seuil": 4.5,
+      "ratio": 4.87
+    },
+    {
+      "avant": "menthe-fonce",
+      "fond": "menthe-doux",
+      "usage": "repère de catégorie (texte de la pastille)",
+      "seuil": 4.5,
+      "ratio": 4.69
+    },
+    {
+      "avant": "corail-fonce",
+      "fond": "blanc",
+      "usage": "repère de catégorie (texte de la pastille)",
+      "seuil": 4.5,
+      "ratio": 5.42
+    },
+    {
+      "avant": "corail-fonce",
+      "fond": "canvas",
+      "usage": "repère de catégorie (texte de la pastille)",
+      "seuil": 4.5,
+      "ratio": 5.05
+    },
+    {
+      "avant": "corail-fonce",
+      "fond": "corail-doux",
+      "usage": "repère de catégorie (texte de la pastille)",
+      "seuil": 4.5,
+      "ratio": 4.88
+    },
+    {
+      "avant": "bleu-fonce",
+      "fond": "blanc",
+      "usage": "repère de catégorie (texte de la pastille)",
+      "seuil": 4.5,
+      "ratio": 5.25
+    },
+    {
+      "avant": "bleu-fonce",
+      "fond": "canvas",
+      "usage": "repère de catégorie (texte de la pastille)",
+      "seuil": 4.5,
+      "ratio": 4.89
+    },
+    {
+      "avant": "bleu-fonce",
+      "fond": "bleu-doux",
+      "usage": "repère de catégorie (texte de la pastille)",
+      "seuil": 4.5,
+      "ratio": 4.67
+    },
+    {
+      "avant": "succes",
+      "fond": "blanc",
+      "usage": "statut avec libellé",
+      "seuil": 4.5,
+      "ratio": 6.48
+    },
+    {
+      "avant": "succes",
+      "fond": "canvas",
+      "usage": "statut avec libellé",
+      "seuil": 4.5,
+      "ratio": 6.03
+    },
+    {
+      "avant": "succes",
+      "fond": "succes-doux",
+      "usage": "statut avec libellé",
+      "seuil": 4.5,
+      "ratio": 5.67
+    },
+    {
+      "avant": "attention",
+      "fond": "blanc",
+      "usage": "statut avec libellé",
+      "seuil": 4.5,
+      "ratio": 6.45
+    },
+    {
+      "avant": "attention",
+      "fond": "canvas",
+      "usage": "statut avec libellé",
+      "seuil": 4.5,
+      "ratio": 6.01
+    },
+    {
+      "avant": "attention",
+      "fond": "attention-doux",
+      "usage": "statut avec libellé",
+      "seuil": 4.5,
+      "ratio": 5.74
+    },
+    {
+      "avant": "erreur",
+      "fond": "blanc",
+      "usage": "statut avec libellé",
+      "seuil": 4.5,
+      "ratio": 6.32
+    },
+    {
+      "avant": "erreur",
+      "fond": "canvas",
+      "usage": "statut avec libellé",
+      "seuil": 4.5,
+      "ratio": 5.88
+    },
+    {
+      "avant": "erreur",
+      "fond": "erreur-doux",
+      "usage": "statut avec libellé",
+      "seuil": 4.5,
+      "ratio": 5.43
+    },
+    {
+      "avant": "violet",
+      "fond": "blanc",
+      "usage": "bordure sélectionnée, anneau de focus, coche, barre de progression",
+      "seuil": 3,
+      "ratio": 6.04
+    },
+    {
+      "avant": "violet",
+      "fond": "canvas",
+      "usage": "bordure sélectionnée, anneau de focus, coche, barre de progression",
+      "seuil": 3,
+      "ratio": 5.63
+    },
+    {
+      "avant": "violet",
+      "fond": "violet-doux",
+      "usage": "bordure sélectionnée, anneau de focus, coche, barre de progression",
+      "seuil": 3,
+      "ratio": 5.13
+    },
+    {
+      "avant": "menthe-fonce",
+      "fond": "blanc",
+      "usage": "icône de catégorie",
+      "seuil": 3,
+      "ratio": 5.23
+    },
+    {
+      "avant": "menthe-fonce",
+      "fond": "canvas",
+      "usage": "icône de catégorie",
+      "seuil": 3,
+      "ratio": 4.87
+    },
+    {
+      "avant": "corail-fonce",
+      "fond": "blanc",
+      "usage": "icône de catégorie",
+      "seuil": 3,
+      "ratio": 5.42
+    },
+    {
+      "avant": "corail-fonce",
+      "fond": "canvas",
+      "usage": "icône de catégorie",
+      "seuil": 3,
+      "ratio": 5.05
+    },
+    {
+      "avant": "bleu-fonce",
+      "fond": "blanc",
+      "usage": "icône de catégorie",
+      "seuil": 3,
+      "ratio": 5.25
+    },
+    {
+      "avant": "bleu-fonce",
+      "fond": "canvas",
+      "usage": "icône de catégorie",
+      "seuil": 3,
+      "ratio": 4.89
+    },
+    {
+      "avant": "bord-champ",
+      "fond": "blanc",
+      "usage": "contour d'un champ ou d'une liste",
+      "seuil": 3,
+      "ratio": 3.26
+    },
+    {
+      "avant": "bord-champ",
+      "fond": "canvas",
+      "usage": "contour d'un champ ou d'une liste",
+      "seuil": 3,
+      "ratio": 3.04
+    },
+    {
+      "avant": "erreur",
+      "fond": "blanc",
+      "usage": "contour d'un champ en erreur",
+      "seuil": 3,
+      "ratio": 6.32
+    }
+  ],
+  "controles": [
+    {
+      "avant": "jaune-fonce",
+      "fond": "blanc",
+      "ratio": 5.32
+    },
+    {
+      "avant": "jaune-fonce",
+      "fond": "jaune-doux",
+      "ratio": 4.92
+    },
+    {
+      "avant": "encre",
+      "fond": "menthe",
+      "ratio": 6.54
+    },
+    {
+      "avant": "encre",
+      "fond": "corail",
+      "ratio": 5.62
+    },
+    {
+      "avant": "encre",
+      "fond": "jaune",
+      "ratio": 9.23
+    },
+    {
+      "avant": "menthe",
+      "fond": "blanc",
+      "ratio": 2.21
+    },
+    {
+      "avant": "corail",
+      "fond": "blanc",
+      "ratio": 2.57
+    },
+    {
+      "avant": "jaune",
+      "fond": "blanc",
+      "ratio": 1.56
+    },
+    {
+      "avant": "bleu",
+      "fond": "blanc",
+      "ratio": 1.45
+    },
+    {
+      "avant": "menthe",
+      "fond": "canvas",
+      "ratio": 2.05
+    },
+    {
+      "avant": "corail",
+      "fond": "canvas",
+      "ratio": 2.39
+    },
+    {
+      "avant": "jaune",
+      "fond": "canvas",
+      "ratio": 1.46
+    },
+    {
+      "avant": "bleu",
+      "fond": "canvas",
+      "ratio": 1.35
+    },
+    {
+      "avant": "blanc",
+      "fond": "corail",
+      "ratio": 2.57
+    },
+    {
+      "avant": "blanc",
+      "fond": "menthe",
+      "ratio": 2.21
+    },
+    {
+      "avant": "bord",
+      "fond": "blanc",
+      "ratio": 1.29
+    }
+  ]
+}

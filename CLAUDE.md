@@ -34,8 +34,8 @@ Résumé · Visa et statut possible (UE, PVT, VIE, visa de travail) · Double na
 ## Technique
 Next.js, TypeScript, Tailwind. Contenu des fiches en fichiers Markdown dans /content. Pas de base de données en version 1. Site pensé d'abord pour le téléphone, accessible, rapide.
 
-## Design (provisoire)
-Sobre, moderne, orienté travail, jamais « vacances ». Palette Ardoise et bleu : #0F172A, #2563EB, #64748B, #F8FAFC. Mascotte pas encore choisie : laisser un emplacement vide.
+## Design
+La direction artistique est décrite dans `docs/DA.md` (la section 20 prévaut sur le reste). Elle remplace l’ancienne palette « Ardoise et bleu » et abandonne la mascotte : ne pas en réintroduire. Prototypes et diagnostic : `/prototypes` et `docs/prototypes/`.
 
 ## Licences
 Code : MIT. Contenu des fiches : CC BY-SA 4.0.
@@ -68,7 +68,7 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 - Secteurs et stages : le poids du secteur dans l'emploi est fait (prompt 3f, ILOSTAT) ; reste à croiser avec les offres ouvertes et les stages (sources ouvertes à trouver), et les salaires par secteur.
 - Couleurs par pays : à décider avec la direction artistique (prompt 5), pas avant.
 - Écran Valeurs : revenu au prompt 3g, facultatif, en fin de chapitre 5 (libertés, stabilité). L'égalité femmes-hommes dans la loi reste masquée (donnée non téléchargée).
-- Nom Orizo (texte en place depuis le prompt 3h), mascotte caméléon, direction artistique « Atlas pop », logo, couleurs, illustrations finales des cartes (aujourd'hui des icônes Lucide sur fond uni, avec texte alternatif) : au prompt 5, pas avant.
+- Direction artistique (logo, couleurs, police, illustrations, composants) : voir `docs/DA.md` (sections 20 et 21) et `/prototypes/systeme`. Pas de mascotte.
 - Prompt 5 : refonte visuelle et animations (vitesse et ambiance du top 3 animé à revoir), mise en page pour ordinateur (le site reste pensé d'abord pour le téléphone), mise en page du PDF, couleurs par pays, carte du monde dessinée.
 - Budget sur 3 mois.
 - Checklist Jour J (J-90 à J+30).
@@ -340,3 +340,21 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 **Ce qui reste à faire**
 - Voir les idées (« Prompt 8, à surveiller », pondération de la langue, lien VIE).
 
+
+### 29 novembre 2026 : audit de la DA et prototypes (brief `docs/DA.md`, étapes 1 à 3)
+**Ce qui est fait** (branche `da/prototypes`, non fusionnée ; site réel, moteur et `content/` inchangés)
+- Diagnostic : `docs/prototypes/diagnostic.md` (à garder, à améliorer, à créer, obsolète ; polices, couleurs codées en dur, emojis).
+- Figtree (400, 600, 700, 800, chiffres tabulaires) et tokens chargés seulement sous `/prototypes` (`src/app/prototypes/layout.tsx`, `tokens.css`, `proto.css`).
+- `npm run contraste` (`scripts/contraste.mjs`) : 51 paires texte et fond réellement utilisées, sur blanc et #F7F7F3 ; les versions foncées de la correction 20.7 passent sans ajustement (`docs/prototypes/contrastes.md`).
+- `npm run prototypes` (`scripts/prototypes.ts`) : le profil type « Karim » passe par le vrai moteur ; `src/app/prototypes/donnees.json` nourrit les prototypes (aucun chiffre écrit à la main).
+- 5 pages en noindex : `/prototypes/accueil`, `question`, `destinations`, `resultat`, `visa`, chacune en 3 intensités (`?intensite=1`, `2`, `3`).
+- `npm run captures:prototypes` (`scripts/e2e/prototypes.mjs`) : captures 375 et 1440 px dans `docs/prototypes/`, 95 vérifications (clavier, défilement horizontal, console, noindex, mouvement réduit).
+
+**Décisions de Nolhan, puis étape 4** (même branche)
+- Décisions dans `docs/DA.md`, section 21 : intensité intermédiaire seule, pas de mode sombre, cartes pays sans pourcentage sans quiz (« Il te ressemble » seul avec quiz, l'accès dans la fiche), tri alphabétique, favoris retirés, Lucide, logotype provisoire gardé, fiche visa sans délais, documents ni charge administrative, catégories violet, menthe, corail ; #615C80 et #4A3BC4 validés. Section 1.2 et liens de la section 18 corrigés.
+- Page Explorer : plus de profil exemple ; « Il te ressemble » et l'accès viennent de la vraie session du quiz dans le navigateur.
+- Bordure des champs #908AAE, ajustée par `npm run contraste` pour atteindre 3:1.
+- `/prototypes/systeme` : palette et ratios (`src/app/prototypes/contrastes.json`), styles de texte, composants et états, illustrations, grilles, animations rejouables.
+
+**Ce qui reste à faire**
+- Étape 5, lot 1 sur le vrai site : tokens, Figtree, logotype, composants de base (et retrait du mode sombre de `globals.css`).

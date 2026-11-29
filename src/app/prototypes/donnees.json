@@ -1,0 +1,251 @@
+{
+  "_": "Généré par npm run prototypes (scripts/prototypes.ts). Ne pas modifier à la main.",
+  "genereLe": "2026-11-29",
+  "profil": "Karim : Océanie et Asie de l’Est, « Climat doux » n° 1, soleil, 10 h de vol sans problème",
+  "ecrans": 32,
+  "japon": {
+    "rang": 2,
+    "top3": [
+      {
+        "id": "australie",
+        "nom": "Australie",
+        "score": 76
+      },
+      {
+        "id": "japon",
+        "nom": "Japon",
+        "score": 71
+      },
+      {
+        "id": "coree-du-sud",
+        "nom": "Corée du Sud",
+        "score": 68
+      }
+    ],
+    "score": 71,
+    "ressemble": 71,
+    "acces": 95,
+    "verdict": "Bonne piste",
+    "libelleAcces": "Accès facile",
+    "obstacles": [
+      {
+        "texte": "Un PVT à demander avant de partir.",
+        "points": 5
+      }
+    ],
+    "fiabilite": {
+      "disponibles": 6,
+      "total": 6,
+      "niveau": "complete",
+      "parNiveau": {
+        "officiel": 0,
+        "donnee-ouverte": 6,
+        "temoignages": 0,
+        "notre-avis": 0
+      }
+    },
+    "completude": {
+      "disponibles": 34,
+      "total": 36,
+      "part": 0.9444444444444444
+    },
+    "categories": [
+      {
+        "id": "travailler",
+        "nom": "Travailler",
+        "pour": [
+          {
+            "texte": "Le chômage des jeunes y est très faible : c’est une de tes envies.",
+            "type": "donnee-ouverte",
+            "source": "Banque mondiale, Indicateurs du développement dans le monde (données reprises de l’OIT, de l’OMS et d’autres organismes)",
+            "lien": "https://api.worldbank.org/v2/country/BEL;CHE;DEU;IRL;LUX;ESP;ITA;NLD;PRT;NOR;SWE;DNK;CAN;AUS;JPN;NZL;KOR;TWN;HKG;ARG;CHL;COL;MEX;BRA;GBR;USA;SGP;ARE;CHN;MAR;FRA/indicator/SL.UEM.1524.ZS?format=json&per_page=1000&date=2015:2026",
+            "verifieLe": "14 novembre 2026",
+            "annee": "2025"
+          }
+        ],
+        "savoir": {
+          "texte": "Le salaire brut moyen y est très bas, une fois les prix pris en compte, alors que c’est une de tes envies.",
+          "type": "donnee-ouverte",
+          "source": "OCDE, Average annual wages (salariés à temps plein, USD PPA, prix constants 2025)",
+          "lien": "https://www.oecd.org/en/data/indicators/average-annual-wages.html",
+          "verifieLe": "20 novembre 2026",
+          "annee": "2025"
+        }
+      },
+      {
+        "id": "vivre",
+        "nom": "Vivre",
+        "pour": [
+          {
+            "texte": "Le taux d’homicides y est très faible : c’est une de tes envies.",
+            "type": "donnee-ouverte",
+            "source": "Banque mondiale, Indicateurs du développement dans le monde (données reprises de l’OIT, de l’OMS et d’autres organismes)",
+            "lien": "https://api.worldbank.org/v2/country/BEL;CHE;DEU;IRL;LUX;ESP;ITA;NLD;PRT;NOR;SWE;DNK;CAN;AUS;JPN;NZL;KOR;TWN;HKG;ARG;CHL;COL;MEX;BRA;GBR;USA;SGP;ARE;CHN;MAR;FRA/indicator/VC.IHR.PSRC.P5?format=json&per_page=1000&date=2015:2026",
+            "verifieLe": "14 novembre 2026",
+            "annee": "2023"
+          },
+          {
+            "texte": "L’été y est très chaud, comme tu le préfères.",
+            "type": "donnee-ouverte",
+            "source": "Open-Meteo (réanalyse ERA5 de Copernicus)",
+            "lien": "https://open-meteo.com/en/docs/historical-weather-api",
+            "verifieLe": "14 novembre 2026",
+            "annee": "1991-2020"
+          }
+        ],
+        "savoir": {
+          "texte": "Le climat y est assez doux, alors que c’est une de tes envies.",
+          "type": "donnee-ouverte",
+          "source": "Open-Meteo (réanalyse ERA5 de Copernicus)",
+          "lien": "https://open-meteo.com/en/docs/historical-weather-api",
+          "verifieLe": "14 novembre 2026",
+          "annee": "1991-2020"
+        }
+      },
+      {
+        "id": "culture",
+        "nom": "Culture au travail",
+        "pour": [],
+        "savoir": null
+      }
+    ],
+    "nbPour": 3,
+    "faisabilite": {
+      "remplies": [
+        "Ton âge permet le PVT (jusqu’à 30 ans).",
+        "Ton budget couvre les ressources demandées (3 100 €)."
+      ],
+      "aRemplir": [],
+      "aVerifier": [
+        "Rendez-vous 2026 clos à Paris. L’ambassade annonce l’ouverture des rendez-vous 2027 pour décembre 2026 : à vérifier."
+      ],
+      "etape": {
+        "texte": "Lire les conditions du PVT sur le site officiel",
+        "url": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/preparer-son-expatriation/programme-vacances-travail-pvt",
+        "nom": "Programme Vacances-Travail (France Diplomatie)"
+      }
+    },
+    "visaSimple": {
+      "nom": "PVT (Programme Vacances-Travail)",
+      "lien": {
+        "url": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/preparer-son-expatriation/programme-vacances-travail-pvt",
+        "nom": "Programme Vacances-Travail (France Diplomatie)"
+      },
+      "points": [
+        "Jusqu’à 30 ans",
+        "1 800 places par an",
+        "Un an au plus"
+      ]
+    },
+    "portes": [
+      {
+        "type": "pvt",
+        "nom": "PVT (Programme Vacances-Travail)",
+        "ageMax": 30,
+        "quota": 1800,
+        "fonds": {
+          "texte": "3 100 €",
+          "euros": 3100
+        },
+        "dureeMois": 12,
+        "texte": "Ouvert de 18 à 30 ans à la date de la demande. 1 800 places par an (quota fixé chaque année entre les deux pays). Séjour d’un an maximum. Ressources demandées : 3 100 €. Une assurance privée est exigée pour toute la durée du séjour.",
+        "source": "diplomatie-pvt",
+        "lien": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/preparer-son-expatriation/programme-vacances-travail-pvt",
+        "verifieLe": "2026-11-17",
+        "statut": "verifie",
+        "datePage": "2026-10-16",
+        "saison": {
+          "texte": "Rendez-vous 2026 clos à Paris. L’ambassade annonce l’ouverture des rendez-vous 2027 pour décembre 2026 : à vérifier.",
+          "citation": "Rendez-vous 2026 clos ; ouverture 2027 annoncée pour décembre 2026",
+          "source": "jp-ambassade",
+          "lien": "https://www.fr.emb-japan.go.jp/",
+          "datePage": "2026-11-17",
+          "verifieLe": "2026-11-17",
+          "statut": "a-verifier"
+        }
+      },
+      {
+        "type": "visa-travail",
+        "nom": "Visa de travail",
+        "employeur": true,
+        "texte": "Sans visa, un séjour est limité à 90 jours. Au-delà, un visa est obligatoire : il se demande avant le départ, auprès de l’ambassade du Japon en France.",
+        "conditions": [],
+        "source": "diplomatie-cav",
+        "lien": "https://www.diplomatie.gouv.fr/fr/information-par-pays/japon/conseils-aux-voyageurs-entree-sejour",
+        "verifieLe": "2026-11-14",
+        "statut": "verifie",
+        "detail": {
+          "nom": "Statut de résident « Engineer/Specialist in Humanities/International Services » (ingénieur, spécialiste en sciences humaines, services internationaux)",
+          "employeurRequis": true,
+          "lieEmployeur": "partiellement",
+          "experience": "Il faut un diplôme universitaire ou équivalent. Pour un travail lié à une culture étrangère, il faut 3 ans d’expérience, sauf avec un diplôme universitaire en traduction, interprétation ou enseignement des langues.",
+          "jeuneDiplome": "Sans diplôme universitaire ni expérience, cette porte est souvent fermée.",
+          "conditions": [
+            "Un contrat avec une organisation japonaise, pour un travail qui demande des connaissances en sciences ou en sciences humaines (ingénieur, interprète, designer, marketing…).",
+            "Un certificat d’éligibilité (COE), délivré au Japon avant la demande de visa. Il ne garantit pas la délivrance du visa.",
+            "Salaire minimum : aucun montant n’est publié sur la page officielle."
+          ],
+          "liens": [
+            {
+              "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html",
+              "libelle": "Page officielle du visa"
+            }
+          ],
+          "source": "jp-isa",
+          "statut": "verifie",
+          "verifieLe": "2026-11-15"
+        }
+      }
+    ],
+    "vie": "Indemnité VIE (Tokyo) : 2 704 € par mois ; autres villes : 2 381 €.",
+    "viePresence": {
+      "texte": "VIE possible : ce pays fait partie des destinations du VIE de Business France.",
+      "source": "businessfrance-destinations",
+      "lien": "https://mon-vie-via.businessfrance.fr/pays",
+      "verifieLe": "2026-11-17"
+    },
+    "vieRegle": {
+      "texte": "Il faut avoir plus de 18 ans et moins de 28 ans à la date de candidature, et partir au plus tard le jour de ses 29 ans. Une mission dure entre 6 et 24 mois. Il faut d’abord décrocher une mission auprès d’une entreprise.",
+      "source": "Service-Public, Volontariat international en entreprise (VIE)",
+      "lien": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10040",
+      "verifieLe": "14 novembre 2026"
+    },
+    "libelleLie": {
+      "oui": "Visa lié à ton employeur",
+      "partiellement": "Visa en partie lié à ton employeur",
+      "non": "Visa non lié à un seul employeur",
+      "a-verifier": null
+    },
+    "rappelVie": "Barème du 1er octobre 2026 : révisé chaque trimestre ; l’indemnité supplémentaire est réduite de 20 % si l’entreprise te loge.",
+    "situation": {
+      "age": "18-25",
+      "ageMax": 25,
+      "budget": 3500,
+      "objectif": "inconnu",
+      "nationalite": "non"
+    },
+    "vieAgeOk": true,
+    "sources": {
+      "diplomatie-pvt": {
+        "nom": "France Diplomatie, Programme Vacances-Travail",
+        "url": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/preparer-son-expatriation/programme-vacances-travail-pvt"
+      },
+      "jp-ambassade": {
+        "nom": "Ambassade du Japon en France (visas vacances-travail)",
+        "url": "https://www.fr.emb-japan.go.jp/"
+      },
+      "diplomatie-cav": {
+        "nom": "France Diplomatie, Conseils aux voyageurs",
+        "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs"
+      },
+      "jp-isa": {
+        "nom": "Immigration Services Agency of Japan (ministère de la Justice du Japon)",
+        "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+      },
+      "businessfrance-destinations": {
+        "nom": "Business France, Mon Volontariat International : les destinations",
+        "url": "https://mon-vie-via.businessfrance.fr/pays"
+      }
+    }
+  }
+}
