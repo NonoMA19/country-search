@@ -690,7 +690,10 @@ export function visaSimple(p: Pays, profil: Profil): VisaSimple | null {
     const points = [d.employeurRequis ? "Employeur obligatoire" : "", lie ?? "", d.experience ? "Diplôme ou expérience exigés" : ""].filter(Boolean).slice(0, 3);
     return { nom: d.nom, lien: d.liens[0] ? { url: d.liens[0].url, nom: d.liens[0].libelle } : null, points };
   }
-  return { nom: visa?.nom ?? "Visa de travail", lien: visa?.lien ? { url: visa.lien, nom: "Entrée et séjour (France Diplomatie)" } : null, points: ["Employeur obligatoire", "Conditions à vérifier"] };
+  // Le nom du lien suit sa source : « Entrée et séjour (France Diplomatie) » seulement pour une page de France Diplomatie
+  // (avant, la page gov.uk du Royaume-Uni et celle du ministère de Singapour portaient ce nom par erreur).
+  const nomLien = visa?.source === "diplomatie-cav" ? "Entrée et séjour (France Diplomatie)" : (visa?.source && sources[visa.source]?.nom) || "Page officielle";
+  return { nom: visa?.nom ?? "Visa de travail", lien: visa?.lien ? { url: visa.lien, nom: nomLien } : null, points: ["Employeur obligatoire", "Conditions à vérifier"] };
 }
 
 // ---------- Changer d'employeur librement (D18) : une pénalité, plus un filtre ----------
