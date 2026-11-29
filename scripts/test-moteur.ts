@@ -607,6 +607,10 @@ console.log(`Le projet change le top 3 dans ${changeAvecObjectif} profils sur ${
     if (f.etape) verifier(/^https:\/\//.test(f.etape.url), `faisabilité : prochaine étape sans lien pour ${p.nom}`);
     const v = visaSimple(p, pr);
     verifier(!!v && v.points.length <= 3, `visa simple : plus de 3 points pour ${p.nom}`);
+    // Un lien qui se dit « France Diplomatie » doit pointer vers diplomatie.gouv.fr.
+    for (const [ou, l] of [["visa simple", v?.lien], ["faisabilité", f.etape]] as const) {
+      if (l && /France Diplomatie/i.test(l.nom)) verifier(/^https:\/\/([a-z0-9-]+\.)*diplomatie\.gouv\.fr\//.test(l.url), `${ou} : « ${l.nom} » pointe vers ${l.url} pour ${p.nom}`);
+    }
   }
   const f = (id: string, pr: Profil) => faisabilite(trouverPays(id)!, pr, budgetDe(pr));
   verifier(f("belgique", {}).remplies.some((x) => x.includes("nationalité française suffit")), "faisabilité : la Belgique sans « ta nationalité suffit »");

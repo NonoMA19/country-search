@@ -589,6 +589,9 @@ export function evaluerPorte(p: Pays, profil: Profil, budget: Budget | null): Po
 // Trois listes courtes, tirées seulement des données sourcées (âge, nationalité, budget, visas, statuts),
 // et une prochaine étape avec le lien officiel. Jamais « juridiquement accessible » sans source.
 export type LienEtape = { texte: string; url: string; nom: string };
+// Le nom d'un lien officiel vient de la source de la porte, jamais d'un libellé écrit en dur
+// (un lien gov.uk ne doit pas s'afficher sous le nom de France Diplomatie).
+const nomSource = (source: string | null | undefined) => (source ? sources[source]?.nom : undefined) ?? "Page officielle";
 export type Faisabilite = { remplies: string[]; aRemplir: string[]; aVerifier: string[]; etape: LienEtape | null };
 const premiereSouphrase = (t: string) => (t.match(/^.*?[.!?](\s|$)/)?.[0] ?? t).trim();
 
@@ -639,7 +642,7 @@ export function faisabilite(p: Pays, profil: Profil, budget: Budget | null): Fai
     if (porte.mention) f.aVerifier.push(porte.mention.texte);
     f.etape = pvt.invitation && pvt.saison
       ? { texte: "Créer ton profil sur le site officiel", url: pvt.saison.lien, nom: "Expérience internationale Canada : devenir candidat" }
-      : { texte: "Lire les conditions du PVT sur le site officiel", url: pvt.lien ?? "", nom: "Programme Vacances-Travail (France Diplomatie)" };
+      : { texte: "Lire les conditions du PVT sur le site officiel", url: pvt.lien ?? "", nom: nomSource(pvt.source) };
     return f;
   }
   // Visa de travail (ou PVT fermé à ton âge).
@@ -681,7 +684,7 @@ export function visaSimple(p: Pays, profil: Profil): VisaSimple | null {
   const pvt = liste.find((x) => x.type === "pvt");
   if (pvt && porte.type === "pvt" && porte.badge !== "fermee") {
     const points = [`Jusqu’à ${pvt.ageMax} ans`, pvt.invitation ? "Sur invitation" : pvt.quota ? `${pvt.quota.toLocaleString("fr-FR")} places par an` : "Sans quota", "Un an au plus"];
-    return { nom: pvt.nom, lien: pvt.lien ? { url: pvt.lien, nom: "Programme Vacances-Travail (France Diplomatie)" } : null, points };
+    return { nom: pvt.nom, lien: pvt.lien ? { url: pvt.lien, nom: nomSource(pvt.source) } : null, points };
   }
   const visa = liste.find((x) => x.type === "visa-travail");
   const d = visa?.detail;
@@ -690,7 +693,7 @@ export function visaSimple(p: Pays, profil: Profil): VisaSimple | null {
     const points = [d.employeurRequis ? "Employeur obligatoire" : "", lie ?? "", d.experience ? "Diplôme ou expérience exigés" : ""].filter(Boolean).slice(0, 3);
     return { nom: d.nom, lien: d.liens[0] ? { url: d.liens[0].url, nom: d.liens[0].libelle } : null, points };
   }
-  return { nom: visa?.nom ?? "Visa de travail", lien: visa?.lien ? { url: visa.lien, nom: "Entrée et séjour (France Diplomatie)" } : null, points: ["Employeur obligatoire", "Conditions à vérifier"] };
+  return { nom: visa?.nom ?? "Visa de travail", lien: visa?.lien ? { url: visa.lien, nom: nomSource(visa.source) } : null, points: ["Employeur obligatoire", "Conditions à vérifier"] };
 }
 
 // ---------- Changer d'employeur librement (D18) : une pénalité, plus un filtre ----------
