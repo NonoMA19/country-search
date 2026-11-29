@@ -41,7 +41,7 @@
   --color-lien: var(--lien);
   --color-bleu-doux: var(--bleu-doux);
   --color-creux: var(--creux);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
 }
 
 /* La barre d'action collée en bas du quiz ne doit jamais cacher l'élément qui reçoit le focus. */
@@ -53,7 +53,7 @@ html {
 body {
   background: var(--fond);
   color: var(--encre);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-figtree), system-ui, sans-serif;
 }
 
 dialog::backdrop {

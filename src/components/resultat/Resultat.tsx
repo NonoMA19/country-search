@@ -236,7 +236,7 @@ function CarteSurprise({ s, remonter, voir }: { s: Surprise; remonter: () => voi
           {s.priorites.map((x) => <li key={x} className="rounded-full bg-bleu-doux px-3 py-1 text-sm font-medium">✓ {x}</li>)}
         </ul>
       )}
-      <p className="mt-2 text-gris">{Le} te {accord(p, "correspond", "correspondent")} à {Math.round(s.score)}{"\u00a0"}%.</p>
+      <p className="mt-2 text-gris">{Le} te {accord(p, "correspond", "correspondent")} à <span className="tabular-nums">{Math.round(s.score)}{"\u00a0"}%</span>.</p>
       {s.argent && <p className="mt-2 flex items-start gap-2 text-sm font-medium"><CircleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gris" /><span>{s.argent}</span></p>}
       <div className="mt-4 flex flex-wrap gap-3">
         {s.cause === "priorites" || s.cause === "repli" ? (

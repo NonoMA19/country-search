@@ -30,7 +30,7 @@ export function BadgeFiabilite({ f, paysId }: { f: Fiabilite; paysId?: string })
         <ShieldCheck aria-hidden="true" className="h-4 w-4" /> {LIBELLE_FIABILITE[f.niveau]}{f.total > 0 && <span className="tabular-nums">{"\u00a0"}({f.disponibles}{"\u00a0"}sur{"\u00a0"}{f.total})</span>}
         <span className="sr-only"> : voir le détail</span>
       </button>
-      {c && <p className="mt-1 text-sm text-gris">Complétude des données du pays : {Math.round(c.part * 100)}{"\u00a0"}% ({c.disponibles} mesures sur {c.total})</p>}
+      {c && <p className="mt-1 text-sm text-gris">Complétude des données du pays : <span className="tabular-nums">{Math.round(c.part * 100)}{"\u00a0"}%</span> ({c.disponibles} mesures sur {c.total})</p>}
       <div id={id} hidden={!ouvert} className="mt-2 rounded-xl bg-creux px-3 py-2 text-sm">
         <p>{f.disponibles} de tes {f.total} critères ont une valeur pour ce pays. « À vérifier » ne compte jamais. 90{"\u00a0"}% ou plus : complètes ; de 60 à 89{"\u00a0"}% : partielles ; sous 60{"\u00a0"}%, le pays ne peut pas entrer dans ton top 3.</p>
         {niveaux.length > 0 && (
