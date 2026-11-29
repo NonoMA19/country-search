@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 function CarteVie({ paysId, nomPays }: { paysId: string; nomPays: string }) {
   const presence = vie.presence?.[paysId];
   return (
-    <li className="rounded-2xl border border-bord bg-carte p-4">
+    <li className="rounded-2xl border border-bord bg-blanc p-4">
       <p className="font-semibold">{vie.nom}</p>
       <p className="mt-1">
         {vie.texte}
@@ -64,13 +64,13 @@ const FAMILLES = [
 function CarteLien({ l }: { l: LienUtile }) {
   return (
     <li className="break-inside-avoid">
-      <a href={l.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-start gap-3 rounded-2xl border border-bord bg-carte p-4 hover:border-bleu focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bleu">
+      <a href={l.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-start gap-3 rounded-2xl border border-bord bg-blanc p-4 hover:border-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet">
         <span className="min-w-0 flex-1">
-          <span className="block break-words"><span className="font-semibold text-lien underline">{l.site}</span>{l.titre !== l.site && <span className="text-sm text-gris"> · {l.titre}</span>}</span>
+          <span className="block break-words"><span className="font-semibold text-violet underline">{l.site}</span>{l.titre !== l.site && <span className="text-sm text-encre-douce"> · {l.titre}</span>}</span>
           <span className="mt-0.5 block text-sm leading-snug">{l.role}</span>
-          <span className="mt-1 block text-xs text-gris">Vérifié le {dateFr(l.verifieLe)}</span>
+          <span className="mt-1 block text-xs text-encre-douce">Vérifié le {dateFr(l.verifieLe)}</span>
         </span>
-        <ExternalLink aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gris" />
+        <ExternalLink aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-encre-douce" />
         <span className="sr-only"> (s’ouvre dans un nouvel onglet)</span>
       </a>
     </li>
@@ -89,16 +89,16 @@ function CarteSecteurs({ c, paysId, nomPays }: { c: Critere; paysId: string; nom
   }).filter((x) => x.m && paysCouverts(x.m.id) > 0);
   if (!lignes.length) return null;
   return (
-    <li className="break-inside-avoid rounded-2xl border border-bord bg-carte p-4 lg:[column-span:all]">
-      <p className="text-sm font-medium text-gris">{c.nom}</p>
+    <li className="break-inside-avoid rounded-2xl border border-bord bg-blanc p-4 lg:[column-span:all]">
+      <p className="text-sm font-medium text-encre-douce">{c.nom}</p>
       <p className="mt-1 text-sm">La part des emplois de chaque secteur, comparée aux autres pays du site. Ce n’est pas le nombre d’offres ouvertes.</p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
         {lignes.map(({ o, m, mot, ok }) => (
-          <li key={o.id} className="flex items-center gap-3 rounded-xl bg-creux px-3 py-2">
+          <li key={o.id} className="flex items-center gap-3 rounded-xl bg-canvas px-3 py-2">
             {o.emoji && <Emoji nom={o.emoji} className="h-7 w-7" />}
             <span className="min-w-0 flex-1 leading-snug">
               <span lang="fr" className="block text-sm font-semibold hyphens-auto">{o.label}</span>
-              <span className={`text-sm ${ok ? "" : "text-gris"}`}>{mot}</span>
+              <span className={`text-sm ${ok ? "" : "text-encre-douce"}`}>{mot}</span>
               <Pastille preuve={preuveMesure(paysId, m!.id)} pays={nomPays} contexte={o.label} />
             </span>
           </li>
@@ -135,8 +135,8 @@ function CarteCritere({ c, paysId, nomPays }: { c: Critere; paysId: string; nomP
   // Toutes « à vérifier » avec la même phrase (l'emploi par secteur, par exemple) : une seule ligne, pas huit.
   if (lignes.length > 1 && lignes.every((l) => !l.ok) && textes.length <= 1) {
     return (
-      <li className="rounded-2xl border border-bord bg-carte p-4">
-        <p className="text-sm font-medium text-gris">{c.nom}</p>
+      <li className="rounded-2xl border border-bord bg-blanc p-4">
+        <p className="text-sm font-medium text-encre-douce">{c.nom}</p>
         <p className="mt-1">
           {textes[0] ?? "À vérifier."}
           <Pastille preuve={preuveMesure(paysId, lignes[0].m.id)} pays={nomPays} contexte={c.nom} />
@@ -147,13 +147,13 @@ function CarteCritere({ c, paysId, nomPays }: { c: Critere; paysId: string; nomP
   const regrouper = lignes.length > 1 && lignes.every((l) => l.ok) && (textes.length <= 1 || c.id === "style-travail");
   if (regrouper && c.id !== "style-travail") {
     return (
-      <li className="rounded-2xl border border-bord bg-carte p-4">
-        <p className="text-sm font-medium text-gris">{c.nom}</p>
+      <li className="rounded-2xl border border-bord bg-blanc p-4">
+        <p className="text-sm font-medium text-encre-douce">{c.nom}</p>
         <ul className="mt-1 space-y-1.5">
           {lignes.map((l) => (
             <li key={l.m.id}>
               <span className="font-semibold"><AvecDefinitions texte={l.m.nom} />{"\u00a0"}: </span>{l.mot}
-              {l.explication && <span className="block text-sm text-gris">{l.explication}</span>}
+              {l.explication && <span className="block text-sm text-encre-douce">{l.explication}</span>}
             </li>
           ))}
         </ul>
@@ -168,13 +168,13 @@ function CarteCritere({ c, paysId, nomPays }: { c: Critere; paysId: string; nomP
   // (l'avis de la rédaction et les témoignages ne sont pas la même source).
   if (regrouper) {
     return (
-      <li className="rounded-2xl border border-bord bg-carte p-4">
-        <p className="text-sm font-medium text-gris">{c.nom}</p>
+      <li className="rounded-2xl border border-bord bg-blanc p-4">
+        <p className="text-sm font-medium text-encre-douce">{c.nom}</p>
         <ul className="mt-1 space-y-3">
           {lignes.map((l) => (
             <li key={l.m.id}>
               <span className="font-semibold"><AvecDefinitions texte={l.m.nom} />{"\u00a0"}: </span>{l.mot}
-              {l.explication && <span className="block text-sm text-gris">{l.explication}</span>}
+              {l.explication && <span className="block text-sm text-encre-douce">{l.explication}</span>}
               <span className="mt-0.5 block">
                 {l.n?.texte}
                 <Pastille preuve={preuveMesure(paysId, l.m.id)} pays={nomPays} contexte={l.m.nom} />
@@ -188,16 +188,16 @@ function CarteCritere({ c, paysId, nomPays }: { c: Critere; paysId: string; nomP
   return (
     <>
       {lignes.map(({ m, n, ok, mot, explication }) => (
-        <li key={m.id} className="rounded-2xl border border-bord bg-carte p-4">
-          <p className="text-sm font-medium text-gris"><AvecDefinitions texte={m.nom} /></p>
+        <li key={m.id} className="rounded-2xl border border-bord bg-blanc p-4">
+          <p className="text-sm font-medium text-encre-douce"><AvecDefinitions texte={m.nom} /></p>
           {ok && <p className="mt-0.5 font-semibold first-letter:uppercase">{mot}</p>}
-          {explication && <p className="mt-0.5 text-sm text-gris">{explication}</p>}
-          <p className={`mt-1 ${ok ? "" : "text-gris"}`}>
+          {explication && <p className="mt-0.5 text-sm text-encre-douce">{explication}</p>}
+          <p className={`mt-1 ${ok ? "" : "text-encre-douce"}`}>
             {n?.texte || (ok ? "" : "À vérifier.")}
             <Pastille preuve={preuveMesure(paysId, m.id)} pays={nomPays} contexte={m.nom} />
           </p>
-          {ok && valeurFrance(m.id, n?.annee) && <p className="mt-1 text-sm text-gris">Pour comparer, {valeurFrance(m.id, n?.annee)}</p>}
-          {m.id === "emploi" && mentionInformelle(paysId) && <p className="mt-2 rounded-xl border border-bord bg-creux px-3 py-2 text-sm">{mentionInformelle(paysId)}</p>}
+          {ok && valeurFrance(m.id, n?.annee) && <p className="mt-1 text-sm text-encre-douce">Pour comparer, {valeurFrance(m.id, n?.annee)}</p>}
+          {m.id === "emploi" && mentionInformelle(paysId) && <p className="mt-2 rounded-xl border border-bord bg-canvas px-3 py-2 text-sm">{mentionInformelle(paysId)}</p>}
         </li>
       ))}
     </>
@@ -214,15 +214,15 @@ export default async function PagePays({ params }: { params: Promise<{ id: strin
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-8 lg:max-w-6xl lg:px-8 lg:py-10">
-      <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-lien underline">Accueil</Link>
+      <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-violet underline">Accueil</Link>
       <header className="mt-2 flex flex-wrap items-center gap-4">
         <Drapeau iso2={p.iso2} className="h-12 w-18" />
         <div className="min-w-0">
-          <p className="text-sm font-medium text-gris">Famille : {NOM_FAMILLE[p.famille]}</p>
+          <p className="text-sm font-medium text-encre-douce">Famille : {NOM_FAMILLE[p.famille]}</p>
           <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{p.nom}</h1>
         </div>
       </header>
-      <p className="mt-4 rounded-2xl border border-dashed border-bord p-4 text-gris lg:max-w-3xl">
+      <p className="mt-4 rounded-2xl border border-dashed border-bord p-4 text-encre-douce lg:max-w-3xl">
         {p.ficheComplete
           ? "★ Ce pays aura en priorité une fiche détaillée. Pour l’instant, cette page réunit les données vérifiées et les liens officiels utiles."
           : "Pour l’instant, cette page réunit les données vérifiées et les liens officiels utiles."}
@@ -237,7 +237,7 @@ export default async function PagePays({ params }: { params: Promise<{ id: strin
         <h2 className="text-xl font-semibold">Les portes d’entrée</h2>
         <ul className="mt-3 space-y-3 lg:columns-2 lg:gap-3 lg:space-y-0 [&>li]:break-inside-avoid lg:[&>li]:mb-3">
           {lesPortes.map((b) => (
-            <li key={b.type} className="rounded-2xl border border-bord bg-carte p-4">
+            <li key={b.type} className="rounded-2xl border border-bord bg-blanc p-4">
               <p className="font-semibold">{b.nom}</p>
               <p className="mt-1">
                 {b.texte}
@@ -264,12 +264,12 @@ export default async function PagePays({ params }: { params: Promise<{ id: strin
               )}
               {b.type === "ue" && (
                 <>
-                  <p className="mt-2 text-sm text-gris">{europe.texte}</p>
+                  <p className="mt-2 text-sm text-encre-douce">{europe.texte}</p>
                   <NoteEurope note={europe.inscription} titre="Inscription sur place" pays={p.nom} />
                   {europe.pays[p.id] && <NoteEurope note={europe.pays[p.id]} titre="Séjour sur place" pays={p.nom} />}
                 </>
               )}
-              {b.detailsAVerifier && <p className="mt-2 text-sm text-gris">Les conditions détaillées du visa de travail (employeur, salaire, diplôme) restent à vérifier sur le site officiel du pays.</p>}
+              {b.detailsAVerifier && <p className="mt-2 text-sm text-encre-douce">Les conditions détaillées du visa de travail (employeur, salaire, diplôme) restent à vérifier sur le site officiel du pays.</p>}
               {(b.conditions ?? []).length > 0 && (
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                   {b.conditions?.map((c) => <li key={c}>{c}</li>)}
@@ -284,7 +284,7 @@ export default async function PagePays({ params }: { params: Promise<{ id: strin
 
       {FAMILLES.map((f) => (
         <section key={f.id} className="mt-8">
-          <h2 className="flex items-center gap-2 text-xl font-semibold"><Icone nom={f.id} className="h-5 w-5 text-gris" /> {f.nom}</h2>
+          <h2 className="flex items-center gap-2 text-xl font-semibold"><Icone nom={f.id} className="h-5 w-5 text-encre-douce" /> {f.nom}</h2>
           <ul className="mt-3 space-y-3 lg:columns-2 lg:gap-3 lg:space-y-0 [&>li]:break-inside-avoid lg:[&>li]:mb-3">
             {criteres.filter((c) => c.famille === f.id).map((c) => <CarteCritere key={c.id} c={c} paysId={p.id} nomPays={p.nom} />)}
           </ul>
@@ -293,7 +293,7 @@ export default async function PagePays({ params }: { params: Promise<{ id: strin
 
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Les liens qui pourraient t’intéresser</h2>
-        <p className="mt-1 text-sm text-gris">Des sites publics ou des associations à but non lucratif, vérifiés un par un. Aucune affiliation.</p>
+        <p className="mt-1 text-sm text-encre-douce">Des sites publics ou des associations à but non lucratif, vérifiés un par un. Aucune affiliation.</p>
         {groupesLiens.map(({ etape, liens }) => (
           <div key={etape.id} className="mt-5">
             <h3 className="flex items-center gap-2 font-semibold"><Emoji nom={etape.emoji} className="h-6 w-6" /> {etape.titre}</h3>
@@ -304,7 +304,7 @@ export default async function PagePays({ params }: { params: Promise<{ id: strin
         ))}
         <div className="mt-6">
           <BoutonDossier paysId={p.id} />
-          <p className="mt-2 text-sm text-gris">Le fichier est créé sur ton appareil : rien n’est envoyé.</p>
+          <p className="mt-2 text-sm text-encre-douce">Le fichier est créé sur ton appareil : rien n’est envoyé.</p>
         </div>
       </section>
 

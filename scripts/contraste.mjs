@@ -1,9 +1,9 @@
-// Contraste des couleurs des prototypes (brief docs/DA.md, sections 4.2, 13 et 20.7).
+// Contraste des couleurs de la direction artistique (brief docs/DA.md, sections 4.2, 13, 20.7 et 21), pour tout le site.
 // 1. Part des couleurs du brief (marque fixe) et des versions foncées proposées en 20.7.
 // 2. Pour chaque couleur ajustable, baisse sa luminosité (teinte et saturation gardées) jusqu'à ce que
 //    chaque paire où elle sert passe : 4,5:1 pour du texte, 3:1 pour une icône ou un trait.
-// 3. Écrit src/app/prototypes/tokens.css (les tokens, seulement pour /prototypes), src/app/prototypes/contrastes.json
-//    (lu par /prototypes/systeme) et docs/prototypes/contrastes.md.
+// 3. Écrit src/app/tokens.css (les couleurs de tout le site, lues par globals.css et les prototypes),
+//    src/app/prototypes/contrastes.json (lu par /prototypes/systeme) et docs/prototypes/contrastes.md.
 // Usage : npm run contraste
 import fs from "node:fs";
 
@@ -44,7 +44,7 @@ const C = {
   "bord-champ": { hex: "#B4B0C8", nom: "Bordure de champ", role: "Contour des champs et des listes déroulantes" },
 };
 
-// ---------- Paires réellement utilisées dans les prototypes ----------
+// ---------- Paires réellement utilisées (prototypes et vrai site) ----------
 // [premier plan, fond, "texte" | "trait", où]
 const FONDS_CLAIRS = ["blanc", "canvas"];
 const P = [];
@@ -61,6 +61,15 @@ ajoute("violet", ["blanc", "canvas", "violet-doux"], "trait", "bordure sélectio
 for (const c of ["menthe", "corail", "bleu"]) ajoute(`${c}-fonce`, FONDS_CLAIRS, "trait", "icône de catégorie");
 ajoute("bord-champ", FONDS_CLAIRS, "trait", "contour d'un champ ou d'une liste");
 ajoute("erreur", ["blanc"], "trait", "contour d'un champ en erreur");
+// Paires du vrai site (lot 1) en plus de celles des prototypes.
+ajoute("encre", ["bord"], "texte", "bouton désactivé (site)");
+ajoute("blanc", ["encre"], "texte", "badge « porte difficile » (résultat)");
+ajoute("violet", ["bord"], "trait", "barre de progression, thermomètre, jauges sur leur piste (site)");
+ajoute("encre-douce", ["canvas"], "trait", "repère du milieu des jauges du départage (site)");
+// Jauges du test à l'aveugle : du défavorable au favorable (le chiffre est aussi dit en texte à côté).
+for (const c of ["erreur", "corail-fonce", "attention", "menthe-fonce", "succes"]) ajoute(c, ["bord", "blanc"], "trait", "jauge du test à l'aveugle (site)");
+// Décors du seuil de température : l'encre reste lisible sur chaque teinte.
+ajoute("encre", ["bleu-doux", "bord", "menthe-doux", "jaune-doux", "corail-doux"], "texte", "décor des seuils (site)");
 // Les couleurs vives du brief en icône ou trait : contrôle seulement (elles restent réservées aux illustrations et aux aplats).
 const CONTROLES = [["jaune-fonce", "blanc"], ["jaune-fonce", "jaune-doux"], ["encre", "menthe"], ["encre", "corail"], ["encre", "jaune"], ["menthe", "blanc"], ["corail", "blanc"], ["jaune", "blanc"], ["bleu", "blanc"], ["menthe", "canvas"], ["corail", "canvas"], ["jaune", "canvas"], ["bleu", "canvas"], ["blanc", "corail"], ["blanc", "menthe"], ["bord", "blanc"]];
 
@@ -99,7 +108,7 @@ const f2 = (x) => x.toFixed(2).replace(".", ",");
 const lignes = P.map(([a, f, s, ou]) => ({ a, f, s, ou, r: ratio(final[a], final[f]), r0: ratio(depart[a], depart[f]) }));
 const echecs = lignes.filter((l) => l.r < seuil(l.s));
 const md = [
-  "# Contrastes des prototypes",
+  "# Contrastes de la direction artistique (prototypes et site)",
   "",
   "Généré par `npm run contraste` (`scripts/contraste.mjs`). Formule WCAG 2.2. Seuils : 4,5:1 pour le texte, 3:1 pour les icônes et les traits qui portent une information.",
   "Les couleurs de marque du brief ne bougent pas. Les versions foncées et le texte secondaire foncent, teinte gardée, jusqu'à passer partout où ils servent.",
@@ -130,13 +139,14 @@ fs.writeFileSync("docs/prototypes/contrastes.md", md.join("\n"));
 
 const css = [
   "/* Généré par npm run contraste (scripts/contraste.mjs). Ne pas modifier à la main. */",
-  "/* Tokens de la direction artistique (docs/DA.md, sections 13 et 20.7), seulement pour /prototypes. */",
-  ".proto {",
+  "/* Couleurs de la direction artistique (docs/DA.md, sections 13, 20.7 et 21), pour tout le site et les prototypes. */",
+  "/* Utilisées par globals.css (@theme : bg-violet, text-encre-douce…) et par les prototypes (var(--violet)…). */",
+  ":root {",
   ...Object.keys(C).map((k) => `  --${k}: ${final[k]};`),
   "}",
   "",
 ].join("\n");
-fs.writeFileSync("src/app/prototypes/tokens.css", css);
+fs.writeFileSync("src/app/tokens.css", css);
 
 // Pour la page système : chaque couleur, son rôle et ses ratios dans les paires où elle sert.
 const json = {

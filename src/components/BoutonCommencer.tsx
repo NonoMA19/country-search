@@ -2,16 +2,20 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { recommencer, useSession } from "@/lib/memoire";
+import { useState } from "react";
+import EffacerReponses from "@/components/EffacerReponses";
+import { quizEntame, recommencer, useSession } from "@/lib/memoire";
 
-const PLEIN = "inline-flex min-h-14 w-full items-center justify-center rounded-2xl bg-bleu px-8 py-3 text-lg font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bleu sm:w-auto";
-const VIDE = "inline-flex min-h-14 w-full items-center justify-center rounded-2xl border border-bord bg-carte px-8 py-3 text-lg font-semibold hover:border-bleu sm:w-auto";
+// Les boutons de la DA (src/app/composants.css) : pleine largeur au téléphone, taille naturelle ensuite.
+const PLEIN = "btn-principal w-full px-8 sm:w-auto";
+const VIDE = "btn-secondaire w-full px-8 sm:w-auto";
 
-// Si un quiz est déjà entamé dans cet onglet, on le dit au lieu de le reprendre en silence.
+// Si un quiz est déjà entamé dans ce navigateur, on le dit au lieu de le reprendre en silence, et on propose de l'effacer.
 export default function BoutonCommencer() {
   const session = useSession();
   const router = useRouter();
-  const entame = !!session && (session.etape.t !== "quiz" || session.etat.ordre.length > 0);
+  const entame = quizEntame(session);
+  const [efface, setEfface] = useState(false);
   return (
     <div>
       {entame ? (
@@ -22,9 +26,12 @@ export default function BoutonCommencer() {
       ) : (
         <Link href="/quiz" className={PLEIN}>Trouver mon pays</Link>
       )}
-      <p className="mt-3 text-sm text-gris">
-        Tes réponses restent dans ton navigateur : rien n’est envoyé.
+      <p className="mt-3 text-sm text-encre-douce">
+        Tes réponses restent dans ton navigateur, sur cet appareil : rien n’est envoyé.
       </p>
+      {entame && <EffacerReponses className="mt-1" apres={() => setEfface(true)} />}
+      {/* Toujours présent : le message d'effacement est lu même si le bouton disparaît. */}
+      <p role="status" className="mt-1 text-sm font-semibold text-succes empty:mt-0">{efface && !entame ? "Tes réponses sont effacées de ce navigateur." : ""}</p>
     </div>
   );
 }

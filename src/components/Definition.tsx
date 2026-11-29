@@ -23,12 +23,12 @@ export default function Definition({ cle, children }: { cle: CleGlossaire; child
         aria-expanded={ouvert}
         aria-controls={id}
         onClick={() => setOuvert(!ouvert)}
-        className="relative inline p-0 text-left align-baseline font-[inherit] underline decoration-gris decoration-dotted underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:decoration-bleu"
+        className="relative inline p-0 text-left align-baseline font-[inherit] underline decoration-encre-douce decoration-dotted underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:decoration-violet"
       >
         {children ?? g.terme}
         <span className="sr-only"> (voir la définition)</span>
       </button>
-      <span id={id} role="note" hidden={!ouvert} className="my-1.5 block rounded-xl border border-bord bg-carte px-3 py-2 text-left text-sm font-normal text-encre normal-case">
+      <span id={id} role="note" hidden={!ouvert} className="my-1.5 block rounded-xl border border-bord bg-blanc px-3 py-2 text-left text-sm font-normal text-encre normal-case">
         <span className="font-semibold">{g.terme}{" "}: </span>
         {g.definition}
       </span>

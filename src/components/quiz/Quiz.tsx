@@ -30,11 +30,11 @@ function Progression({ chapitre, part }: { chapitre: number; part: number }) {
   const total = ((chapitre - 1 + Math.min(1, part)) / NB_CHAPITRES) * 100;
   return (
     <div className="min-w-0 flex-1">
-      <p className="truncate text-xs font-semibold text-gris">Chapitre {chapitre} sur {NB_CHAPITRES}{ch ? ` : ${ch.titre}` : ""}</p>
+      <p className="truncate text-xs font-semibold text-encre-douce">Chapitre {chapitre} sur {NB_CHAPITRES}{ch ? ` : ${ch.titre}` : ""}</p>
       <div className="mt-1 flex gap-1" role="progressbar" aria-label={`Chapitre ${chapitre} sur ${NB_CHAPITRES}${ch ? ` : ${ch.titre}` : ""}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(total)}>
         {CHAPITRES.map((c) => (
           <span key={c.numero} className="h-2 flex-1 overflow-hidden rounded-full bg-bord">
-            <span className="block h-full rounded-full bg-bleu transition-all" style={{ width: `${c.numero < chapitre ? 100 : c.numero === chapitre ? Math.round(Math.min(1, part) * 100) : 0}%` }} />
+            <span className="block h-full rounded-full bg-violet transition-all" style={{ width: `${c.numero < chapitre ? 100 : c.numero === chapitre ? Math.round(Math.min(1, part) * 100) : 0}%` }} />
           </span>
         ))}
       </div>
@@ -49,8 +49,8 @@ function ProgressionDetaillee({ chapitre, part }: { chapitre: number; part: numb
       {CHAPITRES.map((c) => {
         const fait = c.numero < chapitre, enCours = c.numero === chapitre;
         return (
-          <li key={c.numero} className={`flex items-center gap-3 text-sm ${enCours ? "font-semibold text-encre" : fait ? "text-encre" : "text-gris"}`} aria-current={enCours ? "step" : undefined}>
-            <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${fait ? "bg-bleu text-white" : enCours ? "border-2 border-bleu text-lien" : "border-2 border-bord"}`}>
+          <li key={c.numero} className={`flex items-center gap-3 text-sm ${enCours ? "font-semibold text-encre" : fait ? "text-encre" : "text-encre-douce"}`} aria-current={enCours ? "step" : undefined}>
+            <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${fait ? "bg-violet text-blanc" : enCours ? "border-2 border-violet text-violet" : "border-2 border-bord"}`}>
               {fait ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : c.numero}
             </span>
             <span className="min-w-0 flex-1">
@@ -58,7 +58,7 @@ function ProgressionDetaillee({ chapitre, part }: { chapitre: number; part: numb
               <span className="sr-only">{fait ? " : fait" : enCours ? " : en cours" : " : à venir"}</span>
               {enCours && (
                 <span aria-hidden="true" className="mt-1 block h-1.5 overflow-hidden rounded-full bg-bord">
-                  <span className="block h-full rounded-full bg-bleu transition-all" style={{ width: `${Math.round(Math.min(1, part) * 100)}%` }} />
+                  <span className="block h-full rounded-full bg-violet transition-all" style={{ width: `${Math.round(Math.min(1, part) * 100)}%` }} />
                 </span>
               )}
             </span>
@@ -83,29 +83,29 @@ function Cadre({ chapitre, part, retour, children, cle = "" }: { chapitre: numbe
         <div className="flex min-w-0 flex-1 flex-col lg:min-h-[calc(100dvh-8rem)]">
           <div className="flex items-center gap-3">
             {retour ? (
-              <button type="button" data-retour onClick={retour} className="-ml-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 text-sm font-medium text-gris hover:bg-creux hover:text-encre focus-visible:outline-2 focus-visible:outline-bleu">
+              <button type="button" data-retour onClick={retour} className="-ml-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 text-sm font-medium text-encre-douce hover:bg-canvas hover:text-encre focus-visible:outline-2 focus-visible:outline-violet">
                 <ChevronLeft aria-hidden="true" className="h-5 w-5" /> Retour
               </button>
             ) : (
-              <Link href="/" className="-ml-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 text-sm font-medium text-gris hover:bg-creux hover:text-encre">
+              <Link href="/" className="-ml-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 text-sm font-medium text-encre-douce hover:bg-canvas hover:text-encre">
                 <ChevronLeft aria-hidden="true" className="h-5 w-5" /> Accueil
               </Link>
             )}
             <div className="flex min-w-0 flex-1 lg:hidden"><Progression chapitre={chapitre} part={part} /></div>
-            <p className="hidden min-w-0 flex-1 truncate text-right text-sm font-medium text-gris lg:block">Chapitre {chapitre} sur {NB_CHAPITRES}</p>
+            <p className="hidden min-w-0 flex-1 truncate text-right text-sm font-medium text-encre-douce lg:block">Chapitre {chapitre} sur {NB_CHAPITRES}</p>
           </div>
           <PanneauContexte.Provider value={true}>
             <div key={cle} className="ecran-entree flex flex-1 flex-col pt-5 lg:pt-8">{children}</div>
           </PanneauContexte.Provider>
         </div>
-        <aside className="hidden rounded-3xl border border-bord bg-carte p-6 lg:sticky lg:top-8 lg:block" aria-label="Ton avancement">
-          <h2 className="text-xs font-medium tracking-wide text-gris uppercase">Ton avancement</h2>
+        <aside className="hidden rounded-carte-grande border border-bord bg-blanc p-6 lg:sticky lg:top-8 lg:block" aria-label="Ton avancement">
+          <h2 className="text-xs font-medium tracking-wide text-encre-douce uppercase">Ton avancement</h2>
           <div className="mt-3"><ProgressionDetaillee chapitre={chapitre} part={part} /></div>
         </aside>
       </div>
-      <p className="mt-6 text-xs text-gris lg:mt-10">
+      <p className="mt-6 text-xs text-encre-douce lg:mt-10">
         Les informations sur les visas et les impôts ne constituent pas un conseil juridique. Vérifie toujours auprès des sources officielles.{" "}
-        <Link href="/mentions-legales" className="text-lien underline">Mentions légales</Link>
+        <Link href="/mentions-legales" className="text-violet underline">Mentions légales</Link>
       </p>
     </main>
   );
@@ -118,17 +118,17 @@ function TopEnCours({ top, change, panneau = false }: { top: { id: string; nom: 
   const noms = top.map((p) => p.nom).join(", ");
   return (
     <div className={panneau ? "border-t border-bord pt-4" : "mt-5 border-t border-bord pt-4"}>
-      <p className="text-xs font-medium tracking-wide text-gris uppercase">{panneau ? `Ton top ${top.length} pour l’instant` : "Ton top 3 pour l’instant"}</p>
+      <p className="text-xs font-medium tracking-wide text-encre-douce uppercase">{panneau ? `Ton top ${top.length} pour l’instant` : "Ton top 3 pour l’instant"}</p>
       <p className="sr-only" aria-live="polite">{change ? `Ton top a changé : ${noms}.` : `Ton top pour l’instant : ${noms}.`}</p>
       <ol ref={ref} className={panneau ? "mt-2 space-y-1.5" : "mt-2 flex flex-wrap gap-x-4 gap-y-2"}>
         {top.map((p, i) => (
           <li key={p.id} data-flip={p.id} className="flex items-center gap-2 text-sm font-medium">
-            {panneau && <span className="w-4 text-right text-xs text-gris tabular-nums">{i + 1}</span>}
+            {panneau && <span className="w-4 text-right text-xs text-encre-douce tabular-nums">{i + 1}</span>}
             <Drapeau iso2={p.iso2} className="h-4 w-6" /> {p.nom}
           </li>
         ))}
       </ol>
-      {panneau && <p className="mt-2 text-xs text-gris">Il bouge à chaque réponse. Ton résultat complet vient à la fin.</p>}
+      {panneau && <p className="mt-2 text-xs text-encre-douce">Il bouge à chaque réponse. Ton résultat complet vient à la fin.</p>}
     </div>
   );
 }
@@ -148,13 +148,13 @@ function Transition({ chapitre, continuer }: { chapitre: number; continuer: () =
   return (
     <div className="flex flex-1 flex-col">
       <div className="my-auto py-8 text-center">
-        {ch.emoji && <div className="emoji-chapitre mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-bleu-doux"><Emoji nom={ch.emoji} className="h-14 w-14" /></div>}
+        {ch.emoji && <div className="emoji-chapitre mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-violet-doux"><Emoji nom={ch.emoji} className="h-14 w-14" /></div>}
         <ol className="mx-auto mt-5 flex w-fit gap-2" aria-label={`Chapitre ${chapitre} sur ${NB_CHAPITRES}`}>
-          {CHAPITRES.map((c) => <li key={c.numero} aria-hidden="true" className={`h-2 rounded-full transition-all duration-500 ${c.numero < chapitre ? "w-6 bg-bleu" : c.numero === chapitre ? "w-10 bg-bleu" : "w-6 bg-bord"}`} />)}
+          {CHAPITRES.map((c) => <li key={c.numero} aria-hidden="true" className={`h-2 rounded-full transition-all duration-500 ${c.numero < chapitre ? "w-6 bg-violet" : c.numero === chapitre ? "w-10 bg-violet" : "w-6 bg-bord"}`} />)}
         </ol>
-        <p className="mt-3 text-sm font-semibold tracking-wide text-lien uppercase">Chapitre {chapitre} sur {NB_CHAPITRES}</p>
+        <p className="mt-3 text-sm font-semibold tracking-wide text-violet uppercase">Chapitre {chapitre} sur {NB_CHAPITRES}</p>
         <h1 id="titre-ecran" tabIndex={-1} className="ligne-une-par-une mt-1 text-3xl font-bold break-words outline-none">{ch.titre}</h1>
-        <ul className="mx-auto mt-3 max-w-sm space-y-1 text-lg leading-snug text-gris">
+        <ul className="mx-auto mt-3 max-w-sm space-y-1 text-lg leading-snug text-encre-douce">
           {(ch.lignes ?? [ch.phrase]).map((l, i) => <li key={l} className="ligne-une-par-une" style={{ animationDelay: `${200 + i * 250}ms` }}>{l}</li>)}
         </ul>
       </div>
@@ -170,14 +170,14 @@ function EcranIntuition({ etat, suite }: { etat: Session["etat"]; suite: () => v
   const i = intuition(etat);
   return (
     <>
-      <p className="inline-flex min-h-7 w-fit items-center self-start rounded-full bg-bleu-doux px-3 text-sm font-semibold text-encre">Ton intuition</p>
+      <p className="inline-flex min-h-7 w-fit items-center self-start rounded-full bg-violet-doux px-3 text-sm font-semibold text-encre">Ton intuition</p>
       <h1 id="titre-ecran" tabIndex={-1} className="mt-1 text-2xl leading-snug font-semibold break-words outline-none">Ton intuition et tes réponses</h1>
       <p className="mt-3 text-lg leading-snug">{i.phrase}</p>
       {i.n1 && (
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-bord bg-carte p-4">
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-bord bg-blanc p-4">
           <Drapeau iso2={i.n1.pays.iso2} className="h-8 w-12" />
           <p className="text-xl font-semibold">{i.n1.pays.nom}</p>
-          {i.cas === "autre" && i.meilleurDansZones && <p className="ml-auto text-right text-sm text-gris">Le mieux placé de ta zone{"\u00a0"}: {i.meilleurDansZones.pays.nom}</p>}
+          {i.cas === "autre" && i.meilleurDansZones && <p className="ml-auto text-right text-sm text-encre-douce">Le mieux placé de ta zone{"\u00a0"}: {i.meilleurDansZones.pays.nom}</p>}
         </div>
       )}
       {i.raisons.length > 0 && (
@@ -186,7 +186,7 @@ function EcranIntuition({ etat, suite }: { etat: Session["etat"]; suite: () => v
           <ul className="mt-2 list-disc space-y-1 pl-5">{i.raisons.map((r, k) => <li key={r} className="ligne-une-par-une" style={{ animationDelay: `${(k + 1) * 150}ms` }}>{r.charAt(0).toUpperCase() + r.slice(1)}</li>)}</ul>
         </>
       )}
-      <p className="mt-5 text-sm text-gris">Ta carte du début compte un peu : un petit bonus aux pays de ta zone, rien de retiré aux autres. Ton résultat complet vient juste après ton portrait.</p>
+      <p className="mt-5 text-sm text-encre-douce">Ta carte du début compte un peu : un petit bonus aux pays de ta zone, rien de retiré aux autres. Ton résultat complet vient juste après ton portrait.</p>
       <div className={`${BARRE_BAS} pt-3 pb-4 lg:py-0`}>
         <button type="button" data-valider onClick={suite} className={BOUTON_PLEIN}>Voir mon portrait</button>
       </div>
@@ -212,7 +212,7 @@ function DeuxTemps({ premier, second, etat, finir }: { premier: Element; second:
   const choix = premier.type === "choix-cartes" && typeof temps1.v === "string" ? optionsDe(premier).find((o) => o.id === temps1.v)?.label : undefined;
   return (
     <div key={second.id} className="temps-entree flex flex-1 flex-col">
-      <button type="button" onClick={() => setTemps1(null)} className="mb-3 inline-flex min-h-11 w-fit items-center gap-1 rounded-full text-sm font-medium text-lien underline">
+      <button type="button" onClick={() => setTemps1(null)} className="mb-3 inline-flex min-h-11 w-fit items-center gap-1 rounded-full text-sm font-medium text-violet underline">
         <ChevronLeft aria-hidden="true" className="h-4 w-4" /> {choix ? `Ta raison : ${choix}` : "Revenir à ta raison"}
       </button>
       <F2 element={second} etat={etat1} repondre={(v: Valeur) => finir(repondre(etat1, second.id, v))} passer={() => finir(repondre(etat1, second.id, PASSER))} />
@@ -269,7 +269,7 @@ export default function Quiz() {
       const cible = e.target instanceof HTMLElement ? e.target : null;
       if (cible?.closest("input, textarea, select, [contenteditable='true'], [role='slider'], dialog")) return;
       if (document.querySelector("[data-copie]")) return;
-      const visibles = (sel: string) => [...document.querySelectorAll<HTMLButtonElement>(sel)].filter((b) => b.offsetParent !== null && !b.disabled);
+      const visibles = (sel: string) => [...document.querySelectorAll<HTMLButtonElement>(sel)].filter((b) => b.offsetParent !== null && !b.disabled && b.getAttribute("aria-disabled") !== "true");
       if (/^[1-9]$/.test(e.key)) {
         const b = visibles("main [data-option]")[Number(e.key) - 1];
         if (b) { e.preventDefault(); b.click(); }
@@ -331,15 +331,15 @@ export default function Quiz() {
     return (
       <Cadre cle={ecran} chapitre={NB_CHAPITRES} part={1} retour={() => aller({ t: "intuition" })}>
         <h1 id="titre-ecran" tabIndex={-1} className="text-2xl font-semibold break-words outline-none">Ton portrait</h1>
-        {etape.fin && <p role="status" className="mt-3 rounded-2xl bg-bleu-doux px-4 py-3 font-medium">Tu as répondu à tout. Ton portrait est à jour.</p>}
-        <p className="mt-2 text-gris">Voilà ce qu’on a compris de toi. Un bloc ne te ressemble pas ? Modifie-le.</p>
+        {etape.fin && <p role="status" className="mt-3 rounded-2xl bg-violet-doux px-4 py-3 font-medium">Tu as répondu à tout. Ton portrait est à jour.</p>}
+        <p className="mt-2 text-encre-douce">Voilà ce qu’on a compris de toi. Un bloc ne te ressemble pas ? Modifie-le.</p>
         <div className="mt-5 min-w-0"><SyntheseProfil blocs={syntheseProfil(etat)} portrait={portraitComplet(etat)} modifier={modifier} /></div>
         <div className={`${BARRE_BAS} space-y-2 pt-3 pb-4 lg:space-y-0 lg:py-0`}>
-          {horsLigne && <p role="alert" className="rounded-2xl bg-creux px-4 py-3 text-sm font-medium lg:basis-full">Tu sembles hors ligne : ton résultat ne peut pas s’ouvrir pour l’instant. Tes réponses sont gardées. Réessaie quand la connexion revient.</p>}
+          {horsLigne && <p role="alert" className="rounded-2xl bg-canvas px-4 py-3 text-sm font-medium lg:basis-full">Tu sembles hors ligne : ton résultat ne peut pas s’ouvrir pour l’instant. Tes réponses sont gardées. Réessaie quand la connexion revient.</p>}
           <button type="button" data-valider onClick={allerAuResultat} className={BOUTON_PLEIN}>C’est moi, voir mon résultat</button>
           {restants > 0 && prochainAffiner(etat) && (
-            <button type="button" onClick={() => aller({ t: "affiner" })} className="min-h-12 w-full rounded-2xl border border-bord bg-carte px-3 text-base font-semibold hover:border-bleu lg:min-h-14 lg:w-auto lg:px-6">
-              Continuer pour affiner <span className="font-normal text-gris">· {phraseRestants(restants)}</span>
+            <button type="button" onClick={() => aller({ t: "affiner" })} className="btn-secondaire w-full px-3 lg:w-auto lg:px-6">
+              Continuer pour affiner <span className="font-normal text-encre-douce">· {phraseRestants(restants)}</span>
             </button>
           )}
         </div>
@@ -375,9 +375,9 @@ export default function Quiz() {
       };
       return (
         <Cadre cle={ecran} chapitre={el.chapitre} part={1} retour={() => aller({ t: "portrait" })} panneau={{ aide: aideDe(el, etat.profil), ...apercu }}>
-          <p className="mb-2 text-sm font-medium text-gris">{phraseRestants(restantsAffiner(etat))}</p>
+          <p className="mb-2 text-sm font-medium text-encre-douce">{phraseRestants(restantsAffiner(etat))}</p>
           <F key={`${el.id}:${etat.ordre.length}`} element={el} etat={etat} repondre={suivant} passer={() => suivant(PASSER)} />
-          <button type="button" onClick={() => aller({ t: "portrait" })} className="mt-3 min-h-11 text-sm font-medium text-lien underline">J’ai fini, revoir mon portrait</button>
+          <button type="button" onClick={() => aller({ t: "portrait" })} className="mt-3 min-h-11 text-sm font-medium text-violet underline">J’ai fini, revoir mon portrait</button>
         </Cadre>
       );
     }
@@ -412,7 +412,7 @@ export default function Quiz() {
         ? <DeuxTemps key={`${el.id}:${etat.ordre.length}`} premier={el} second={second} etat={etat} finir={(e) => aller({ t: "quiz" }, { etat: e })} />
         : <F key={`${el.id}:${etat.ordre.length}`} element={el} etat={etat} repondre={suivant} passer={() => suivant(PASSER)} />}
       {/* Le premier écran du quiz : la confidentialité, en petit (avant, sur l'écran « Ce qu'on ne t'a pas demandé »). */}
-      {etat.ordre.length === 0 && <p className="mt-4 text-xs text-gris">Tes réponses restent dans ton navigateur : rien n’est envoyé.</p>}
+      {etat.ordre.length === 0 && <p className="mt-4 text-xs text-encre-douce">Tes réponses restent dans ton navigateur, sur cet appareil : rien n’est envoyé.</p>}
       {/* Le top 3 sous la question (chapitres 3 et 4), sur toutes les tailles. */}
       {adaptatif && top.length > 0 && (
         <TopEnCours top={top.map((l) => ({ id: l.pays.id, nom: l.pays.nom, iso2: l.pays.iso2 }))} change={change} />

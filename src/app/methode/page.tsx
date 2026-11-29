@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 
 const NOMS_FAMILLES: Record<string, string> = { partir: "Partir", travailler: "Travailler", vivre: "Vivre", valeurs: "Valeurs (en option)" };
 const STYLE_TYPE: Record<TypeSource, string> = {
-  officiel: "bg-bleu text-white",
-  "donnee-ouverte": "bg-bleu-doux text-encre",
-  "notre-avis": "border border-bord bg-carte text-encre",
-  temoignages: "border border-bleu bg-carte text-lien",
+  officiel: "bg-violet text-blanc",
+  "donnee-ouverte": "bg-violet-doux text-encre",
+  "notre-avis": "border border-bord bg-blanc text-encre",
+  temoignages: "border border-violet bg-blanc text-violet",
 };
 
 function Type({ type }: { type: TypeSource }) {
@@ -74,24 +74,24 @@ export default function Methode() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-8 lg:grid lg:max-w-6xl lg:grid-cols-[15rem_minmax(0,46rem)] lg:items-start lg:justify-center lg:gap-12 lg:px-8 lg:py-12">
       <nav aria-labelledby="titre-sommaire" className="hidden lg:sticky lg:top-8 lg:block">
-        <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-lien underline">Accueil</Link>
-        <h2 id="titre-sommaire" className="mt-4 text-xs font-medium tracking-wide text-gris uppercase">Sommaire</h2>
+        <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-violet underline">Accueil</Link>
+        <h2 id="titre-sommaire" className="mt-4 text-xs font-medium tracking-wide text-encre-douce uppercase">Sommaire</h2>
         <ol className="mt-2 max-h-[calc(100dvh-10rem)] space-y-0.5 overflow-y-auto border-l border-bord">
           {SOMMAIRE.map(([id, titre]) => (
-            <li key={id}><a href={`#${id}`} className="-ml-px flex min-h-9 items-center border-l-2 border-transparent py-1 pl-3 text-sm text-gris hover:border-bleu hover:text-encre focus-visible:outline-2 focus-visible:outline-bleu">{titre}</a></li>
+            <li key={id}><a href={`#${id}`} className="-ml-px flex min-h-9 items-center border-l-2 border-transparent py-1 pl-3 text-sm text-encre-douce hover:border-violet hover:text-encre focus-visible:outline-2 focus-visible:outline-violet">{titre}</a></li>
           ))}
         </ol>
       </nav>
       <div className="min-w-0">
-      <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-lien underline lg:hidden">Accueil</Link>
+      <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-violet underline lg:hidden">Accueil</Link>
       <h1 className="mt-3 text-3xl font-bold tracking-tight lg:mt-0 lg:text-4xl">La méthode</h1>
-      <p className="mt-3 text-lg text-gris">Un simple calcul classe les pays. Aucune intelligence artificielle ne décide, et rien n’est inventé.</p>
+      <p className="mt-3 text-lg text-encre-douce">Un simple calcul classe les pays. Aucune intelligence artificielle ne décide, et rien n’est inventé.</p>
 
       <section id="le-calcul-en-7" className="mt-8 scroll-mt-6">
         <h2 className="text-xl font-semibold">Le calcul en 7 points</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-5">
           <li id="notes-continues">Pour chaque chose qu’on mesure (le chômage des jeunes, l’hiver, la langue…), chaque pays reçoit une note de 1 à 5 (1 vaut 0 %, 5 vaut 100 %). Quand la mesure est un chiffre (salaire, heures, température, prix…), la note est continue : entre deux seuils, elle glisse en ligne droite, au lieu de sauter d’un niveau à l’autre. Exemple : un salaire de 76 285 $, entre les seuils de 72 500 et 79 500 $, vaut 4,04 au lieu de 4 ; à 80 136 $, 4,59 au lieu de 5. Deux pays presque égaux ont ainsi presque la même note. Les mots affichés (« Hiver doux ») restent ceux du niveau entier.</li>
-          <li>Seules tes réponses comptent. Un écran auquel tu réponds « Passer » ne change rien. La carte du début (« où te vois-tu vivre ? ») compte un peu : chaque pays de ta zone reçoit un bonus, comme un critère classé en dernier (importance 1,1). Un pays hors de ta zone ne perd rien. On la garde aussi pour la comparer à ton résultat (<a href="#ta-zone-sur-la-carte" className="text-lien underline">ta zone sur la carte</a>).</li>
+          <li>Seules tes réponses comptent. Un écran auquel tu réponds « Passer » ne change rien. La carte du début (« où te vois-tu vivre ? ») compte un peu : chaque pays de ta zone reçoit un bonus, comme un critère classé en dernier (importance 1,1). Un pays hors de ta zone ne perd rien. On la garde aussi pour la comparer à ton résultat (<a href="#ta-zone-sur-la-carte" className="text-violet underline">ta zone sur la carte</a>).</li>
           <li id="langues-parlees">Une langue que tu parles (chapitre 1, en plus du français et de l’anglais) compte toujours : la « langue du quotidien » entre dans ton calcul pour tous les pays (importance 1, comme une réponse de dilemme). Là où tu parles la langue, le pays a la meilleure note, comme s’il parlait français ; ailleurs, il garde sa note (anglais, autre langue latine, autre écriture). Avant le 26 novembre 2026, c’était un simple bonus aux pays de ta langue, sans rien dire des autres : il pesait trop peu (environ 3 points), et un profil qui parle espagnol avait encore le Japon en n° 1.</li>
           <li id="criteres">Tu choisis jusqu’à 5 critères parmi 18 (sans doublon depuis le 26 novembre 2026 : « Soleil et chaleur », « Du temps pour soi », « Une vie saine et bien soignée », « Vivre et travailler sans nouvelle langue » et « Une culture de travail simple et directe » regroupent chacun des critères qui se recouvraient), en deux temps : tes critères, puis leur classement, du plus dur au plus facile à sacrifier. Chaque rang a son importance : 2 pour le premier, puis 1,75, 1,5, 1,25 et 1,1 pour le cinquième ; un seul critère compte 2. Si tu passes le classement, aucun rang n’est inventé : chaque critère compte 1,5. Un critère qui vise deux mesures partage son importance entre elles : « Proche de la France » donne 2/3 au temps de vol et 1/3 au décalage horaire (un pays à 6 h de vol mais à la même heure n’est pas « proche »). Une option de dilemme, une phrase « Ça me correspond », une ambiance ou une valeur touchée compte simple (importance 1) ou à moitié (0,5 : « Un peu », ta motivation, ton scénario idéal, le test à l’aveugle). Ton projet donne des poids de départ, plus légers (importance 0,5). Si plusieurs réponses visent la même mesure, on garde la plus grande importance, sans les additionner.</li>
           <li>Certaines mesures ne sont ni bonnes ni mauvaises : la hiérarchie, la façon de communiquer, la ponctualité, la prise de décision, le lien entre vie pro et vie perso, l’hiver, l’été. Pour elles, ton option fixe une position préférée. Un pays à cette position gagne 100 %, un niveau plus loin 75 %, deux niveaux 50 %, et ainsi de suite.</li>
@@ -111,7 +111,7 @@ export default function Methode() {
           Europe sans visa : {europe.texte}
           <Pastille preuve={preuveSource("Inscription sur place", europe.inscription.texte, europe.inscription.source, europe.inscription.lien, europe.inscription.verifieLe)} contexte="l’inscription sur place en Europe" />
         </p>
-        <p className="mt-3 text-sm text-gris">Touche un mot souligné en pointillé pour lire sa définition : <Definition cle="pvt" />, <Definition cle="vie" />.</p>
+        <p className="mt-3 text-sm text-encre-douce">Touche un mot souligné en pointillé pour lire sa définition : <Definition cle="pvt" />, <Definition cle="vie" />.</p>
       </section>
 
       <section id="ta-zone-sur-la-carte" className="mt-8 scroll-mt-6">
@@ -124,7 +124,7 @@ export default function Methode() {
           <li id="double-comptage">Pas de double comptage avec le critère « Proche de la France » : si tu l’as choisi, une zone qui contient la France (un cercle qui contient Paris, ou la région Europe) ne donne pas de bonus en plus. La proximité compte déjà, par le temps de vol et le décalage horaire, avec l’importance de ton envie (jusqu’à 2). Tes autres zones comptent normalement. Sans cette règle, vouloir rester près de la France compterait deux fois et pousserait encore plus haut les pays européens, déjà n° 1 dans la plupart des parcours simulés.</li>
           <li>Les cercles se placent sur une carte à plat (projection équirectangulaire, Natural Earth, domaine public). Les coordonnées des villes viennent de GeoNames, via le géocodage Open-Meteo (CC BY 4.0).</li>
         </ul>
-        <details className="mt-3 rounded-2xl border border-bord bg-carte">
+        <details className="mt-3 rounded-2xl border border-bord bg-blanc">
           <summary className="flex min-h-12 cursor-pointer items-center px-4 font-medium">Les {pays.length} villes de référence</summary>
           <ul className="grid gap-x-6 gap-y-1 px-4 pb-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {pays.map((p) => <li key={p.id}>{p.nom}{"\u00a0"}: {villes[p.id]?.nom ?? "à vérifier"}</li>)}
@@ -145,8 +145,8 @@ export default function Methode() {
       <section id="un-exemple-chiffre" className="mt-8 scroll-mt-6">
         <h2 className="text-xl font-semibold">Un exemple chiffré</h2>
         <p className="mt-3">Pour simplifier, deux critères seulement, de même importance (2) : le travail facile à trouver et un climat doux. Une réponse vise la langue du quotidien (importance 1). Les deux pays sont tous deux en Europe, sans aucune limite : « Il t’est accessible » vaut 100 pour les deux, et le classement suit « Il te ressemble ».</p>
-        <p className="mt-3 text-sm text-gris sm:hidden" aria-hidden="true">Fais glisser le tableau sur le côté pour tout voir.</p>
-        <div className="mt-2 overflow-x-auto rounded-2xl border border-bord focus-visible:outline-2 focus-visible:outline-bleu" tabIndex={0} role="region" aria-label="Exemple chiffré, tableau défilant">
+        <p className="mt-3 text-sm text-encre-douce sm:hidden" aria-hidden="true">Fais glisser le tableau sur le côté pour tout voir.</p>
+        <div className="mt-2 overflow-x-auto rounded-2xl border border-bord focus-visible:outline-2 focus-visible:outline-violet" tabIndex={0} role="region" aria-label="Exemple chiffré, tableau défilant">
           <table className="w-full min-w-[34rem] text-left text-sm">
             <caption className="px-3 pt-3 text-left font-medium">Deux pays imaginaires, A et B, notés sur les mêmes réponses</caption>
             <thead><tr className="border-b border-bord"><th scope="col" className="px-3 py-2">Ce qui compte</th><th scope="col" className="py-2 pr-2">Importance</th><th scope="col" className="py-2 pr-2">Pays A</th><th scope="col" className="py-2 pr-3">Pays B</th></tr></thead>
@@ -222,7 +222,7 @@ export default function Methode() {
           <li><Type type="notre-avis" /> Un jugement de la rédaction, justifié par écrit. Il reste discutable : la justification est affichée pour que tu puisses juger par toi-même.</li>
           <li><Type type="temoignages" /> Une tendance tirée de guides d’expatriation et de témoignages. Elle sert pour deux mesures de la culture au travail : la prise de décision, et le lien entre vie pro et vie perso.</li>
         </ul>
-        <div id="temoignages" className="mt-4 scroll-mt-4 rounded-2xl border border-bord bg-carte p-4">
+        <div id="temoignages" className="mt-4 scroll-mt-4 rounded-2xl border border-bord bg-blanc p-4">
           <h3 className="font-semibold">Comment on a établi les notes « Témoignages »</h3>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>Chaque note s’appuie sur au moins deux sources qui disent la même chose : guides d’expatriation, articles de presse, récits de Français qui travaillent sur place, forums.</li>
@@ -238,7 +238,7 @@ export default function Methode() {
             <li>Ce n’est pas une mesure officielle : aucune enquête publique et réutilisable ne compare ces deux points dans tous ces pays.</li>
           </ul>
         </div>
-        <div id="annees" className="mt-4 scroll-mt-4 rounded-2xl border border-bord bg-carte p-4">
+        <div id="annees" className="mt-4 scroll-mt-4 rounded-2xl border border-bord bg-blanc p-4">
           <h3 className="font-semibold">Des années comparables, et la France comme repère</h3>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>Chaque fenêtre de preuve donne l’année de la donnée quand elle est connue.</li>
@@ -253,12 +253,12 @@ export default function Methode() {
             {anneesParMesure().map((x) => (
               <li key={x.id}>
                 {x.nom} : {x.min === x.max ? x.min : `de ${x.min} à ${x.max}`}
-                {x.ecart > 2 && <span className="text-gris"> (plus de 2 ans d’écart entre pays : l’année est dite dans chaque preuve)</span>}
+                {x.ecart > 2 && <span className="text-encre-douce"> (plus de 2 ans d’écart entre pays : l’année est dite dans chaque preuve)</span>}
               </li>
             ))}
           </ul>
         </div>
-        <p className="mt-3 text-sm text-gris">Dernière collecte des données : {dateFr(dateDonnees)}. Deux pays voisins dans le classement, à 5 points d’écart ou moins, sont à égalité. Un groupe d’égalité est une chaîne : chaque pays est à 5 points ou moins de son voisin. « À égalité avec… » cite le voisin le plus proche, avec son rang s’il est hors de ton top 3.</p>
+        <p className="mt-3 text-sm text-encre-douce">Dernière collecte des données : {dateFr(dateDonnees)}. Deux pays voisins dans le classement, à 5 points d’écart ou moins, sont à égalité. Un groupe d’égalité est une chaîne : chaque pays est à 5 points ou moins de son voisin. « À égalité avec… » cite le voisin le plus proche, avec son rang s’il est hors de ton top 3.</p>
       </section>
 
       {familles.map((f) => (
@@ -266,18 +266,18 @@ export default function Methode() {
           <h2 className="text-xl font-semibold">Famille {NOMS_FAMILLES[f]}</h2>
           <div className="mt-3 space-y-4">
             {criteres.filter((c) => c.famille === f).map((c) => (
-              <article key={c.id} className="rounded-3xl border border-bord bg-carte p-5">
+              <article key={c.id} className="rounded-carte-grande border border-bord bg-blanc p-5">
                 <h3 className="font-semibold">{c.numero}. {c.nom} <Type type={c.type} /></h3>
-                <p className="mt-1 text-gris">{c.definition}</p>
+                <p className="mt-1 text-encre-douce">{c.definition}</p>
                 {c.role === "badge" && c.echelle && (
                   <p className="mt-2 text-sm"><span className="font-medium">Ce qu’on regarde : </span>{c.echelle.join(" · ")}. Importance : aucune dans le pourcentage, cela donne le badge.</p>
                 )}
                 {c.mesures.map((m) => (
                   <div key={m.id} className="mt-3 text-sm">
                     <p className="font-medium"><AvecDefinitions texte={m.nom} />{m.sens === "position" ? " (une position, ni bonne ni mauvaise)" : ""}</p>
-                    <p className="text-gris">Les 5 niveaux, du plus bas au plus haut : {m.echelle.join(" · ")}.</p>
-                    {m.regle && <p className="text-gris">Règle : {m.regle}</p>}
-                    <p className="text-gris">
+                    <p className="text-encre-douce">Les 5 niveaux, du plus bas au plus haut : {m.echelle.join(" · ")}.</p>
+                    {m.regle && <p className="text-encre-douce">Règle : {m.regle}</p>}
+                    <p className="text-encre-douce">
                       {paysCouverts(m.id) > 0
                         ? `Pays couverts : ${paysCouverts(m.id)} sur ${pays.length}.`
                         : "Pas encore de donnée vérifiée : cette mesure ne compte pas pour l’instant."}
@@ -291,7 +291,7 @@ export default function Methode() {
                     return (
                       <span key={id}>
                         {i > 0 && " ; "}
-                        {s.url.startsWith("http") ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-lien underline">{s.nom}</a> : s.nom} ({s.licence})
+                        {s.url.startsWith("http") ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-violet underline">{s.nom}</a> : s.nom} ({s.licence})
                       </span>
                     );
                   })}
@@ -313,10 +313,10 @@ export default function Methode() {
         <h2 className="text-xl font-semibold">Tous les dilemmes et leur effet</h2>
         <ul className="mt-3 space-y-3">
           {quiz.dilemmes.map((d) => (
-            <li key={d.id} className="rounded-2xl border border-bord bg-carte p-4 text-sm">
-              <p className="text-xs font-medium tracking-wide text-gris uppercase">{d.theme}</p>
+            <li key={d.id} className="rounded-2xl border border-bord bg-blanc p-4 text-sm">
+              <p className="text-xs font-medium tracking-wide text-encre-douce uppercase">{d.theme}</p>
               <p className="text-base font-medium">{d.titre}{d.echelle ? " (en échelle : 4 réponses)" : ""}</p>
-              <ul className="mt-2 space-y-1 text-gris">
+              <ul className="mt-2 space-y-1 text-encre-douce">
                 {d.options.map((o, i) => <li key={o.id}>{["A", "B", "C"][i]} : {effet(o)}.</li>)}
               </ul>
               <p className="mt-2 font-medium">{d.scenes.length > 1 ? `Ses ${d.scenes.length} scènes` : "Sa scène"}</p>
@@ -324,11 +324,11 @@ export default function Methode() {
                 {d.scenes.map((sc) => (
                   <li key={sc.id}>
                     <span className="font-medium">{sc.titre}.</span> {sc.texte}
-                    <span className="block text-gris">{sc.options.map((o, i) => `${["A", "B", "C"][i]}. ${o.texte} (+ ${o.plus} − ${o.moins})`).join(" ")}</span>
+                    <span className="block text-encre-douce">{sc.options.map((o, i) => `${["A", "B", "C"][i]}. ${o.texte} (+ ${o.plus} − ${o.moins})`).join(" ")}</span>
                   </li>
                 ))}
               </ul>
-              {d.regleAffichage && <p className="mt-1 text-gris">Règle d’affichage : {d.regleAffichage}</p>}
+              {d.regleAffichage && <p className="mt-1 text-encre-douce">Règle d’affichage : {d.regleAffichage}</p>}
               {!dilemmeActif(d) && <p className="mt-1 font-medium">Pas encore posé : sa mesure n’est pas assez renseignée (moins de {Math.round(SEUIL_DILEMME * 100)} % des pays).</p>}
             </li>
           ))}
@@ -337,9 +337,9 @@ export default function Methode() {
 
       <section id="a-verifier" className="mt-8 scroll-mt-6">
         <h2 className="text-xl font-semibold">Ce qui reste à vérifier</h2>
-        <p className="mt-2 text-gris">Liste tirée des données elles-mêmes. Chacun de ces points est marqué « à vérifier » dans le site : jamais une valeur ferme. Une donnée « à vérifier » ne compte pas dans « Données disponibles ».</p>
+        <p className="mt-2 text-encre-douce">Liste tirée des données elles-mêmes. Chacun de ces points est marqué « à vérifier » dans le site : jamais une valeur ferme. Une donnée « à vérifier » ne compte pas dans « Données disponibles ».</p>
         {aVerifierParCategorie().map(([cat, points]) => (
-          <details key={cat} className="mt-3 rounded-2xl border border-bord bg-carte">
+          <details key={cat} className="mt-3 rounded-2xl border border-bord bg-blanc">
             <summary className="flex min-h-12 cursor-pointer items-center px-4 font-medium">{cat} ({points.length})</summary>
             <ul className="list-disc space-y-1 px-4 pb-3 pl-9 text-sm">
               {points.map((x) => <li key={x.pays + x.detail}><span className="font-medium">{x.pays}</span> : {x.detail}</li>)}
@@ -354,14 +354,14 @@ export default function Methode() {
           {Object.entries(sources).map(([id, s]) => (
             <li key={id}>
               <Type type={s.type} />{" "}
-              {s.url.startsWith("http") ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-lien underline">{s.nom}</a> : s.nom}. Licence : {s.licence}.
+              {s.url.startsWith("http") ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-violet underline">{s.nom}</a> : s.nom}. Licence : {s.licence}.
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-gris">Licence à surveiller : les données de l’OMS (manger sainement) sont réutilisables seulement pour un usage non commercial (CC BY-NC-SA 3.0 IGO). Si le site devenait payant, il faudrait les retirer. Pas encore de mesure « vie active et sportive » : la part d’adultes à l’activité physique insuffisante (OMS) n’était pas téléchargeable depuis nos outils. Sources écartées parce que leur licence ne permet pas la réutilisation : Numbeo, EF EPI, Hofstede.</p>
+        <p className="mt-4 text-sm text-encre-douce">Licence à surveiller : les données de l’OMS (manger sainement) sont réutilisables seulement pour un usage non commercial (CC BY-NC-SA 3.0 IGO). Si le site devenait payant, il faudrait les retirer. Pas encore de mesure « vie active et sportive » : la part d’adultes à l’activité physique insuffisante (OMS) n’était pas téléchargeable depuis nos outils. Sources écartées parce que leur licence ne permet pas la réutilisation : Numbeo, EF EPI, Hofstede.</p>
       </section>
 
-      <p className="mt-10 text-sm text-gris">Code sous licence MIT, contenu sous licence CC BY-SA 4.0.</p>
+      <p className="mt-10 text-sm text-encre-douce">Code sous licence MIT, contenu sous licence CC BY-SA 4.0.</p>
       <PiedDePage />
       </div>
     </main>

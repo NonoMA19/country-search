@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowRight, CircleAlert, CircleCheck, DoorOpen, FileDown, Info, Scale, ShieldCheck } from "lucide-react";
 import donnees from "../donnees.json";
 import Illustration from "../_composants/Image";
-import Logo from "../_composants/Logo";
-import Onglets from "../_composants/Onglets";
+import Logo from "@/components/Logo";
+import Onglets from "@/components/Onglets";
 
 export const metadata: Metadata = { title: "Aperçu du résultat : Japon" };
 
@@ -86,7 +86,7 @@ export default function Resultat() {
     <div className="anim-ecran">
       <header className="border-b border-(--bord) bg-(--blanc)">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-2 lg:px-8 lg:py-3">
-          <Logo />
+          <Logo href="/prototypes" nom="Orizo, retour aux prototypes" />
           <Link href="/prototypes/destinations" className="t-label inline-flex min-h-11 items-center rounded-xl px-3 hover:bg-(--violet-doux)">Toutes les destinations</Link>
         </div>
       </header>

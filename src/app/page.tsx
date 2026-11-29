@@ -26,24 +26,24 @@ export default function Accueil() {
         </h1>
         <p className="mt-3 text-lg">Trouve le pays où partir travailler, parmi {pays.length} pays.</p>
         <p className="mt-1 text-lg">Tu obtiens ton top 3 et ta porte d’entrée : Europe sans visa, <Definition cle="pvt" /> ou visa de travail.</p>
-        <p className="mt-1 text-lg text-gris">Environ 8 minutes, sans compte.</p>
+        <p className="mt-1 text-lg text-encre-douce">Environ 8 minutes, sans compte.</p>
         <div className="mt-6">
           <BoutonCommencer />
         </div>
-        <p className="mt-6 text-gris">
+        <p className="mt-6 text-encre-douce">
           Chaque score est expliqué, chaque information a sa source et sa date
-          de vérification. <Link href="/methode" className="text-lien underline">Comment on calcule</Link>
+          de vérification. <Link href="/methode" className="text-violet underline">Comment on calcule</Link>
         </p>
       </header>
 
-      <section className="mt-12 lg:mt-0 lg:rounded-3xl lg:border lg:border-bord lg:bg-carte lg:p-8" aria-labelledby="titre-pays">
+      <section className="mt-12 lg:mt-0 lg:rounded-carte-grande lg:border lg:border-bord lg:bg-blanc lg:p-8" aria-labelledby="titre-pays">
         <h2 id="titre-pays" className="text-xl font-semibold">
           {pays.length} pays, 3 familles
         </h2>
 
         {FAMILLES.map((famille) => (
           <div key={famille} className="mt-6">
-            <h3 className="text-sm font-semibold tracking-wide text-gris uppercase">
+            <h3 className="text-sm font-semibold tracking-wide text-encre-douce uppercase">
               {NOM_FAMILLE[famille]}
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -51,11 +51,11 @@ export default function Accueil() {
                 <li key={p.id}>
                   <Link
                     href={`/pays/${p.id}`}
-                    className="inline-flex min-h-11 items-center rounded-full border border-bord bg-carte px-4 text-sm hover:border-bleu"
+                    className="inline-flex min-h-11 items-center rounded-full border border-bord bg-blanc px-4 text-sm hover:border-violet"
                   >
                     {p.nom}
                     {p.ficheComplete && (
-                      <span className="ml-1 text-lien">
+                      <span className="ml-1 text-violet">
                         <span aria-hidden="true">★</span>
                         <span className="sr-only"> (fiche détaillée à venir en priorité)</span>
                       </span>
@@ -64,10 +64,10 @@ export default function Accueil() {
                 </li>
               ))}
             </ul>
-            {famille === "Europe sans visa" && <p className="mt-2 text-sm text-gris">{europe.court}</p>}
+            {famille === "Europe sans visa" && <p className="mt-2 text-sm text-encre-douce">{europe.court}</p>}
           </div>
         ))}
-        <p className="mt-4 text-sm text-gris">
+        <p className="mt-4 text-sm text-encre-douce">
           ★ = fiche détaillée à venir en priorité. Pour l’instant, chaque page
           pays réunit les données vérifiées et les liens officiels.
         </p>
@@ -75,7 +75,7 @@ export default function Accueil() {
       </div>
 
       <PiedDePage liens={[{ href: "/methode", texte: "Comment on calcule" }]} />
-      <p className="mt-2 text-sm text-gris">
+      <p className="mt-2 text-sm text-encre-douce">
         Projet gratuit, sans publicité, en construction. Son code est ouvert
         (open source) : tout le monde peut le lire et le réutiliser.
       </p>

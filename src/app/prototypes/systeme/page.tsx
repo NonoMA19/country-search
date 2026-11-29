@@ -5,8 +5,8 @@ import { ArrowRight, Check, CircleAlert, CircleCheck, Minus, Search } from "luci
 import contrastes from "../contrastes.json";
 import donnees from "../donnees.json";
 import Illustration from "../_composants/Image";
-import Logo from "../_composants/Logo";
-import Onglets from "../_composants/Onglets";
+import Logo from "@/components/Logo";
+import Onglets from "@/components/Onglets";
 import Animations from "./Animations";
 
 export const metadata: Metadata = { title: "Le système visuel" };
@@ -91,7 +91,7 @@ export default function Systeme() {
     <div className="anim-ecran">
       <header className="border-b border-(--bord) bg-(--blanc)">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-2 lg:px-8 lg:py-3">
-          <Logo />
+          <Logo href="/prototypes" nom="Orizo, retour aux prototypes" />
           <p className="t-label text-(--encre-douce)">Logotype provisoire</p>
         </div>
       </header>

@@ -15,15 +15,15 @@ export default function Thermometre({ element: el, valeur, repondre, passer, lib
           const actif = valeur === niveau;
           return (
             <button key={niveau} type="button" data-option aria-pressed={actif} onClick={() => repondre(niveau)}
-              className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 px-4 py-2 text-left transition-colors ${actif ? "border-bleu bg-bleu-doux" : "border-bord bg-carte hover:border-bleu"} ${FOCUS}`}>
+              className={`carte-reponse min-h-14 w-full flex-row items-center gap-3 px-4 py-2 ${FOCUS}`}>
               <span aria-hidden="true" className="flex h-8 w-24 shrink-0 items-end gap-1">
                 {Array.from({ length: n }, (_, k) => (
-                  <span key={k} className={`w-full rounded-sm ${k < niveau ? "bg-bleu" : "bg-bord"}`} style={{ height: `${30 + (70 * (k + 1)) / n}%` }} />
+                  <span key={k} className={`w-full rounded-sm ${k < niveau ? "bg-violet" : "bg-bord"}`} style={{ height: `${30 + (70 * (k + 1)) / n}%` }} />
                 ))}
               </span>
               <span className="flex-1 text-lg font-medium">{texte}</span>
               <span className="sr-only">, niveau {niveau} sur {n}</span>
-              {actif && <Check aria-hidden="true" className="h-5 w-5 shrink-0 text-lien" />}
+              {actif && <Check aria-hidden="true" className="h-5 w-5 shrink-0 text-violet" />}
             </button>
           );
         })}

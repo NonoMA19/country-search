@@ -16,7 +16,7 @@ const browser = await chromium.launch();
 
 async function ouvrir(opts) {
   const ctx = await browser.newContext(opts);
-  await ctx.addInitScript((s) => { if (!sessionStorage.getItem("country-search:quiz")) sessionStorage.setItem("country-search:quiz", s); }, session);
+  await ctx.addInitScript((s) => { if (!localStorage.getItem("country-search:quiz")) localStorage.setItem("country-search:quiz", s); }, session);
   const page = await ctx.newPage();
   const erreurs = [];
   page.on("pageerror", (e) => erreurs.push(e.message));
@@ -128,7 +128,7 @@ async function ouvrir(opts) {
   const attendu = await valeur();
   await page.getByRole("button", { name: "Continuer" }).click();
   await page.waitForTimeout(400);
-  const s = await page.evaluate(() => JSON.parse(sessionStorage.getItem("country-search:quiz")));
+  const s = await page.evaluate(() => JSON.parse(localStorage.getItem("country-search:quiz")));
   verifier(JSON.stringify(s.etat.reponses.carte) === JSON.stringify(attendu), `réponse enregistrée : ${JSON.stringify(s.etat.reponses.carte)}`);
   await ctx.close();
 }
@@ -136,7 +136,7 @@ async function ouvrir(opts) {
   const { ctx, page } = await ouvrir({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
   await page.getByRole("button", { name: "Je n’ai pas de zone précise" }).click();
   await page.waitForTimeout(400);
-  const s = await page.evaluate(() => JSON.parse(sessionStorage.getItem("country-search:quiz")));
+  const s = await page.evaluate(() => JSON.parse(localStorage.getItem("country-search:quiz")));
   verifier(JSON.stringify(s.etat.reponses.carte) === '["aucune"]', `pas de zone : ${JSON.stringify(s.etat.reponses.carte)}`);
   await ctx.close();
 }

@@ -23,7 +23,7 @@ const ORDI = { viewport: { width: 1440, height: 900 } };
 
 async function ouvrir(browser, opts) {
   const ctx = await browser.newContext(opts);
-  await ctx.addInitScript((s) => { if (!sessionStorage.getItem("country-search:quiz")) sessionStorage.setItem("country-search:quiz", s); }, session);
+  await ctx.addInitScript((s) => { if (!localStorage.getItem("country-search:quiz")) localStorage.setItem("country-search:quiz", s); }, session);
   const page = await ctx.newPage();
   const erreurs = [];
   page.on("pageerror", (e) => erreurs.push(e.message));

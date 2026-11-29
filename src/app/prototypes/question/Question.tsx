@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { ArrowLeft, Check, ChevronDown } from "lucide-react";
 import Illustration from "../_composants/Image";
-import Logo from "../_composants/Logo";
+import Logo from "@/components/Logo";
 
 type Option = { id: string; label: string; phrase: string; image: { nom: string; recadre: "bas" | "plein" } };
 type Props = {
@@ -80,11 +80,11 @@ export default function Question({ titre, texte, theme, max, chapitre, aide, opt
   );
 
   return (
-    <div className="flex min-h-[calc(100vh-2.75rem)] flex-col bg-(--fond-page)">
+    <div className="flex min-h-[calc(100vh-2.75rem)] flex-col bg-(--canvas)">
       <header className="border-b border-(--bord) bg-(--blanc)">
         <div className="mx-auto grid max-w-[1240px] grid-cols-[1fr_auto_1fr] items-center px-5 py-2 lg:px-8">
           <button type="button" className="inline-flex min-h-11 items-center gap-1.5 justify-self-start rounded-xl pr-2 font-semibold"><ArrowLeft aria-hidden="true" className="h-5 w-5" /> Retour</button>
-          <Logo />
+          <Logo href="/prototypes" nom="Orizo, retour aux prototypes" />
           <span aria-hidden="true" />
         </div>
       </header>
@@ -122,7 +122,7 @@ export default function Question({ titre, texte, theme, max, chapitre, aide, opt
         </section>
 
         {/* Téléphone : la barre d'action collée en bas, à portée du pouce. */}
-        <div className="sticky bottom-0 -mx-5 mt-auto border-t border-(--bord) bg-(--fond-page)/95 px-5 pt-2 pb-2 backdrop-blur lg:hidden">{actions}</div>
+        <div className="sticky bottom-0 -mx-5 mt-auto border-t border-(--bord) bg-(--canvas)/95 px-5 pt-2 pb-2 backdrop-blur lg:hidden">{actions}</div>
       </main>
     </div>
   );

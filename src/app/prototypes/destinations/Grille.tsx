@@ -8,7 +8,7 @@ import { useSession } from "@/lib/memoire";
 import { calculer, LIBELLE_ACCES, type VisaSimple } from "@/lib/moteur";
 import { questionnaireFini } from "@/lib/parcours";
 import Illustration from "../_composants/Image";
-import Logo from "../_composants/Logo";
+import Logo from "@/components/Logo";
 
 export type Destination = { id: string; nom: string; ville: string; famille: string; porte: VisaSimple | null };
 type Mesures = { ressemble: number | null; acces: number; libelleAcces: string; obstacles: string[]; rang: number | null };
@@ -75,7 +75,7 @@ export default function Grille({ destinations }: { destinations: Destination[] }
     <div className="anim-ecran">
       <header className="border-b border-(--bord) bg-(--blanc)">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-2 lg:px-8 lg:py-3">
-          <Logo />
+          <Logo href="/prototypes" nom="Orizo, retour aux prototypes" />
           <nav aria-label="Navigation principale" className="hidden gap-1 lg:flex">
             <Link href="/prototypes/accueil" className="t-label inline-flex min-h-11 items-center rounded-xl px-3 hover:bg-(--violet-doux)">Accueil</Link>
             <Link href="/prototypes/destinations" aria-current="page" className="t-label inline-flex min-h-11 items-center rounded-xl px-3 underline decoration-(--violet) decoration-2 underline-offset-8">Explorer</Link>

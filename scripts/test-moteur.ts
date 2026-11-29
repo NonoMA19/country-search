@@ -608,6 +608,12 @@ console.log(`Le projet change le top 3 dans ${changeAvecObjectif} profils sur ${
     const v = visaSimple(p, pr);
     verifier(!!v && v.points.length <= 3, `visa simple : plus de 3 points pour ${p.nom}`);
   }
+  // Le nom du lien d'un visa suit sa page : « France Diplomatie » seulement pour une page de diplomatie.gouv.fr (lot 1 de la DA).
+  for (const p of pays) {
+    const lien = visaSimple(p, { age: "36-plus" })?.lien;
+    if (lien) verifier(/diplomatie\.gouv\.fr/.test(lien.url) === /France Diplomatie/.test(lien.nom), `visa simple : lien « ${lien.nom} » vers ${lien.url} (${p.nom})`);
+  }
+  verifier(/GOV\.UK/.test(visaSimple(trouverPays("royaume-uni")!, { age: "36-plus" })?.lien?.nom ?? ""), "visa simple : le lien gov.uk du Royaume-Uni n'est pas nommé d'après GOV.UK");
   const f = (id: string, pr: Profil) => faisabilite(trouverPays(id)!, pr, budgetDe(pr));
   verifier(f("belgique", {}).remplies.some((x) => x.includes("nationalité française suffit")), "faisabilité : la Belgique sans « ta nationalité suffit »");
   verifier(f("suisse", {}).aRemplir.some((x) => x.includes("Permis L") && x.includes("14 jours")), "faisabilité : la Suisse sans le permis L ou B");

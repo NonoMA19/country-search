@@ -10,8 +10,8 @@ export default function Erreur({ titre = "Oups, cet écran n’a pas pu s’affi
       <h1 className="text-2xl font-semibold">{titre}</h1>
       <p className="mt-3 text-lg">Tes réponses sont toujours dans ton navigateur. Tu peux revenir à ton portrait, ou recommencer le quiz.</p>
       <div className="mt-8 space-y-3 lg:flex lg:gap-3 lg:space-y-0">
-        <button type="button" onClick={() => aller(revenirAuPortrait)} className="min-h-14 w-full rounded-2xl bg-bleu lg:w-auto lg:min-w-64 px-5 text-lg font-semibold text-white hover:bg-blue-700">Revenir à mon portrait</button>
-        <button type="button" onClick={() => aller(recommencer)} className="min-h-14 w-full rounded-2xl border border-bord lg:w-auto lg:min-w-64 bg-carte px-5 text-lg font-semibold hover:border-bleu">Recommencer</button>
+        <button type="button" onClick={() => aller(revenirAuPortrait)} className="btn-principal w-full lg:w-auto lg:min-w-64">Revenir à mon portrait</button>
+        <button type="button" onClick={() => aller(recommencer)} className="btn-secondaire w-full lg:w-auto lg:min-w-64">Recommencer</button>
       </div>
     </main>
   );

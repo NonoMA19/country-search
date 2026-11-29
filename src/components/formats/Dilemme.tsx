@@ -2,7 +2,7 @@
 
 import type { Dilemme as TDilemme, Scene } from "@/lib/donnees";
 import { LIBELLE_ECHELLE, REPONSES_ECHELLE, sceneDe } from "@/lib/moteur";
-import { FOCUS, PlusMoins, PourquoiEcran, type PropsFormat } from "./commun";
+import { BOUTON_DISCRET, FOCUS, PlusMoins, PourquoiEcran, type PropsFormat } from "./commun";
 
 // Un dilemme : une scène, puis ses options. Chaque option montre son avantage et son prix.
 // Dilemme en échelle : les deux options côte à côte (A à gauche, B à droite), puis 4 réponses.
@@ -13,7 +13,7 @@ export function CarteDilemme({ dilemme, scene, repond, titreId = "titre-ecran", 
   const Titre = niveau;
   return (
     <>
-      <p className="inline-flex min-h-7 w-fit items-center self-start rounded-full bg-bleu-doux px-3 text-sm font-semibold text-encre">{dilemme.theme}</p>
+      <p className="pastille pastille-theme self-start">{dilemme.theme}</p>
       <Titre id={titreId} tabIndex={-1} className="mt-1 text-2xl leading-snug font-semibold break-words outline-none">{scene.titre}</Titre>
       <p className="mt-2 text-lg leading-snug">{scene.texte}</p>
       <PourquoiEcran id={dilemme.id} aide={dilemme.aide} />
@@ -21,8 +21,8 @@ export function CarteDilemme({ dilemme, scene, repond, titreId = "titre-ecran", 
         <>
           <div className="mt-5 grid grid-cols-2 gap-2">
             {scene.options.map((o, i) => (
-              <div key={i} className="min-w-0 rounded-2xl border-2 border-bord bg-carte p-3">
-                <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-creux text-sm font-semibold text-gris">{lettres[i]}</span>
+              <div key={i} className="surface min-w-0 p-3">
+                <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-canvas text-sm font-semibold text-encre-douce">{lettres[i]}</span>
                 <span className="sr-only">Option {lettres[i]} : </span>
                 <span className="mt-1.5 block text-base leading-snug font-medium break-words hyphens-auto">{o.texte}</span>
                 <PlusMoins plus={o.plus} moins={o.moins} />
@@ -32,12 +32,12 @@ export function CarteDilemme({ dilemme, scene, repond, titreId = "titre-ecran", 
           <div className="mt-3 grid grid-cols-4 gap-1.5" role="group" aria-labelledby={titreId}>
             {REPONSES_ECHELLE.map((r) => (
               <button key={r} type="button" data-option data-reponse={r} onClick={() => repond(r)} aria-pressed={choisie !== undefined ? choisie === r : undefined}
-                className={`min-h-14 rounded-2xl border-2 px-1 text-center text-sm leading-tight font-semibold transition-colors hover:border-bleu focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bleu ${choisie === r ? "border-bleu bg-bleu-doux" : "border-bord bg-carte"}`}>
+                className={`carte-reponse min-h-14 items-center justify-center px-1 text-center text-sm leading-tight font-semibold ${FOCUS}`}>
                 {LIBELLE_ECHELLE[r]}
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-gris">« Un peu » compte deux fois moins que « Plutôt ».</p>
+          <p className="mt-2 text-xs text-encre-douce">« Un peu » compte deux fois moins que « Plutôt ».</p>
         </>
       ) : (
         <div className="mt-5 space-y-3" role="group" aria-labelledby={titreId}>
@@ -45,8 +45,8 @@ export function CarteDilemme({ dilemme, scene, repond, titreId = "titre-ecran", 
             const o = scene.options[i];
             return (
               <button key={opt.id} type="button" data-option data-reponse={opt.id} onClick={() => repond(opt.id)} aria-pressed={choisie !== undefined ? choisie === opt.id : undefined}
-                className={`flex min-h-16 w-full items-start gap-3 rounded-2xl border-2 px-4 py-3 text-left transition-colors hover:border-bleu focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bleu ${choisie === opt.id ? "border-bleu bg-bleu-doux" : "border-bord bg-carte"}`}>
-                <span aria-hidden="true" className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-creux text-sm font-semibold text-gris">{lettres[i]}</span>
+                className={`carte-reponse min-h-16 w-full flex-row items-start gap-3 px-4 py-3 ${FOCUS}`}>
+                <span aria-hidden="true" className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-canvas text-sm font-semibold text-encre-douce">{lettres[i]}</span>
                 <span className="min-w-0">
                   <span className="block text-lg leading-snug font-medium break-words">{o.texte}</span>
                   <PlusMoins plus={o.plus} moins={o.moins} />
@@ -56,8 +56,8 @@ export function CarteDilemme({ dilemme, scene, repond, titreId = "titre-ecran", 
           })}
         </div>
       )}
-      {scene.exemple && <p className="mt-3 text-xs text-gris">Les montants et les durées sont des exemples, pas les chiffres d’un pays.</p>}
-      <button type="button" onClick={() => repond("passer")} className={`mt-2 min-h-12 w-full rounded-2xl text-base font-medium text-gris hover:text-encre lg:mt-4 lg:w-auto lg:self-start lg:px-4 lg:hover:bg-creux ${FOCUS}`}>{passer}</button>
+      {scene.exemple && <p className="mt-3 text-xs text-encre-douce">Les montants et les durées sont des exemples, pas les chiffres d’un pays.</p>}
+      <button type="button" onClick={() => repond("passer")} className={`${BOUTON_DISCRET} mt-2 lg:mt-4 lg:self-start ${FOCUS}`}>{passer}</button>
     </>
   );
 }

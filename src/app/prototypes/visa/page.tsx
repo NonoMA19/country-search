@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CircleAlert, CircleCheck, CircleHelp, ExternalLink, Info, Minus } from "lucide-react";
 import donnees from "../donnees.json";
-import Logo from "../_composants/Logo";
+import Logo from "@/components/Logo";
 import Voie from "./Voie";
 
 export const metadata: Metadata = { title: "Aperçu de la fiche visa : Japon" };
@@ -60,7 +60,7 @@ export default function Visa() {
     <div className="anim-ecran">
       <header className="border-b border-(--bord) bg-(--blanc)">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-2 lg:px-8 lg:py-3">
-          <Logo />
+          <Logo href="/prototypes" nom="Orizo, retour aux prototypes" />
           <Link href="/prototypes/resultat" className="t-label inline-flex min-h-11 items-center rounded-xl px-3 hover:bg-(--violet-doux)">Retour au Japon</Link>
         </div>
       </header>

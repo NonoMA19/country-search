@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Logo from "./_composants/Logo";
+import Logo from "@/components/Logo";
 
 export const metadata: Metadata = { title: "Prototypes de direction artistique" };
 
@@ -16,7 +16,7 @@ const PROTOTYPES = [
 export default function Index() {
   return (
     <main className="mx-auto max-w-3xl px-5 py-10 lg:py-16">
-      <Logo />
+      <Logo href="/prototypes" nom="Orizo, retour aux prototypes" />
       <h1 className="t-h1 mt-8">Prototypes de direction artistique</h1>
       <p className="t-corps mt-3 max-w-prose">
         Étapes 3 et 4 du brief (<code>docs/DA.md</code>, sections 16 et 21). Pages isolées, non indexées, sans lien depuis le site.

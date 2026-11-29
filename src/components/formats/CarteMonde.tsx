@@ -165,39 +165,39 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
       <EnTete element={el} etat={etat} titreId={titreId} />
       <div className="relative mt-5">
         <svg ref={svg} viewBox={`0 0 ${L} ${H}`} role="img" data-valeur={valeurFinale.join(" ")} aria-labelledby="carte-titre" aria-describedby="carte-resume"
-          className={`block w-full touch-none rounded-2xl bg-creux select-none ${plein ? "cursor-default" : "cursor-crosshair"}`}
+          className={`block w-full touch-none rounded-2xl bg-canvas select-none ${plein ? "cursor-default" : "cursor-crosshair"}`}
           onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={annuler} onPointerLeave={(e) => { if (!geste.current && e.pointerType === "mouse") setFantome(null); }}>
           <title id="carte-titre">{`Carte du monde${cercles.length ? `, ${cercles.length} zone${cercles.length > 1 ? "s" : ""} placée${cercles.length > 1 ? "s" : ""}` : ""}`}</title>
           <path d={TERRES} className="fill-bord" />
           {cercles.map((c, i) => (
             <g key={`${i}-${c.lat}-${c.lon}`}>
-              <path d={dessinCercle(c)} className={`${i === actif ? "fill-bleu/20 stroke-bleu" : "fill-bleu/10 stroke-bleu/60"}`} strokeWidth={1.4 / echelle} />
+              <path d={dessinCercle(c)} className={`${i === actif ? "fill-violet/20 stroke-violet" : "fill-violet/10 stroke-violet/60"}`} strokeWidth={1.4 / echelle} />
               {/* Le bord se glisse pour changer le rayon : une large bande invisible le rend facile à attraper. */}
               <path d={dessinCercle(c)} data-bord={i} fill="none" stroke="transparent" strokeWidth={14 / echelle} style={{ pointerEvents: "stroke", cursor: "ew-resize" }} />
             </g>
           ))}
-          {fantome && <path d={dessinCercle({ ...fantome, km: rayon })} className="pointer-events-none fill-bleu/10 stroke-bleu" strokeDasharray={`${4 / echelle} ${3 / echelle}`} strokeWidth={1.2 / echelle} />}
+          {fantome && <path d={dessinCercle({ ...fantome, km: rayon })} className="pointer-events-none fill-violet/10 stroke-violet" strokeDasharray={`${4 / echelle} ${3 / echelle}`} strokeWidth={1.2 / echelle} />}
           {VILLES.map((v) => {
             const [x, y] = xy(v.point);
             const dedans = dansZone.includes(v.id), vise = apercu.includes(v.id);
-            return <circle key={v.id} cx={x} cy={y} r={(dedans || vise ? 4 : 2.6) / echelle} className={`pointer-events-none ${dedans ? "fill-bleu" : vise ? "fill-lien" : "fill-gris"} stroke-carte`} strokeWidth={1 / echelle} />;
+            return <circle key={v.id} cx={x} cy={y} r={(dedans || vise ? 4 : 2.6) / echelle} className={`pointer-events-none ${dedans ? "fill-violet" : vise ? "fill-violet" : "fill-encre-douce"} stroke-blanc`} strokeWidth={1 / echelle} />;
           })}
           {cercles.map((c, i) => {
             const [cx, cy] = xy(c), [px, py] = poignee(c);
             return (
               <g key={`p${i}`}>
-                <circle cx={cx} cy={cy} r={3 / echelle} className="pointer-events-none fill-carte stroke-bleu" strokeWidth={1.5 / echelle} />
+                <circle cx={cx} cy={cy} r={3 / echelle} className="pointer-events-none fill-blanc stroke-violet" strokeWidth={1.5 / echelle} />
                 <g data-bord={i} style={{ cursor: "ew-resize" }}>
                   {/* Zone de prise : 44 px au doigt, 24 px avec une souris (plus précise : la carte reste cliquable autour). */}
                   <circle cx={px} cy={py} r={22 / echelle} fill="transparent" className="pointeur-fin:hidden" />
                   <circle cx={px} cy={py} r={12 / echelle} fill="transparent" className="hidden pointeur-fin:inline" />
-                  <circle cx={px} cy={py} r={(i === actif ? 6 : 4.5) / echelle} className="fill-carte stroke-bleu" strokeWidth={2 / echelle} />
+                  <circle cx={px} cy={py} r={(i === actif ? 6 : 4.5) / echelle} className="fill-blanc stroke-violet" strokeWidth={2 / echelle} />
                 </g>
               </g>
             );
           })}
         </svg>
-        <p className="mt-1 text-xs text-gris">
+        <p className="mt-1 text-xs text-encre-douce">
           Carte : Natural Earth (domaine public). Un point = la ville de référence d’un pays de notre base.
           <span className="hidden pointeur-fin:inline"> Clique pour placer une zone ; glisse son bord pour changer le rayon.</span>
           <span className="pointeur-fin:hidden"> Touche et glisse pour placer une zone ; glisse son bord pour changer le rayon.</span>
@@ -205,18 +205,18 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
       </div>
 
       <p id="carte-resume" className="mt-3 font-medium" aria-live="polite">{resume}</p>
-      {fantome && !plein && <p className="mt-1 text-sm text-gris" aria-hidden="true">Ici, {nomCercle({ ...fantome, km: rayon })}{" "}: {apercu.length ? `${apercu.length} pays (${liste(apercu)})` : "aucun pays de notre base"}.</p>}
-      {message && <p role="status" className="mt-2 text-sm font-medium text-lien">{message}</p>}
-      {doublon && <p className="mt-2 text-sm text-gris">Ta zone contient la France et tu as choisi l’envie « Proche de la France »{" "}: elle ne donne pas de bonus en plus, la proximité compte déjà une fois.</p>}
+      {fantome && !plein && <p className="mt-1 text-sm text-encre-douce" aria-hidden="true">Ici, {nomCercle({ ...fantome, km: rayon })}{" "}: {apercu.length ? `${apercu.length} pays (${liste(apercu)})` : "aucun pays de notre base"}.</p>}
+      {message && <p role="status" className="mt-2 text-sm font-medium text-violet">{message}</p>}
+      {doublon && <p className="mt-2 text-sm text-encre-douce">Ta zone contient la France et tu as choisi l’envie « Proche de la France »{" "}: elle ne donne pas de bonus en plus, la proximité compte déjà une fois.</p>}
 
       {cercles.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Tes zones">
           {cercles.map((c, i) => (
-            <li key={`z${i}`} className={`flex items-center rounded-full border-2 ${i === actif ? "border-bleu bg-bleu-doux" : "border-bord bg-carte"}`}>
+            <li key={`z${i}`} className={`flex items-center rounded-full border ${i === actif ? "border-violet bg-violet-doux shadow-[inset_0_0_0_1px_var(--violet)]" : "border-bord bg-blanc"}`}>
               <button type="button" aria-pressed={i === actif} onClick={() => setActif(i)} className={`min-h-11 rounded-l-full py-1 pr-2 pl-4 text-left text-sm font-medium ${FOCUS}`}>
                 Zone {i + 1}{" "}: {nomCercle(c)}, {km(c.km)}
               </button>
-              <button type="button" onClick={() => effacerZone(i)} aria-label={`Effacer la zone ${i + 1}`} className={`flex h-11 w-11 items-center justify-center rounded-r-full text-gris hover:text-encre ${FOCUS}`}>
+              <button type="button" onClick={() => effacerZone(i)} aria-label={`Effacer la zone ${i + 1}`} className={`flex h-11 w-11 items-center justify-center rounded-r-full text-encre-douce hover:text-encre ${FOCUS}`}>
                 <X aria-hidden="true" className="h-4 w-4" />
               </button>
             </li>
@@ -231,8 +231,8 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
             const on = groupes.includes(g.id);
             return (
               <button key={g.id} type="button" aria-pressed={on} onClick={() => basculerGroupe(g.id)}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-4 text-sm font-medium ${on ? "border-bleu bg-bleu text-white" : "border-bord bg-carte hover:border-bleu"} ${FOCUS}`}>
-                {on && <Check aria-hidden="true" className="h-4 w-4 shrink-0" />}{g.label}
+                className={`carte-reponse min-h-11 flex-row items-center gap-1.5 rounded-full px-4 text-sm font-semibold ${FOCUS}`}>
+                {on && <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-violet" />}{g.label}
               </button>
             );
           })}
@@ -240,8 +240,8 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
       </fieldset>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {aUneZone && <button type="button" onClick={toutEffacer} className={`inline-flex min-h-11 items-center rounded-full border border-bord px-4 text-sm font-medium hover:border-bleu ${FOCUS}`}>Effacer</button>}
-        <button type="button" onClick={() => repondre([AUCUNE_ZONE])} className={`inline-flex min-h-11 items-center rounded-full border border-dashed border-gris px-4 text-sm font-medium hover:border-bleu ${FOCUS}`}>Je n’ai pas de zone précise</button>
+        {aUneZone && <button type="button" onClick={toutEffacer} className={`btn-secondaire min-h-11 rounded-full px-4 text-sm ${FOCUS}`}>Effacer</button>}
+        <button type="button" onClick={() => repondre([AUCUNE_ZONE])} className={`btn-secondaire min-h-11 rounded-full border-dashed border-bord-champ px-4 text-sm ${FOCUS}`}>Je n’ai pas de zone précise</button>
       </div>
 
       <Actions passer={passer} libellePasser={libellePasser}>

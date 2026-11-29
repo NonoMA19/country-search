@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Lock, ShieldCheck } from "lucide-react";
-import Logo from "../_composants/Logo";
+import Logo from "@/components/Logo";
 import Illustration from "../_composants/Image";
 
 export const metadata: Metadata = { title: "A. Accueil" };
@@ -34,7 +34,7 @@ export default function Accueil() {
     <div className="anim-ecran">
       <header>
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-3 lg:px-8 lg:py-5">
-          <Logo />
+          <Logo href="/prototypes" nom="Orizo, retour aux prototypes" />
           <nav aria-label="Navigation principale">
             <Link href="/methode" className="t-label inline-flex min-h-11 items-center rounded-xl px-3 hover:bg-(--violet-doux)">Comment on calcule</Link>
           </nav>

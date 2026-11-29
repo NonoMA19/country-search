@@ -23,7 +23,7 @@ const browser = await chromium.launch();
 
 async function ouvrir(largeur, chemin, options = {}) {
   const ctx = await browser.newContext({ ...LARGEURS[largeur], reducedMotion: options.reducedMotion ?? "no-preference", colorScheme: options.colorScheme ?? "light" });
-  if (options.session) await ctx.addInitScript((s) => sessionStorage.setItem("country-search:quiz", s), JSON.stringify(options.session));
+  if (options.session) await ctx.addInitScript((s) => localStorage.setItem("country-search:quiz", s), JSON.stringify(options.session));
   const page = await ctx.newPage();
   const erreurs = [];
   page.on("console", (m) => { if (m.type() === "error") erreurs.push(m.text()); });

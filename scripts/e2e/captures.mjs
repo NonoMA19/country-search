@@ -52,7 +52,7 @@ for (let n = 0; n < 120; n++) {
   const groupes = page.locator("main [role='group']");
   const nbGroupes = await groupes.count();
   if (nbGroupes > 1) for (let g = 0; g < nbGroupes; g++) await groupes.nth(g).locator("button").first().click();
-  const options = page.locator("main [data-option]:not([disabled])");
+  const options = page.locator("main [data-option]:not([disabled]):not([aria-disabled='true'])");
   const valider = page.locator("main [data-valider]:not([disabled])").first();
   if ((await options.count()) && nbGroupes <= 1 && !(await visible(valider))) await options.first().click();
   else if ((await options.count()) && /aveugle|durée|temps/i.test(titre)) await options.first().click();

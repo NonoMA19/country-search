@@ -11,7 +11,7 @@ import { trouverPays } from "@/lib/pays";
 
 export function ErreurPdf({ visible }: { visible: boolean }) {
   return (
-    <p role="alert" className="mt-2 text-sm font-medium text-red-700 empty:hidden dark:text-red-300">
+    <p role="alert" className="mt-2 text-sm font-medium text-erreur empty:hidden">
       {visible ? "Le PDF n’a pas pu être créé, vérifie ta connexion et réessaie." : ""}
     </p>
   );
@@ -47,7 +47,7 @@ export default function BoutonDossier({ paysId }: { paysId: string }) {
 
   return (
     <>
-      <button type="button" onClick={telecharger} disabled={enCours} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-bleu px-5 font-semibold text-white hover:bg-blue-700 disabled:opacity-50 sm:w-auto">
+      <button type="button" onClick={telecharger} disabled={enCours} className="btn-principal w-full sm:w-auto">
         <Download aria-hidden="true" className="h-5 w-5" /> {enCours ? "Préparation…" : "Télécharger mon dossier (PDF)"}
       </button>
       <ErreurPdf visible={erreur} />

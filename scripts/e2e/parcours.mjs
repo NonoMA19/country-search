@@ -42,7 +42,7 @@ for (const [mode, options] of [["telephone", { viewport: { width: 375, height: 8
     const groupes = page.locator("main [role='group']");
     const nbGroupes = await groupes.count();
     if (nbGroupes > 1) for (let g = 0; g < nbGroupes; g++) await groupes.nth(g).locator("button").first().click();
-    const options = page.locator("main [data-option]:not([disabled])");
+    const options = page.locator("main [data-option]:not([disabled]):not([aria-disabled='true'])");
     const nbOptions = await options.count();
     const valider = page.locator("main [data-valider]:not([disabled])").first();
     if (titre.startsWith("Choisis jusqu’à 5")) { for (let k = 0; k < 5; k++) await options.nth(k * 2).click(); }
@@ -60,7 +60,7 @@ for (const [mode, options] of [["telephone", { viewport: { width: 375, height: 8
   verifier(!(await page.getByText(/importance \d/).count()), `${mode} : une importance chiffrée est affichée`);
   const deborde = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   verifier(deborde <= 0, `${mode} : le résultat déborde de ${deborde} px`);
-  if (CAPTURES) { await page.screenshot({ path: `${CAPTURES}/${mode}-resultat.png` }); fs.writeFileSync(`${CAPTURES}/${mode}-session.json`, await page.evaluate(() => sessionStorage.getItem("country-search:quiz"))); }
+  if (CAPTURES) { await page.screenshot({ path: `${CAPTURES}/${mode}-resultat.png` }); fs.writeFileSync(`${CAPTURES}/${mode}-session.json`, await page.evaluate(() => localStorage.getItem("country-search:quiz"))); }
   verifier(erreurs.length === 0, `${mode} : erreurs JavaScript : ${erreurs.join(" | ")}`);
   verifier(ecrans >= 28 && ecrans <= 42, `${mode} : ${ecrans} écrans de questions`);
   console.log(`${mode} : ${ecrans} écrans de questions jusqu’au résultat.`);

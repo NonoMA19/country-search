@@ -506,6 +506,139 @@
       "usage": "contour d'un champ en erreur",
       "seuil": 3,
       "ratio": 6.32
+    },
+    {
+      "avant": "encre",
+      "fond": "bord",
+      "usage": "bouton désactivé (site)",
+      "seuil": 4.5,
+      "ratio": 11.21
+    },
+    {
+      "avant": "blanc",
+      "fond": "encre",
+      "usage": "badge « porte difficile » (résultat)",
+      "seuil": 4.5,
+      "ratio": 14.44
+    },
+    {
+      "avant": "violet",
+      "fond": "bord",
+      "usage": "barre de progression, thermomètre, jauges sur leur piste (site)",
+      "seuil": 3,
+      "ratio": 4.69
+    },
+    {
+      "avant": "encre-douce",
+      "fond": "canvas",
+      "usage": "repère du milieu des jauges du départage (site)",
+      "seuil": 3,
+      "ratio": 5.84
+    },
+    {
+      "avant": "erreur",
+      "fond": "bord",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 4.9
+    },
+    {
+      "avant": "erreur",
+      "fond": "blanc",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 6.32
+    },
+    {
+      "avant": "corail-fonce",
+      "fond": "bord",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 4.21
+    },
+    {
+      "avant": "corail-fonce",
+      "fond": "blanc",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 5.42
+    },
+    {
+      "avant": "attention",
+      "fond": "bord",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 5.01
+    },
+    {
+      "avant": "attention",
+      "fond": "blanc",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 6.45
+    },
+    {
+      "avant": "menthe-fonce",
+      "fond": "bord",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 4.06
+    },
+    {
+      "avant": "menthe-fonce",
+      "fond": "blanc",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 5.23
+    },
+    {
+      "avant": "succes",
+      "fond": "bord",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 5.03
+    },
+    {
+      "avant": "succes",
+      "fond": "blanc",
+      "usage": "jauge du test à l'aveugle (site)",
+      "seuil": 3,
+      "ratio": 6.48
+    },
+    {
+      "avant": "encre",
+      "fond": "bleu-doux",
+      "usage": "décor des seuils (site)",
+      "seuil": 4.5,
+      "ratio": 12.84
+    },
+    {
+      "avant": "encre",
+      "fond": "bord",
+      "usage": "décor des seuils (site)",
+      "seuil": 4.5,
+      "ratio": 11.21
+    },
+    {
+      "avant": "encre",
+      "fond": "menthe-doux",
+      "usage": "décor des seuils (site)",
+      "seuil": 4.5,
+      "ratio": 12.95
+    },
+    {
+      "avant": "encre",
+      "fond": "jaune-doux",
+      "usage": "décor des seuils (site)",
+      "seuil": 4.5,
+      "ratio": 13.35
+    },
+    {
+      "avant": "encre",
+      "fond": "corail-doux",
+      "usage": "décor des seuils (site)",
+      "seuil": 4.5,
+      "ratio": 13
     }
   ],
   "controles": [
