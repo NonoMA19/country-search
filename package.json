@@ -20,7 +20,8 @@
     "e2e:memoire": "node scripts/e2e/memoire.mjs",
     "prototypes": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/chargeur.mjs scripts/prototypes.ts",
     "contraste": "node scripts/contraste.mjs",
-    "captures:prototypes": "node scripts/e2e/prototypes.mjs"
+    "captures:prototypes": "node scripts/e2e/prototypes.mjs",
+    "captures:da": "node scripts/e2e/captures-da.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "6.3.1",
