@@ -44,7 +44,7 @@ function Contenu({ id, rang, total, label, icone, copie = false, poignee, fleche
           <GripVertical aria-hidden="true" className="h-5 w-5" />
         </button>
       )}
-      <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold tabular-nums ${rang === 0 ? "bg-violet text-white" : "border-2 border-bord text-encre"}`}>{rang + 1}</span>
+      <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold tabular-nums ${rang === 0 ? "bg-violet text-blanc" : "border-2 border-bord text-encre"}`}>{rang + 1}</span>
       {!copie && <span className="sr-only">{rang + 1}. </span>}
       <Icone nom={icone} className="h-5 w-5 shrink-0 text-encre-douce" />
       <span className="min-w-0 flex-1 leading-snug font-medium [overflow-wrap:normal] [word-break:normal]">{label}</span>

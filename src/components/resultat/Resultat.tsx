@@ -31,10 +31,10 @@ import { portrait, portraitComplet } from "@/lib/portrait";
 import { syntheseProfil } from "@/lib/profil";
 
 const STYLE_BADGE: Record<Badge, string> = {
-  nationalite: "bg-violet text-white",
-  ouverte: "bg-violet text-white",
+  nationalite: "bg-violet text-blanc",
+  ouverte: "bg-violet text-blanc",
   conditions: "bg-violet-doux text-encre",
-  difficile: "bg-slate-700 text-white",
+  difficile: "bg-encre text-blanc",
   fermee: "border border-bord bg-canvas text-encre",
 };
 const ICONE_BADGE = { nationalite: BadgeCheck, ouverte: DoorOpen, conditions: FileCheck, difficile: Hourglass, fermee: Lock };
@@ -208,7 +208,7 @@ function CartePays({ ligne, rang, egalite, etat, points, budget, provisoire = fa
       </details>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap">
-        <Link href={`/pays/${p.id}`} className="inline-flex min-h-13 min-w-0 items-center justify-center gap-2 rounded-2xl bg-violet px-3 text-center font-semibold break-words text-white hover:bg-blue-700 lg:px-6">
+        <Link href={`/pays/${p.id}`} className="inline-flex min-h-13 min-w-0 items-center justify-center gap-2 rounded-2xl bg-violet px-3 text-center font-semibold break-words text-blanc hover:bg-violet-fonce lg:px-6">
           <FolderOpen aria-hidden="true" className="h-5 w-5" /> Ouvrir le dossier
         </Link>
         <button type="button" onClick={pdf} disabled={enCours} className="inline-flex min-h-13 min-w-0 items-center justify-center gap-2 rounded-2xl border border-bord bg-blanc px-3 text-center font-semibold break-words hover:border-violet disabled:opacity-50 lg:px-6">
@@ -240,9 +240,9 @@ function CarteSurprise({ s, remonter, voir }: { s: Surprise; remonter: () => voi
       {s.argent && <p className="mt-2 flex items-start gap-2 text-sm font-medium"><CircleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-encre-douce" /><span>{s.argent}</span></p>}
       <div className="mt-4 flex flex-wrap gap-3">
         {s.cause === "priorites" || s.cause === "repli" ? (
-          <button type="button" onClick={voir} className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl bg-violet px-4 font-semibold text-white hover:bg-blue-700">Voir sa fiche</button>
+          <button type="button" onClick={voir} className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl bg-violet px-4 font-semibold text-blanc hover:bg-violet-fonce">Voir sa fiche</button>
         ) : (
-          <button type="button" onClick={remonter} className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl bg-violet px-4 font-semibold text-white hover:bg-blue-700">
+          <button type="button" onClick={remonter} className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl bg-violet px-4 font-semibold text-blanc hover:bg-violet-fonce">
             <ArrowUp aria-hidden="true" className="h-5 w-5" /> Le remonter
           </button>
         )}
@@ -346,7 +346,7 @@ export default function Resultat() {
       <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-10">
         <h1 className="text-2xl font-semibold">Pas encore de résultat</h1>
         <p className="mt-2 text-encre-douce">Fais d’abord le quiz : il ne prend que quelques minutes.</p>
-        <Link href="/quiz" className="mt-6 inline-flex min-h-14 items-center justify-center rounded-2xl bg-violet px-8 text-lg font-semibold text-white">Commencer le quiz</Link>
+        <Link href="/quiz" className="mt-6 inline-flex min-h-14 items-center justify-center rounded-2xl bg-violet px-8 text-lg font-semibold text-blanc">Commencer le quiz</Link>
       </main>
     );
   }

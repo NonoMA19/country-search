@@ -50,7 +50,7 @@ function ProgressionDetaillee({ chapitre, part }: { chapitre: number; part: numb
         const fait = c.numero < chapitre, enCours = c.numero === chapitre;
         return (
           <li key={c.numero} className={`flex items-center gap-3 text-sm ${enCours ? "font-semibold text-encre" : fait ? "text-encre" : "text-encre-douce"}`} aria-current={enCours ? "step" : undefined}>
-            <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${fait ? "bg-violet text-white" : enCours ? "border-2 border-violet text-violet" : "border-2 border-bord"}`}>
+            <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${fait ? "bg-violet text-blanc" : enCours ? "border-2 border-violet text-violet" : "border-2 border-bord"}`}>
               {fait ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : c.numero}
             </span>
             <span className="min-w-0 flex-1">

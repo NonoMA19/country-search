@@ -147,7 +147,7 @@ export default function Departage({ etat, top, lignes, etatDep, setEtatDep, ecri
         <>
           <p className="mt-1 text-encre-douce">Ils sont très proches. Quelques questions peuvent t’aider à trancher : elles portent sur ce qui les sépare vraiment.</p>
           <div className="lg:mt-3 lg:flex lg:flex-wrap lg:gap-3">
-            <button type="button" onClick={lancer} className={`${BOUTON} mt-3 bg-violet text-white hover:bg-blue-700 lg:mt-0`}>Trancher entre les deux</button>
+            <button type="button" onClick={lancer} className={`${BOUTON} mt-3 bg-violet text-blanc hover:bg-violet-fonce lg:mt-0`}>Trancher entre les deux</button>
             <button type="button" onClick={() => setEtatDep({ t: "comparaison", a, b })} className={`${BOUTON} mt-2 border border-bord bg-blanc hover:border-violet lg:mt-0`}>Les comparer côte à côte</button>
           </div>
         </>

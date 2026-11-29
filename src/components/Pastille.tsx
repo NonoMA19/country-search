@@ -7,7 +7,7 @@ import { CONTACT_EMAIL } from "@/config";
 import { EXPLICATION_TYPE, LIBELLE_TYPE, dateFr, type Preuve } from "@/lib/donnees";
 
 const STYLE: Record<Preuve["type"], string> = {
-  officiel: "bg-violet text-white",
+  officiel: "bg-violet text-blanc",
   "donnee-ouverte": "bg-violet-doux text-encre",
   "notre-avis": "border border-bord bg-blanc text-encre",
   temoignages: "border border-violet bg-blanc text-violet",
@@ -204,7 +204,7 @@ function Fenetre({ preuve, pays, fermer }: { preuve: Preuve; pays?: string; ferm
                   <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-bord bg-canvas p-2" />
                 </label>
                 {motif && (
-                  <a href={courriel()} className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-violet px-4 text-sm font-semibold text-white">
+                  <a href={courriel()} className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-violet px-4 text-sm font-semibold text-blanc">
                     Envoyer par e-mail
                   </a>
                 )}

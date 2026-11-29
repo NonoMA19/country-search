@@ -13,7 +13,7 @@ export default function PageIntrouvable() {
       <h1 className="mt-2 text-3xl font-bold tracking-tight">Cette page n’existe pas</h1>
       <p className="mt-3 text-lg text-encre-douce">Le lien est peut-être faux, ou la page a changé d’adresse.</p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Link href="/" className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-violet px-8 text-lg font-semibold text-white hover:bg-blue-700">
+        <Link href="/" className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-violet px-8 text-lg font-semibold text-blanc hover:bg-violet-fonce">
           Retour à l’accueil
         </Link>
         <Link href="/quiz" className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-bord bg-blanc px-8 text-lg font-semibold hover:border-violet">

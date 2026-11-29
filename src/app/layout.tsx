@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 // Pas de mode sombre (docs/DA.md, section 21) : le navigateur garde ses commandes claires.
-export const viewport: Viewport = { colorScheme: "light", themeColor: "#F7F7F3" };
+export const viewport: Viewport = { colorScheme: "light", themeColor: "#F7F7F3" }; // --canvas (src/app/tokens.css)
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

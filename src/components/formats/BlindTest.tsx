@@ -9,8 +9,9 @@ import { pays } from "@/lib/pays";
 import { Actions, BOUTON_PLEIN, EnTete, FOCUS, type PropsFormat } from "./commun";
 
 const LETTRES = ["A", "B", "C", "D"];
-// Du rouge (défavorable pour toi) au vert (favorable), selon la note de 1 à 5. Thèmes de goût : bleu neutre.
-const COULEUR_NOTE = ["#dc2626", "#ea580c", "#d97706", "#65a30d", "#16a34a"];
+// Du rouge (défavorable pour toi) au vert (favorable), selon la note de 1 à 5. Thèmes de goût : violet neutre.
+// Les tokens foncés de la DA : 3:1 au moins sur la piste et sur blanc (npm run contraste) ; la valeur est aussi écrite à côté.
+const COULEUR_NOTE = ["bg-erreur", "bg-corail-fonce", "bg-attention", "bg-menthe-fonce", "bg-succes"];
 
 function Jauge({ f }: { f: FaitBlind }) {
   const n = f.note ?? 0;
@@ -21,7 +22,7 @@ function Jauge({ f }: { f: FaitBlind }) {
         <span className="min-w-0 truncate text-right text-xs text-encre-douce">{f.valeur}</span>
       </span>
       <span aria-hidden="true" className="mt-1 block h-2.5 overflow-hidden rounded-full bg-bord">
-        <span className={`block h-full rounded-full ${f.universel ? "" : "bg-violet"}`} style={{ width: `${(n / 5) * 100}%`, ...(f.universel && n ? { background: COULEUR_NOTE[n - 1] } : {}) }} />
+        <span className={`block h-full rounded-full ${f.universel ? (n ? COULEUR_NOTE[n - 1] : "") : "bg-violet"}`} style={{ width: `${(n / 5) * 100}%` }} />
       </span>
     </li>
   );
@@ -45,7 +46,7 @@ export default function BlindTest({ element: el, etat, repondre, passer, libelle
     <>
       <EnTete element={el} etat={etat} titreId={titreId} />
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-encre-douce" aria-hidden="true">
-        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-8 rounded-full" style={{ background: `linear-gradient(90deg, ${COULEUR_NOTE[0]}, ${COULEUR_NOTE[2]}, ${COULEUR_NOTE[4]})` }} />du moins bon au meilleur pour toi</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-8 rounded-full" style={{ background: "linear-gradient(90deg, var(--erreur), var(--attention), var(--succes))" }} />du moins bon au meilleur pour toi</span>
         <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-8 rounded-full bg-violet" />une affaire de goût</span>
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">

@@ -47,7 +47,11 @@
   --d-fiche: 220ms;
 }
 
-/* Les couleurs en classes Tailwind : bg-violet, text-encre-douce, border-bord-champ… */
+/* Les couleurs en classes Tailwind : bg-violet, text-encre-douce, border-bord-champ…
+   La palette par défaut de Tailwind est retirée : bg-blue-700 ou text-white ne produisent plus rien. */
+@theme {
+  --color-*: initial;
+}
 @theme inline {
   --color-violet: var(--violet);
   --color-menthe: var(--menthe);
@@ -98,12 +102,14 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(15 23 42 / 0.6);
+  background: color-mix(in srgb, var(--encre) 60%, transparent);
 }
 
-/* Curseurs « Et si… ? » */
-input[type="range"] {
-  accent-color: #2563eb;
+/* Curseurs (rayon de la carte, seuils) et cases natives : la couleur d'action. */
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--violet);
 }
 
 /* Moins de mouvement demandé : plus aucun déplacement, mais un simple fondu (jamais rien de figé).
@@ -199,11 +205,11 @@ input[type="range"] {
   }
 }
 
-/* Focus visible partout (clavier) : un contour bleu, même là où un composant n'en déclare pas.
+/* Focus visible partout (clavier) : un contour violet (6:1 sur blanc), même là où un composant n'en déclare pas.
    Dans la couche « base » : une classe d'un composant (outline-none sur les titres qui reçoivent le focus) garde le dernier mot. */
 @layer base {
   :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--violet);
     outline-offset: 2px;
   }
 }
@@ -269,19 +275,19 @@ input[type="range"] {
 
 /* Prompt 7 : le décor du seuil de température (janvier). Teintes douces ; le texte garde l'encre. */
 .fond-neige {
-  background: linear-gradient(180deg, #dbeafe 0%, #f1f5f9 100%);
+  background: linear-gradient(180deg, var(--bleu-doux) 0%, var(--canvas) 100%);
   color: var(--encre);
 }
 .fond-gris {
-  background: linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 100%);
+  background: linear-gradient(180deg, var(--bord) 0%, var(--canvas) 100%);
   color: var(--encre);
 }
 .fond-doux {
-  background: linear-gradient(180deg, #dcfce7 0%, #f0f9ff 100%);
+  background: linear-gradient(180deg, var(--menthe-doux) 0%, var(--bleu-doux) 100%);
   color: var(--encre);
 }
 .fond-soleil {
-  background: linear-gradient(180deg, #fef3c7 0%, #fff7ed 100%);
+  background: linear-gradient(180deg, var(--jaune-doux) 0%, var(--corail-doux) 100%);
   color: var(--encre);
 }
 .flocon {
@@ -290,8 +296,8 @@ input[type="range"] {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: #ffffff;
-  box-shadow: 0 0 2px rgba(15, 23, 42, 0.25);
+  background: var(--blanc);
+  box-shadow: 0 0 2px color-mix(in srgb, var(--encre) 25%, transparent);
   animation: flocon linear infinite;
 }
 @keyframes flocon {

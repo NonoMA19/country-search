@@ -40,7 +40,7 @@ function CartesATouchers({ element: el, valeur, repondre, passer, libellePasser,
               {portrait && <span className="text-xs leading-tight text-encre-douce">Enrichit ton portrait</span>}
               {actif && (
                 <span aria-hidden="true" className="absolute top-2 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-violet">
-                  <Check className="h-3.5 w-3.5 text-white" strokeWidth={3} />
+                  <Check className="h-3.5 w-3.5 text-blanc" strokeWidth={3} />
                 </span>
               )}
             </button>

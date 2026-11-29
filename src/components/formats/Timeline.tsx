@@ -25,7 +25,7 @@ export default function Timeline({ element: el, valeur, repondre, passer, libell
             return (
               <li key={o.id} className="relative flex flex-col items-center">
                 <button type="button" data-option aria-pressed={actif} onClick={() => setDuree(o.id)}
-                  className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition-colors ${actif ? "border-violet bg-violet text-white" : i <= rang ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+                  className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition-colors ${actif ? "border-violet bg-violet text-blanc" : i <= rang ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
                   {actif ? <Check aria-hidden="true" className="h-5 w-5" strokeWidth={3} /> : <span aria-hidden="true" className="h-2 w-2 rounded-full bg-encre-douce" />}
                   <span className="sr-only">{o.label}</span>
                 </button>

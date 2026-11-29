@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const NOMS_FAMILLES: Record<string, string> = { partir: "Partir", travailler: "Travailler", vivre: "Vivre", valeurs: "Valeurs (en option)" };
 const STYLE_TYPE: Record<TypeSource, string> = {
-  officiel: "bg-violet text-white",
+  officiel: "bg-violet text-blanc",
   "donnee-ouverte": "bg-violet-doux text-encre",
   "notre-avis": "border border-bord bg-blanc text-encre",
   temoignages: "border border-violet bg-blanc text-violet",

@@ -19,7 +19,7 @@ export type PropsFormat<E extends Element = Element> = {
 };
 
 // Sur téléphone et tablette, le bouton principal prend toute la largeur (zone du pouce) ; sur ordinateur, sa taille naturelle.
-export const BOUTON_PLEIN = "min-h-14 w-full rounded-2xl bg-violet px-5 py-3 text-lg font-semibold text-white hover:bg-blue-700 disabled:bg-bord disabled:text-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet lg:w-auto lg:min-w-64 lg:px-8";
+export const BOUTON_PLEIN = "min-h-14 w-full rounded-2xl bg-violet px-5 py-3 text-lg font-semibold text-blanc hover:bg-violet-fonce disabled:bg-bord disabled:text-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet lg:w-auto lg:min-w-64 lg:px-8";
 export const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet";
 // La barre d'action : collée en bas de l'écran sur téléphone et tablette (à portée du pouce) ;
 // sur ordinateur, à la suite de la question, boutons alignés à gauche.

@@ -231,7 +231,7 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
             const on = groupes.includes(g.id);
             return (
               <button key={g.id} type="button" aria-pressed={on} onClick={() => basculerGroupe(g.id)}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-4 text-sm font-medium ${on ? "border-violet bg-violet text-white" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-4 text-sm font-medium ${on ? "border-violet bg-violet text-blanc" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
                 {on && <Check aria-hidden="true" className="h-4 w-4 shrink-0" />}{g.label}
               </button>
             );

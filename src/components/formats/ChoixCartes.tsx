@@ -32,7 +32,7 @@ function Tuile({ o, actif, desactive, onClick, idBase, classe = "" }: { o: Opt; 
   return (
     <button type="button" data-option aria-pressed={actif} disabled={desactive} aria-labelledby={idBase} aria-describedby={o.phrase || o.indispo ? `${idBase}-d` : undefined} onClick={onClick}
       className={`relative flex h-full min-h-16 w-full min-w-0 items-center gap-2 rounded-2xl border-2 py-2 pr-4 pl-2 min-[400px]:gap-2.5 min-[400px]:pr-5 min-[400px]:pl-2.5 text-left transition-colors disabled:opacity-50 ${actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS} ${classe}`}>
-      <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors min-[400px]:h-11 min-[400px]:w-11 ${actif ? "bg-white" : "bg-violet-doux"}`}>
+      <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors min-[400px]:h-11 min-[400px]:w-11 ${actif ? "bg-blanc" : "bg-violet-doux"}`}>
         {o.emoji ? <Emoji nom={o.emoji} className="h-6 w-6 min-[400px]:h-7 min-[400px]:w-7" /> : <Icone nom={o.icone ?? "circle-help"} className="h-5 w-5 text-violet" />}
       </span>
       <span className="min-w-0 flex-1">
@@ -41,7 +41,7 @@ function Tuile({ o, actif, desactive, onClick, idBase, classe = "" }: { o: Opt; 
       </span>
       {actif && (
         <span aria-hidden="true" className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-violet">
-          <Check className="h-3 w-3 text-white" strokeWidth={3} />
+          <Check className="h-3 w-3 text-blanc" strokeWidth={3} />
         </span>
       )}
     </button>
@@ -94,7 +94,7 @@ export default function ChoixCartes({ element: el, etat, valeur, repondre, passe
                 <button key={o.id} type="button" data-option role="checkbox" aria-checked={actif} onClick={() => basculer(o.id)}
                   className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 py-1.5 pr-4 pl-2.5 text-base font-medium transition-colors ${actif ? "border-violet bg-violet-doux" : "border-bord bg-blanc hover:border-violet"} ${FOCUS}`}>
                   <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 ${actif ? "border-violet bg-violet" : "border-bord-champ bg-blanc"}`}>
-                    {actif && <Check className="h-3.5 w-3.5 text-white" strokeWidth={3} />}
+                    {actif && <Check className="h-3.5 w-3.5 text-blanc" strokeWidth={3} />}
                   </span>
                   {ELEMENTS_LANGUES.has(el.id) && <Drapeaux langue={o.id} />}
                   {o.label}
