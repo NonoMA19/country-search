@@ -2185,7 +2185,7 @@
       "obligatoire": true,
       "nombre": 5,
       "titre": "Ta semaine idéale, là-bas ?",
-      "consigne": "**Glisse à droite** si la phrase te ressemble.\n**Glisse à gauche** sinon.\nGlisse vers le bas (ou touche « Ça dépend ») si tu hésites : elle ne compte pas.\nAttention : certaines phrases sont dites **en négatif**.",
+      "consigne": "**Glisse à droite** si la phrase te ressemble.\n**Glisse à gauche** sinon.\n**Glisse vers le bas** (ou touche « Ça dépend ») si tu hésites : elle ne compte pas.\nAttention : certaines phrases sont dites **en négatif**.",
       "dimensions": [
         "hierarchie",
         "communication",

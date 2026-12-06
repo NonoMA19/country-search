@@ -152,7 +152,6 @@ export default function Swipe({ element: el, etat, valeur, repondre, passer, lib
           {LIBELLE_SWIPE.oui}
         </button>
       </div>
-      <p className="mt-2 text-center text-xs text-encre-douce">« Ça dépend » ne compte pas dans ton classement. Tu peux aussi glisser la carte vers le bas.</p>
       {i > 0 && (
         <button type="button" onClick={annuler} className={`mt-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-xl px-2 text-sm font-medium text-violet ${FOCUS}`}>
           <Undo2 aria-hidden="true" className="h-4 w-4" /> Revenir à la phrase précédente

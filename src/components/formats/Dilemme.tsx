@@ -3,6 +3,7 @@
 import type { Dilemme as TDilemme, Scene } from "@/lib/donnees";
 import { LIBELLE_ECHELLE, REPONSES_ECHELLE, sceneDe } from "@/lib/moteur";
 import CadreExplicatif from "@/components/CadreExplicatif";
+import Emoji from "@/components/Emoji";
 import { explicationDe } from "@/lib/explications";
 import { BOUTON_DISCRET, FOCUS, PlusMoins, PourquoiEcran, type PropsFormat } from "./commun";
 
@@ -21,6 +22,8 @@ export function CarteDilemme({ dilemme, scene, repond, titreId = "titre-ecran", 
       <p className="mt-2 text-lg leading-snug">{scene.texte}</p>
       {explication && <CadreExplicatif texte={explication} className="mt-3" />}
       <PourquoiEcran id={dilemme.id} aide={dilemme.aide} />
+      {/* Place prévue pour une illustration, la même au-dessus des deux options (refonte, bloc 3). Aucune n'est définie pour l'instant. */}
+      {scene.illustration && <div className="mt-4 flex justify-center"><Emoji nom={scene.illustration} className="h-20 w-20" /></div>}
       {dilemme.echelle ? (
         <>
           <div className="mt-5 grid grid-cols-2 gap-2">
