@@ -535,12 +535,12 @@ export default function Resultat() {
 
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center">
         {encoreDesDilemmes ? (
-          <button type="button" onClick={affiner} className="btn-secondaire px-3 lg:px-6"><span className="min-w-0 hyphens-auto">Continuer pour affiner</span></button>
+          <button type="button" onClick={affiner} className="btn-secondaire px-3 lg:px-6"><span className="min-w-0">Continuer pour affiner</span></button>
         ) : (
           <p className="flex min-h-14 items-center text-sm text-encre-douce">Tu as répondu à tous les dilemmes utiles : ton classement ne peut plus s’affiner.</p>
         )}
         <button type="button" onClick={() => { recommencer(); router.push("/quiz"); }} className="btn-secondaire px-3 lg:px-6">
-          <RotateCcw aria-hidden="true" className="hidden h-5 w-5 shrink-0 min-[240px]:block" /> <span className="min-w-0 hyphens-auto">Recommencer</span>
+          <RotateCcw aria-hidden="true" className="hidden h-5 w-5 shrink-0 min-[240px]:block" /> <span className="min-w-0">Recommencer</span>
         </button>
       </div>
 

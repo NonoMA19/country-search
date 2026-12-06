@@ -540,7 +540,7 @@
       "chapitre": 1,
       "theme": "Ton intuition",
       "titre": "Avant de commencer : où te vois-tu vivre ?",
-      "texte": "Touche la carte pour placer le centre de ta zone, puis règle son rayon. Jusqu’à 3 zones. Les pays de notre base dans ta zone reçoivent un petit bonus ; rien n’est retiré aux autres.",
+      "consigne": "**Touche la carte** pour placer le centre de ta zone.\nPuis glisse son bord pour **régler son rayon**.\nJusqu’à **3 zones**.\nLes pays dans ta zone reçoivent un petit bonus. Aucun n’est retiré.",
       "dimensions": [],
       "aide": {
         "enjeu": "Ta zone compte un peu dans le calcul, et on la compare à ton résultat.",
@@ -743,7 +743,6 @@
       "theme": "Ta motivation",
       "profil": "motivation",
       "titre": "Qu’est-ce qui te pousse à partir ?",
-      "texte": "La première raison qui te vient.",
       "dimensions": [
         "motivation"
       ],
@@ -936,8 +935,7 @@
           "emoji": "thinking-face"
         }
       ],
-      "memeEcranQue": "motivation",
-      "texte": "Ton projet de départ."
+      "memeEcranQue": "motivation"
     },
     {
       "id": "relance-argent",
@@ -1202,7 +1200,6 @@
       "chapitre": 1,
       "theme": "Ton scénario idéal",
       "titre": "Ta vie idéale, dans un an ?",
-      "texte": "Celle qui te fait le plus envie.",
       "dimensions": [
         "ville",
         "cout",
@@ -1329,6 +1326,7 @@
       "theme": "Ton profil",
       "profil": "age",
       "titre": "Quel âge as-tu ?",
+      "encart": "Ton âge sert **seulement** à vérifier les visas jeunes, comme le PVT et le VIE. Ils ont un **âge limite**.",
       "dimensions": [],
       "aide": {
         "enjeu": "Le PVT s’arrête à 30 ou 35 ans selon le pays, le VIE à 28 ans.",
@@ -1524,7 +1522,7 @@
       "chapitre": 1,
       "theme": "Combien de temps",
       "titre": "Tu pars pour combien de temps ?",
-      "texte": "Place ton départ sur la frise, puis dis ce que tu ferais ensuite.",
+      "consigne": "**Place ton départ** sur la frise.\nPuis dis ce que tu ferais **ensuite**.",
       "dimensions": [
         "projet"
       ],
@@ -1601,7 +1599,7 @@
       "theme": "Ton budget",
       "profil": "budget",
       "titre": "Tu pars avec combien d’argent de côté ?",
-      "texte": "Compte ce que tu auras sur ton compte en arrivant, pour toi.",
+      "consigne": "Indique la somme **sur ton compte à l’arrivée**.\nPour toi seul.",
       "dimensions": [],
       "min": 0,
       "max": 15000,
@@ -1620,7 +1618,7 @@
           }
         ]
       },
-      "encart": "Ce montant sert à vérifier les visas qui exigent une somme minimale sur ton compte, comme le PVT."
+      "encart": "Ce montant sert à vérifier les visas qui exigent une **somme minimale** sur ton compte, comme le PVT."
     },
     {
       "id": "secteur",
@@ -1629,7 +1627,7 @@
       "theme": "Ton projet",
       "profil": "secteur",
       "titre": "Ton secteur ?",
-      "texte": "Celui où tu veux travailler, ou celui de tes études.",
+      "consigne": "Celui où tu veux travailler.\nSinon, celui de tes études.",
       "dimensions": [
         "secteur"
       ],
@@ -1773,7 +1771,7 @@
       "chapitre": 1,
       "theme": "Ton anglais",
       "titre": "Mener une réunion de travail entièrement en anglais",
-      "texte": "À quel point tu te sens à l’aise ?",
+      "consigne": "À quel point tu te sens **à l’aise** ?",
       "niveaux": [
         "Pas à l’aise",
         "Peu à l’aise",
@@ -1804,7 +1802,7 @@
       "chapitre": 1,
       "theme": "Ton anglais",
       "titre": "Gérer ta vie de tous les jours en anglais",
-      "texte": "Le médecin, la banque, ton bail… À quel point tu te sens à l’aise ?",
+      "consigne": "Le médecin, la banque, ton bail.\nÀ quel point tu te sens **à l’aise** ?",
       "niveaux": [
         "Pas à l’aise",
         "Peu à l’aise",
@@ -1937,7 +1935,7 @@
       "theme": "Tes langues",
       "profil": "pret-langue",
       "titre": "Es-tu prêt à apprendre une nouvelle langue ?",
-      "texte": "Une langue que tu ne parles pas encore, pour travailler et vivre là-bas.",
+      "consigne": "Une langue que tu ne parles pas encore.\nPour travailler et vivre là-bas.",
       "dimensions": [
         "langue"
       ],
@@ -2093,7 +2091,7 @@
         ]
       },
       "titre": "Laquelle ?",
-      "texte": "Tape le nom du pays.",
+      "consigne": "**Tape le nom** du pays.",
       "dimensions": [],
       "regleAffichage": "Seulement si tu as une autre nationalité.",
       "correspondances": {
@@ -2132,7 +2130,6 @@
       "multiple": true,
       "max": 5,
       "titre": "Choisis jusqu’à 5 critères",
-      "texte": "Ceux qui comptent le plus pour ton départ.",
       "dimensions": [],
       "aide": {
         "enjeu": "Tes critères sont le cœur de ton classement.",
@@ -2159,7 +2156,7 @@
       "theme": "Tes critères",
       "source": "envies",
       "titre": "Lequel serait le plus dur à sacrifier ?",
-      "texte": "Classe tes critères : en haut, celui que tu sacrifierais en dernier ; en bas, celui que tu lâcherais en premier.",
+      "consigne": "**Glisse** les critères pour les classer.\nEn haut : celui que tu **garderais à tout prix**.",
       "dimensions": [],
       "regleAffichage": "Seulement si tu as choisi au moins 2 critères.",
       "aide": {
@@ -2188,7 +2185,7 @@
       "obligatoire": true,
       "nombre": 5,
       "titre": "Ta semaine idéale, là-bas ?",
-      "texte": "Glisse à droite si la phrase te ressemble, à gauche sinon. Attention : certaines sont dites en négatif.",
+      "consigne": "**Glisse à droite** si la phrase te ressemble.\n**Glisse à gauche** sinon.\nGlisse vers le bas (ou touche « Ça dépend ») si tu hésites : elle ne compte pas.\nAttention : certaines phrases sont dites **en négatif**.",
       "dimensions": [
         "hierarchie",
         "communication",
@@ -3777,8 +3774,7 @@
             "texte": "Les pays où la vie coûte moins cher passent devant."
           }
         ]
-      },
-      "texte": "Ton indemnité ne pèse pas pareil partout."
+      }
     },
     {
       "id": "offres",
@@ -3908,7 +3904,6 @@
       "obligatoire": true,
       "max": 2,
       "titre": "Ton décor au quotidien ?",
-      "texte": "Deux au plus.",
       "dimensions": [
         "climat",
         "ville"
@@ -4015,7 +4010,7 @@
       "obligatoire": true,
       "nombre": 5,
       "titre": "Ton week-end idéal, là-bas ?",
-      "texte": "Glisse à droite si ça te ressemble, à gauche sinon.",
+      "consigne": "**Glisse à droite** si ça te ressemble.\n**Glisse à gauche** sinon.\nGlisse vers le bas (ou touche « Ça dépend ») si tu hésites : elle ne compte pas.",
       "dimensions": [
         "activites",
         "climat",
@@ -4916,7 +4911,7 @@
       "chapitre": 4,
       "theme": "Le test à l’aveugle",
       "titre": "Trois pays sans leur nom : lequel te tente ?",
-      "texte": "Le nom s’affiche après ton choix. Le vert veut toujours dire « bon pour toi ».",
+      "consigne": "**Choisis le pays** qui te tente.\nSon nom s’affiche **après ton choix**.",
       "dimensions": [
         "blind"
       ],
@@ -4955,7 +4950,7 @@
       "chapitre": 4,
       "theme": "Le test à l’aveugle (bis)",
       "titre": "Trois autres pays, toujours sans leur nom : lequel te tente ?",
-      "texte": "Le nom s’affiche après ton choix. Le vert veut toujours dire « bon pour toi ».",
+      "consigne": "**Choisis le pays** qui te tente.\nSon nom s’affiche **après ton choix**.",
       "dimensions": [
         "blind"
       ],
@@ -4998,6 +4993,7 @@
       "famille": "la distance",
       "nombre": 9,
       "titre": "Et vivre hors d’Europe ?",
+      "consigne": "**Choisis la phrase** qui te ressemble.",
       "dimensions": [
         "zone"
       ],
@@ -5027,7 +5023,6 @@
           "dimension": "zone"
         }
       ],
-      "texte": "Choisis la phrase qui te ressemble.",
       "cartes": [
         {
           "reponse": "redhibitoire",
@@ -5055,7 +5050,7 @@
       "chapitre": 5,
       "theme": "Tes limites : la distance",
       "titre": "Au-delà de combien d’heures de vol, c’est trop ?",
-      "texte": "Pour rentrer en France.",
+      "consigne": "Pour rentrer en France.",
       "dimensions": [
         "distance"
       ],
@@ -5124,7 +5119,7 @@
       "chapitre": 5,
       "theme": "Tes limites : le climat",
       "titre": "En dessous de quelle température en janvier, c’est trop froid ?",
-      "texte": "La moyenne du mois le plus froid, à la ville de référence.",
+      "consigne": "La moyenne du mois le plus froid.\nÀ la ville de référence du pays.",
       "dimensions": [
         "climat"
       ],
@@ -5287,7 +5282,7 @@
       "chapitre": 5,
       "theme": "Tes valeurs",
       "titre": "Ce qui compte pour toi dans un pays",
-      "texte": "Choisis-en 3 au plus : celles qui comptent le plus pour toi.",
+      "consigne": "**Touche** celles qui comptent le plus pour toi.",
       "dimensions": [
         "valeurs"
       ],

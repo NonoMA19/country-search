@@ -1,38 +1,18 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import InfoBulle from "@/components/InfoBulle";
 import { glossaire, type CleGlossaire } from "@/lib/donnees";
 
-// Une petite définition au toucher (pas une infobulle au survol) : le mot souligné en pointillé
-// ouvre une ou deux phrases juste en dessous, dans le texte. Échap la referme.
+// Un mot du glossaire (PVT, VIE, PPA…) avec sa définition en infobulle (src/components/InfoBulle.tsx) :
+// au survol ou au focus sur ordinateur, au toucher sur téléphone. Elle flotte au-dessus ou en dessous du mot.
 export default function Definition({ cle, children }: { cle: CleGlossaire; children?: ReactNode }) {
-  const [ouvert, setOuvert] = useState(false);
-  const id = useId();
   const g = glossaire[cle];
-  // Échap ferme la définition ouverte, où que soit le focus.
-  useEffect(() => {
-    if (!ouvert) return;
-    const fermer = (e: KeyboardEvent) => { if (e.key === "Escape") setOuvert(false); };
-    document.addEventListener("keydown", fermer);
-    return () => document.removeEventListener("keydown", fermer);
-  }, [ouvert]);
   return (
-    <>
-      <button
-        type="button"
-        aria-expanded={ouvert}
-        aria-controls={id}
-        onClick={() => setOuvert(!ouvert)}
-        className="relative inline p-0 text-left align-baseline font-[inherit] underline decoration-encre-douce decoration-dotted underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:decoration-violet"
-      >
-        {children ?? g.terme}
-        <span className="sr-only"> (voir la définition)</span>
-      </button>
-      <span id={id} role="note" hidden={!ouvert} className="my-1.5 block rounded-xl border border-bord bg-blanc px-3 py-2 text-left text-sm font-normal text-encre normal-case">
-        <span className="font-semibold">{g.terme}{" "}: </span>
-        {g.definition}
-      </span>
-    </>
+    <InfoBulle contenu={<><span className="font-semibold">{g.terme}{"\u00a0"}: </span>{g.definition}</>}>
+      {children ?? g.terme}
+      <span className="sr-only"> (définition)</span>
+    </InfoBulle>
   );
 }
 

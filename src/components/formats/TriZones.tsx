@@ -36,7 +36,7 @@ function CartesATouchers({ element: el, valeur, repondre, passer, libellePasser,
             <button key={c.id} type="button" data-option aria-pressed={actif} aria-disabled={bloque || undefined} onClick={() => basculer(c.id)}
               className={`carte-reponse min-h-28 items-center justify-center gap-2 px-2 py-3 text-center ${FOCUS}`}>
               {c.emoji && <Emoji nom={c.emoji} className="h-10 w-10" />}
-              <span lang="fr" className="text-sm leading-tight font-semibold hyphens-auto">{c.label}</span>
+              <span lang="fr" className="text-sm leading-tight font-semibold">{c.label}</span>
               {portrait && <span className="text-xs leading-tight text-encre-douce">Enrichit ton portrait</span>}
               {actif && (
                 <span aria-hidden="true" className="absolute top-2 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-violet">
@@ -77,7 +77,7 @@ function Zones({ element: el, valeur, repondre, passer, libellePasser, titreId }
                   return (
                     <button key={z.id} type="button" aria-pressed={actif} lang="fr"
                       onClick={() => setChoix((x) => { const y = { ...x }; if (actif) delete y[c.id]; else y[c.id] = z.id; return y; })}
-                      className={`carte-reponse min-h-12 min-w-0 items-center justify-center rounded-xl px-0.5 text-center text-[13px] leading-tight font-semibold hyphens-auto min-[360px]:text-sm ${actif && z.id === "indispensable" ? "border-encre bg-encre text-canvas shadow-none" : ""} ${FOCUS}`}>
+                      className={`carte-reponse min-h-12 min-w-0 items-center justify-center rounded-xl px-0.5 text-center text-[13px] leading-tight font-semibold min-[360px]:text-sm ${actif && z.id === "indispensable" ? "border-encre bg-encre text-canvas shadow-none" : ""} ${FOCUS}`}>
                       {z.label}
                     </button>
                   );

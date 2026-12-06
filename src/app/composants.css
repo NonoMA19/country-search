@@ -178,6 +178,13 @@
 
   /* ---------- Statuts : texte + icône + couleur, jamais la couleur seule ---------- */
   .statut { display: inline-flex; align-items: center; gap: 0.375rem; border-radius: var(--rayon-pilule); padding: 0.25rem 0.625rem; font-size: 0.875rem; font-weight: 600; }
+  /* Les trois sens (bloc 0 de la refonte) : un même trio de variables pour les aplats (--ton-vif), le texte (--ton-texte)
+     et les fonds pâles (--ton-doux). Vert = bon pour toi, orange = attention, rouge = bloquant. Toujours avec un libellé
+     et une forme d'icône différente (rond ✓, triangle !, octogone ⛔ : composant Signe). */
+  .ton-bon { --ton-vif: var(--succes-vif); --ton-texte: var(--succes); --ton-doux: var(--succes-doux); }
+  .ton-attention { --ton-vif: var(--attention-vif); --ton-texte: var(--attention); --ton-doux: var(--attention-doux); }
+  .ton-bloquant { --ton-vif: var(--erreur-vif); --ton-texte: var(--erreur); --ton-doux: var(--erreur-doux); }
+  .ton-neutre { --ton-vif: var(--violet); --ton-texte: var(--encre-douce); --ton-doux: var(--canvas); }
   .statut-ok { background: var(--succes-doux); color: var(--succes); }
   .statut-attention { background: var(--attention-doux); color: var(--attention); }
   .statut-non { background: var(--erreur-doux); color: var(--erreur); }
@@ -208,9 +215,71 @@
     transition: opacity 200ms ease-out;
   }
   .onglet[aria-selected="true"]::after { opacity: 1; }
+
+  /* ---------- Cadre explicatif (bloc 0) : comment répondre. Même style que l'encart du budget ---------- */
+  .cadre-explicatif {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+    border: 1px solid var(--violet);
+    background: var(--violet-doux);
+    border-radius: var(--rayon-carte);
+    padding: 0.75rem 1rem;
+    line-height: 1.45;
+    color: var(--encre);
+  }
+  .cadre-explicatif strong { font-weight: 700; }
+
+  /* ---------- Consigne (bloc 0) : une idée par ligne, gras seulement sur l'action et le chiffre clé ---------- */
+  .consigne { font-size: 1.0625rem; line-height: 1.45; }
+  .consigne > span { display: block; }
+  .consigne > span + span { margin-top: 0.25rem; }
+  .consigne strong { font-weight: 700; }
+
+  /* ---------- Infobulle (bloc 0) : le mot souligné en pointillé, violet plein à l'ouverture ---------- */
+  .infobulle-mot {
+    display: inline;
+    padding: 0;
+    font: inherit;
+    text-align: inherit;
+    color: inherit;
+    text-decoration: underline dotted var(--encre-douce);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    cursor: help;
+    transition: color 150ms ease-out, text-decoration-color 150ms ease-out;
+  }
+  .infobulle-mot[data-ouvert="true"] { color: var(--violet); text-decoration: underline solid var(--violet); text-decoration-thickness: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .infobulle-mot:hover { color: var(--violet); text-decoration: underline solid var(--violet); text-decoration-thickness: 2px; }
+  }
+  .infobulle {
+    position: fixed;
+    z-index: 60;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - 1.5rem));
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon-bouton);
+    background: var(--blanc);
+    box-shadow: 0 8px 24px rgb(42 35 80 / 0.16);
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--encre);
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    animation: infobulle-entree 150ms ease-out both;
+  }
+  .infobulle[data-cote="haut"] { animation-name: infobulle-entree-haut; }
 }
 
+@keyframes infobulle-entree { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes infobulle-entree-haut { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .infobulle, .infobulle[data-cote="haut"] { animation-name: fondu; }
   .carte-reponse:hover, .carte-reponse.est-survol { transform: none !important; }
 }
 

@@ -79,6 +79,9 @@
   --color-attention: var(--attention);
   --color-erreur: var(--erreur);
   --color-succes-doux: var(--succes-doux);
+  --color-succes-vif: var(--succes-vif);
+  --color-attention-vif: var(--attention-vif);
+  --color-erreur-vif: var(--erreur-vif);
   --color-attention-doux: var(--attention-doux);
   --color-erreur-doux: var(--erreur-doux);
   --color-bord: var(--bord);

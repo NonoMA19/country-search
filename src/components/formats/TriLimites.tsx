@@ -82,7 +82,7 @@ function TriBoutons({ element: el, etat, valeur, repondre, passer, libellePasser
                 const actif = choix[s.id] === r;
                 return (
                   <button key={r} type="button" aria-pressed={actif} onClick={() => setChoix({ ...choix, [s.id]: r })}
-                    lang="fr" className={`carte-reponse min-h-12 min-w-0 items-center justify-center rounded-xl px-0.5 text-center text-[13px] leading-tight font-semibold hyphens-auto min-[360px]:px-1 min-[360px]:text-sm ${actif ? STYLE[r] : ""} ${FOCUS}`}>
+                    lang="fr" className={`carte-reponse min-h-12 min-w-0 items-center justify-center rounded-xl px-0.5 text-center text-[13px] leading-tight font-semibold min-[360px]:px-1 min-[360px]:text-sm ${actif ? STYLE[r] : ""} ${FOCUS}`}>
                     {LIBELLE_LIMITE[r]}
                   </button>
                 );

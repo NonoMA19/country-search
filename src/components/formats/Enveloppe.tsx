@@ -22,7 +22,7 @@ export default function Enveloppe({ element: el, valeur, repondre, passer, libel
   const premier = REPERES.find((r) => r.euros > v);
   return (
     <>
-      <EnTete element={el} titreId={titreId} texte={el.texte} />
+      <EnTete element={el} titreId={titreId} />
       <div className="surface mt-6 p-5">
         <div aria-hidden="true" className="relative mx-auto h-24 w-40 overflow-hidden rounded-xl border-2 border-encre bg-canvas">
           <span className="absolute inset-x-0 bottom-0 bg-violet/80 transition-all" style={{ height: `${Math.round(part * 100)}%` }} />

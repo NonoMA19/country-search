@@ -31,13 +31,19 @@ const C = {
   "bleu-fonce": { hex: "#26739A", nom: "Bleu foncé", role: "Texte et icône mobilité, jauge d’accès" },
   // Texte secondaire et survol : ajoutés au brief, validés le 29 novembre (section 21).
   "encre-douce": { hex: "#615C80", fixe: true, nom: "Encre douce (texte secondaire)", role: "Texte secondaire : sources, dates, descriptions" },
-  // Couleurs de statut (4.2) et leurs fonds pâles (ajoutés pour les pastilles de statut).
-  succes: { hex: "#176B4B", nom: "Succès", role: "Statut positif, toujours avec un libellé" },
-  attention: { hex: "#87521C", nom: "Attention", role: "Statut à vérifier ou à confirmer" },
-  erreur: { hex: "#A33E42", nom: "Erreur / impossible", role: "Statut impossible ou erreur de champ" },
-  "succes-doux": { hex: "#E5F3EC", fixe: true, nom: "Succès pâle", role: "Fond du statut positif" },
-  "attention-doux": { hex: "#FBF0E2", fixe: true, nom: "Attention pâle", role: "Fond du statut « attention »" },
-  "erreur-doux": { hex: "#FBEAEA", fixe: true, nom: "Erreur pâle", role: "Fond du statut « erreur »" },
+  // Couleurs sémantiques (refonte de présentation, bloc 0) : vert = bon pour toi, orange = attention, rouge = bloquant.
+  // Trois tons par sens, d'une même teinte vive (harmonisée avec le violet) :
+  // « -vif » pour les aplats, jauges, icônes et bordures (3:1 au moins), et le texte large et gras en blanc dessus ;
+  // le ton sans suffixe pour le texte courant (4,5:1) ; « -doux » pour les fonds pâles. Jamais la couleur seule : toujours un libellé et une forme.
+  "succes-vif": { hex: "#12B76A", nom: "Vert vif (bon pour toi)", role: "Aplat, jauge, icône ✓ ; texte large en blanc dessus" },
+  "attention-vif": { hex: "#F97316", nom: "Orange vif (attention)", role: "Aplat, jauge, icône ! ; texte large en blanc dessus" },
+  "erreur-vif": { hex: "#F04438", nom: "Rouge vif (bloquant)", role: "Aplat, jauge, icône ⛔ ; texte large en blanc dessus" },
+  succes: { hex: "#12B76A", nom: "Vert (texte)", role: "Texte d'un statut positif, toujours avec un libellé" },
+  attention: { hex: "#F97316", nom: "Orange (texte)", role: "Texte d'un statut « attention »" },
+  erreur: { hex: "#F04438", nom: "Rouge (texte)", role: "Texte d'un statut bloquant ou d'une erreur de champ" },
+  "succes-doux": { hex: "#E6F7EE", fixe: true, nom: "Vert pâle", role: "Fond du statut positif" },
+  "attention-doux": { hex: "#FEF1DE", fixe: true, nom: "Orange pâle", role: "Fond du statut « attention »" },
+  "erreur-doux": { hex: "#FEEBE9", fixe: true, nom: "Rouge pâle", role: "Fond du statut bloquant" },
   // Bordure standard : décorative (la carte se reconnaît à son contenu), pas soumise au 3:1.
   bord: { hex: "#E4E1EE", fixe: true, nom: "Bordure gris-lavande", role: "Bordure des cartes (décorative)" },
   // Bordure des champs et des listes : c'est leur seul contour, elle doit atteindre 3:1 (WCAG 1.4.11). Part d'un gris-lavande clair.
@@ -66,8 +72,11 @@ ajoute("encre", ["bord"], "texte", "bouton désactivé (site)");
 ajoute("blanc", ["encre"], "texte", "badge « porte difficile » (résultat)");
 ajoute("violet", ["bord"], "trait", "barre de progression, thermomètre, jauges sur leur piste (site)");
 ajoute("encre-douce", ["canvas"], "trait", "repère du milieu des jauges du départage (site)");
-// Jauges du test à l'aveugle : du défavorable au favorable (le chiffre est aussi dit en texte à côté).
-for (const c of ["erreur", "corail-fonce", "attention", "menthe-fonce", "succes"]) ajoute(c, ["bord", "blanc"], "trait", "jauge du test à l'aveugle (site)");
+// Couleurs vives : aplats, jauges, icônes et bordures (3:1), et texte large et gras en blanc dessus (3:1, WCAG 1.4.3).
+for (const s of ["succes-vif", "attention-vif", "erreur-vif"]) {
+  ajoute(s, [...FONDS_CLAIRS, s.replace("-vif", "-doux")], "trait", "icône, bordure, jauge (bon, attention, bloquant)");
+  ajoute("blanc", [s], "trait", "texte large et gras en blanc sur l'aplat (boutons des limites)");
+}
 // Décors du seuil de température : l'encre reste lisible sur chaque teinte.
 ajoute("encre", ["bleu-doux", "bord", "menthe-doux", "jaune-doux", "corail-doux"], "texte", "décor des seuils (site)");
 // Les couleurs vives du brief en icône ou trait : contrôle seulement (elles restent réservées aux illustrations et aux aplats).

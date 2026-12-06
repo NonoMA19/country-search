@@ -135,45 +135,66 @@
       "ajuste": false
     },
     {
-      "token": "succes",
-      "nom": "Succès",
-      "role": "Statut positif, toujours avec un libellé",
-      "hex": "#176B4B",
+      "token": "succes-vif",
+      "nom": "Vert vif (bon pour toi)",
+      "role": "Aplat, jauge, icône ✓ ; texte large en blanc dessus",
+      "hex": "#10A05D",
+      "ajuste": true
+    },
+    {
+      "token": "attention-vif",
+      "nom": "Orange vif (attention)",
+      "role": "Aplat, jauge, icône ! ; texte large en blanc dessus",
+      "hex": "#E86306",
+      "ajuste": true
+    },
+    {
+      "token": "erreur-vif",
+      "nom": "Rouge vif (bloquant)",
+      "role": "Aplat, jauge, icône ⛔ ; texte large en blanc dessus",
+      "hex": "#F04438",
       "ajuste": false
+    },
+    {
+      "token": "succes",
+      "nom": "Vert (texte)",
+      "role": "Texte d'un statut positif, toujours avec un libellé",
+      "hex": "#0D7F4A",
+      "ajuste": true
     },
     {
       "token": "attention",
-      "nom": "Attention",
-      "role": "Statut à vérifier ou à confirmer",
-      "hex": "#87521C",
-      "ajuste": false
+      "nom": "Orange (texte)",
+      "role": "Texte d'un statut « attention »",
+      "hex": "#B94E05",
+      "ajuste": true
     },
     {
       "token": "erreur",
-      "nom": "Erreur / impossible",
-      "role": "Statut impossible ou erreur de champ",
-      "hex": "#A33E42",
-      "ajuste": false
+      "nom": "Rouge (texte)",
+      "role": "Texte d'un statut bloquant ou d'une erreur de champ",
+      "hex": "#D61D10",
+      "ajuste": true
     },
     {
       "token": "succes-doux",
-      "nom": "Succès pâle",
+      "nom": "Vert pâle",
       "role": "Fond du statut positif",
-      "hex": "#E5F3EC",
+      "hex": "#E6F7EE",
       "ajuste": false
     },
     {
       "token": "attention-doux",
-      "nom": "Attention pâle",
+      "nom": "Orange pâle",
       "role": "Fond du statut « attention »",
-      "hex": "#FBF0E2",
+      "hex": "#FEF1DE",
       "ajuste": false
     },
     {
       "token": "erreur-doux",
-      "nom": "Erreur pâle",
-      "role": "Fond du statut « erreur »",
-      "hex": "#FBEAEA",
+      "nom": "Rouge pâle",
+      "role": "Fond du statut bloquant",
+      "hex": "#FEEBE9",
       "ajuste": false
     },
     {
@@ -365,63 +386,63 @@
       "fond": "blanc",
       "usage": "statut avec libellé",
       "seuil": 4.5,
-      "ratio": 6.48
+      "ratio": 5.06
     },
     {
       "avant": "succes",
       "fond": "canvas",
       "usage": "statut avec libellé",
       "seuil": 4.5,
-      "ratio": 6.03
+      "ratio": 4.71
     },
     {
       "avant": "succes",
       "fond": "succes-doux",
       "usage": "statut avec libellé",
       "seuil": 4.5,
-      "ratio": 5.67
+      "ratio": 4.55
     },
     {
       "avant": "attention",
       "fond": "blanc",
       "usage": "statut avec libellé",
       "seuil": 4.5,
-      "ratio": 6.45
+      "ratio": 5.05
     },
     {
       "avant": "attention",
       "fond": "canvas",
       "usage": "statut avec libellé",
       "seuil": 4.5,
-      "ratio": 6.01
+      "ratio": 4.71
     },
     {
       "avant": "attention",
       "fond": "attention-doux",
       "usage": "statut avec libellé",
       "seuil": 4.5,
-      "ratio": 5.74
+      "ratio": 4.54
     },
     {
       "avant": "erreur",
       "fond": "blanc",
       "usage": "statut avec libellé",
       "seuil": 4.5,
-      "ratio": 6.32
+      "ratio": 5.19
     },
     {
       "avant": "erreur",
       "fond": "canvas",
       "usage": "statut avec libellé",
       "seuil": 4.5,
-      "ratio": 5.88
+      "ratio": 4.84
     },
     {
       "avant": "erreur",
       "fond": "erreur-doux",
       "usage": "statut avec libellé",
       "seuil": 4.5,
-      "ratio": 5.43
+      "ratio": 4.52
     },
     {
       "avant": "violet",
@@ -505,7 +526,7 @@
       "fond": "blanc",
       "usage": "contour d'un champ en erreur",
       "seuil": 3,
-      "ratio": 6.32
+      "ratio": 5.19
     },
     {
       "avant": "encre",
@@ -536,74 +557,88 @@
       "ratio": 5.84
     },
     {
-      "avant": "erreur",
-      "fond": "bord",
-      "usage": "jauge du test à l'aveugle (site)",
-      "seuil": 3,
-      "ratio": 4.9
-    },
-    {
-      "avant": "erreur",
+      "avant": "succes-vif",
       "fond": "blanc",
-      "usage": "jauge du test à l'aveugle (site)",
+      "usage": "icône, bordure, jauge (bon, attention, bloquant)",
       "seuil": 3,
-      "ratio": 6.32
+      "ratio": 3.38
     },
     {
-      "avant": "corail-fonce",
-      "fond": "bord",
-      "usage": "jauge du test à l'aveugle (site)",
+      "avant": "succes-vif",
+      "fond": "canvas",
+      "usage": "icône, bordure, jauge (bon, attention, bloquant)",
       "seuil": 3,
-      "ratio": 4.21
+      "ratio": 3.15
     },
     {
-      "avant": "corail-fonce",
+      "avant": "succes-vif",
+      "fond": "succes-doux",
+      "usage": "icône, bordure, jauge (bon, attention, bloquant)",
+      "seuil": 3,
+      "ratio": 3.04
+    },
+    {
+      "avant": "blanc",
+      "fond": "succes-vif",
+      "usage": "texte large et gras en blanc sur l'aplat (boutons des limites)",
+      "seuil": 3,
+      "ratio": 3.38
+    },
+    {
+      "avant": "attention-vif",
       "fond": "blanc",
-      "usage": "jauge du test à l'aveugle (site)",
+      "usage": "icône, bordure, jauge (bon, attention, bloquant)",
       "seuil": 3,
-      "ratio": 5.42
+      "ratio": 3.38
     },
     {
-      "avant": "attention",
-      "fond": "bord",
-      "usage": "jauge du test à l'aveugle (site)",
+      "avant": "attention-vif",
+      "fond": "canvas",
+      "usage": "icône, bordure, jauge (bon, attention, bloquant)",
       "seuil": 3,
-      "ratio": 5.01
+      "ratio": 3.14
     },
     {
-      "avant": "attention",
+      "avant": "attention-vif",
+      "fond": "attention-doux",
+      "usage": "icône, bordure, jauge (bon, attention, bloquant)",
+      "seuil": 3,
+      "ratio": 3.03
+    },
+    {
+      "avant": "blanc",
+      "fond": "attention-vif",
+      "usage": "texte large et gras en blanc sur l'aplat (boutons des limites)",
+      "seuil": 3,
+      "ratio": 3.38
+    },
+    {
+      "avant": "erreur-vif",
       "fond": "blanc",
-      "usage": "jauge du test à l'aveugle (site)",
+      "usage": "icône, bordure, jauge (bon, attention, bloquant)",
       "seuil": 3,
-      "ratio": 6.45
+      "ratio": 3.76
     },
     {
-      "avant": "menthe-fonce",
-      "fond": "bord",
-      "usage": "jauge du test à l'aveugle (site)",
+      "avant": "erreur-vif",
+      "fond": "canvas",
+      "usage": "icône, bordure, jauge (bon, attention, bloquant)",
       "seuil": 3,
-      "ratio": 4.06
+      "ratio": 3.5
     },
     {
-      "avant": "menthe-fonce",
-      "fond": "blanc",
-      "usage": "jauge du test à l'aveugle (site)",
+      "avant": "erreur-vif",
+      "fond": "erreur-doux",
+      "usage": "icône, bordure, jauge (bon, attention, bloquant)",
       "seuil": 3,
-      "ratio": 5.23
+      "ratio": 3.27
     },
     {
-      "avant": "succes",
-      "fond": "bord",
-      "usage": "jauge du test à l'aveugle (site)",
+      "avant": "blanc",
+      "fond": "erreur-vif",
+      "usage": "texte large et gras en blanc sur l'aplat (boutons des limites)",
       "seuil": 3,
-      "ratio": 5.03
-    },
-    {
-      "avant": "succes",
-      "fond": "blanc",
-      "usage": "jauge du test à l'aveugle (site)",
-      "seuil": 3,
-      "ratio": 6.48
+      "ratio": 3.76
     },
     {
       "avant": "encre",

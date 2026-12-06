@@ -114,7 +114,10 @@ type BaseElement = {
   theme: string;
   titre: string;
   texte?: string;
-  encart?: string; // une phrase mise en avant juste sous le titre (le budget : à quoi sert le montant)
+  // La consigne sous le titre (refonte, bloc 0) : une idée par ligne (\n), gras entre ** (3 au plus, sur l'action et le chiffre clé).
+  consigne?: string;
+  // Toujours affiché sous la consigne, dans un cadre explicatif (le budget, l'âge) ; même balisage que la consigne.
+  encart?: string;
   aide: Aide;
   dimensions: string[]; // les dimensions du profil touchées (salaire, climat, langue…)
   condition?: string; // condition d'apparition (projet, secteur, langues, anglais…)

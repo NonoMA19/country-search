@@ -26,12 +26,15 @@ Les couleurs de marque du brief ne bougent pas. Les versions foncées et le text
 | `--jaune-fonce` | Jaune foncé | #8A6508 | #8A6508 |  |
 | `--bleu-fonce` | Bleu foncé | #26739A | #26739A |  |
 | `--encre-douce` | Encre douce (texte secondaire) | #615C80 | #615C80 |  |
-| `--succes` | Succès | #176B4B | #176B4B |  |
-| `--attention` | Attention | #87521C | #87521C |  |
-| `--erreur` | Erreur / impossible | #A33E42 | #A33E42 |  |
-| `--succes-doux` | Succès pâle | #E5F3EC | #E5F3EC |  |
-| `--attention-doux` | Attention pâle | #FBF0E2 | #FBF0E2 |  |
-| `--erreur-doux` | Erreur pâle | #FBEAEA | #FBEAEA |  |
+| `--succes-vif` | Vert vif (bon pour toi) | #12B76A | #10A05D | oui |
+| `--attention-vif` | Orange vif (attention) | #F97316 | #E86306 | oui |
+| `--erreur-vif` | Rouge vif (bloquant) | #F04438 | #F04438 |  |
+| `--succes` | Vert (texte) | #12B76A | #0D7F4A | oui |
+| `--attention` | Orange (texte) | #F97316 | #B94E05 | oui |
+| `--erreur` | Rouge (texte) | #F04438 | #D61D10 | oui |
+| `--succes-doux` | Vert pâle | #E6F7EE | #E6F7EE |  |
+| `--attention-doux` | Orange pâle | #FEF1DE | #FEF1DE |  |
+| `--erreur-doux` | Rouge pâle | #FEEBE9 | #FEEBE9 |  |
 | `--bord` | Bordure gris-lavande | #E4E1EE | #E4E1EE |  |
 | `--bord-champ` | Bordure de champ | #B4B0C8 | #908AAE | oui |
 
@@ -63,15 +66,15 @@ Les couleurs de marque du brief ne bougent pas. Les versions foncées et le text
 | bleu-fonce #26739A | blanc #FFFFFF | repère de catégorie (texte de la pastille) | 4,5:1 | 5,25 | 5,25 | ✓ |
 | bleu-fonce #26739A | canvas #F7F7F3 | repère de catégorie (texte de la pastille) | 4,5:1 | 4,89 | 4,89 | ✓ |
 | bleu-fonce #26739A | bleu-doux #EAF3F8 | repère de catégorie (texte de la pastille) | 4,5:1 | 4,67 | 4,67 | ✓ |
-| succes #176B4B | blanc #FFFFFF | statut avec libellé | 4,5:1 | 6,48 | 6,48 | ✓ |
-| succes #176B4B | canvas #F7F7F3 | statut avec libellé | 4,5:1 | 6,03 | 6,03 | ✓ |
-| succes #176B4B | succes-doux #E5F3EC | statut avec libellé | 4,5:1 | 5,67 | 5,67 | ✓ |
-| attention #87521C | blanc #FFFFFF | statut avec libellé | 4,5:1 | 6,45 | 6,45 | ✓ |
-| attention #87521C | canvas #F7F7F3 | statut avec libellé | 4,5:1 | 6,01 | 6,01 | ✓ |
-| attention #87521C | attention-doux #FBF0E2 | statut avec libellé | 4,5:1 | 5,74 | 5,74 | ✓ |
-| erreur #A33E42 | blanc #FFFFFF | statut avec libellé | 4,5:1 | 6,32 | 6,32 | ✓ |
-| erreur #A33E42 | canvas #F7F7F3 | statut avec libellé | 4,5:1 | 5,88 | 5,88 | ✓ |
-| erreur #A33E42 | erreur-doux #FBEAEA | statut avec libellé | 4,5:1 | 5,43 | 5,43 | ✓ |
+| succes #0D7F4A | blanc #FFFFFF | statut avec libellé | 4,5:1 | 2,62 | 5,06 | ✓ |
+| succes #0D7F4A | canvas #F7F7F3 | statut avec libellé | 4,5:1 | 2,44 | 4,71 | ✓ |
+| succes #0D7F4A | succes-doux #E6F7EE | statut avec libellé | 4,5:1 | 2,36 | 4,55 | ✓ |
+| attention #B94E05 | blanc #FFFFFF | statut avec libellé | 4,5:1 | 2,80 | 5,05 | ✓ |
+| attention #B94E05 | canvas #F7F7F3 | statut avec libellé | 4,5:1 | 2,61 | 4,71 | ✓ |
+| attention #B94E05 | attention-doux #FEF1DE | statut avec libellé | 4,5:1 | 2,52 | 4,54 | ✓ |
+| erreur #D61D10 | blanc #FFFFFF | statut avec libellé | 4,5:1 | 3,76 | 5,19 | ✓ |
+| erreur #D61D10 | canvas #F7F7F3 | statut avec libellé | 4,5:1 | 3,50 | 4,84 | ✓ |
+| erreur #D61D10 | erreur-doux #FEEBE9 | statut avec libellé | 4,5:1 | 3,27 | 4,52 | ✓ |
 | violet #5B4BDB | blanc #FFFFFF | bordure sélectionnée, anneau de focus, coche, barre de progression | 3:1 | 6,04 | 6,04 | ✓ |
 | violet #5B4BDB | canvas #F7F7F3 | bordure sélectionnée, anneau de focus, coche, barre de progression | 3:1 | 5,63 | 5,63 | ✓ |
 | violet #5B4BDB | violet-doux #EEEAFE | bordure sélectionnée, anneau de focus, coche, barre de progression | 3:1 | 5,13 | 5,13 | ✓ |
@@ -83,21 +86,23 @@ Les couleurs de marque du brief ne bougent pas. Les versions foncées et le text
 | bleu-fonce #26739A | canvas #F7F7F3 | icône de catégorie | 3:1 | 4,89 | 4,89 | ✓ |
 | bord-champ #908AAE | blanc #FFFFFF | contour d'un champ ou d'une liste | 3:1 | 2,10 | 3,26 | ✓ |
 | bord-champ #908AAE | canvas #F7F7F3 | contour d'un champ ou d'une liste | 3:1 | 1,96 | 3,04 | ✓ |
-| erreur #A33E42 | blanc #FFFFFF | contour d'un champ en erreur | 3:1 | 6,32 | 6,32 | ✓ |
+| erreur #D61D10 | blanc #FFFFFF | contour d'un champ en erreur | 3:1 | 3,76 | 5,19 | ✓ |
 | encre #2A2350 | bord #E4E1EE | bouton désactivé (site) | 4,5:1 | 11,21 | 11,21 | ✓ |
 | blanc #FFFFFF | encre #2A2350 | badge « porte difficile » (résultat) | 4,5:1 | 14,44 | 14,44 | ✓ |
 | violet #5B4BDB | bord #E4E1EE | barre de progression, thermomètre, jauges sur leur piste (site) | 3:1 | 4,69 | 4,69 | ✓ |
 | encre-douce #615C80 | canvas #F7F7F3 | repère du milieu des jauges du départage (site) | 3:1 | 5,84 | 5,84 | ✓ |
-| erreur #A33E42 | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 4,90 | 4,90 | ✓ |
-| erreur #A33E42 | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 6,32 | 6,32 | ✓ |
-| corail-fonce #B8432A | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 4,21 | 4,21 | ✓ |
-| corail-fonce #B8432A | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 5,42 | 5,42 | ✓ |
-| attention #87521C | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 5,01 | 5,01 | ✓ |
-| attention #87521C | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 6,45 | 6,45 | ✓ |
-| menthe-fonce #1B7A64 | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 4,06 | 4,06 | ✓ |
-| menthe-fonce #1B7A64 | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 5,23 | 5,23 | ✓ |
-| succes #176B4B | bord #E4E1EE | jauge du test à l'aveugle (site) | 3:1 | 5,03 | 5,03 | ✓ |
-| succes #176B4B | blanc #FFFFFF | jauge du test à l'aveugle (site) | 3:1 | 6,48 | 6,48 | ✓ |
+| succes-vif #10A05D | blanc #FFFFFF | icône, bordure, jauge (bon, attention, bloquant) | 3:1 | 2,62 | 3,38 | ✓ |
+| succes-vif #10A05D | canvas #F7F7F3 | icône, bordure, jauge (bon, attention, bloquant) | 3:1 | 2,44 | 3,15 | ✓ |
+| succes-vif #10A05D | succes-doux #E6F7EE | icône, bordure, jauge (bon, attention, bloquant) | 3:1 | 2,36 | 3,04 | ✓ |
+| blanc #FFFFFF | succes-vif #10A05D | texte large et gras en blanc sur l'aplat (boutons des limites) | 3:1 | 2,62 | 3,38 | ✓ |
+| attention-vif #E86306 | blanc #FFFFFF | icône, bordure, jauge (bon, attention, bloquant) | 3:1 | 2,80 | 3,38 | ✓ |
+| attention-vif #E86306 | canvas #F7F7F3 | icône, bordure, jauge (bon, attention, bloquant) | 3:1 | 2,61 | 3,14 | ✓ |
+| attention-vif #E86306 | attention-doux #FEF1DE | icône, bordure, jauge (bon, attention, bloquant) | 3:1 | 2,52 | 3,03 | ✓ |
+| blanc #FFFFFF | attention-vif #E86306 | texte large et gras en blanc sur l'aplat (boutons des limites) | 3:1 | 2,80 | 3,38 | ✓ |
+| erreur-vif #F04438 | blanc #FFFFFF | icône, bordure, jauge (bon, attention, bloquant) | 3:1 | 3,76 | 3,76 | ✓ |
+| erreur-vif #F04438 | canvas #F7F7F3 | icône, bordure, jauge (bon, attention, bloquant) | 3:1 | 3,50 | 3,50 | ✓ |
+| erreur-vif #F04438 | erreur-doux #FEEBE9 | icône, bordure, jauge (bon, attention, bloquant) | 3:1 | 3,27 | 3,27 | ✓ |
+| blanc #FFFFFF | erreur-vif #F04438 | texte large et gras en blanc sur l'aplat (boutons des limites) | 3:1 | 3,76 | 3,76 | ✓ |
 | encre #2A2350 | bleu-doux #EAF3F8 | décor des seuils (site) | 4,5:1 | 12,84 | 12,84 | ✓ |
 | encre #2A2350 | bord #E4E1EE | décor des seuils (site) | 4,5:1 | 11,21 | 11,21 | ✓ |
 | encre #2A2350 | menthe-doux #E3F7F1 | décor des seuils (site) | 4,5:1 | 12,95 | 12,95 | ✓ |

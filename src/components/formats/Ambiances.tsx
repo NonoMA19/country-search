@@ -28,7 +28,7 @@ export default function Ambiances({ element: el, valeur, repondre, passer, libel
               {o.emoji
                 ? <span aria-hidden="true" className="carte-visuel h-20 w-full rounded-xl"><Emoji nom={o.emoji} className="h-12 w-12" /></span>
                 : <Illustration icone={o.icone} alt={`Image provisoire : ${o.label}`} />}
-              <span id={`${el.id}-${o.id}`} className="block leading-snug font-semibold break-words hyphens-auto">{o.label}</span>
+              <span id={`${el.id}-${o.id}`} className="block leading-snug font-semibold break-words">{o.label}</span>
               <span id={`${el.id}-${o.id}-d`} className="carte-texte block text-sm leading-snug text-encre-douce">{o.phrase}</span>
               {actif && <Check aria-hidden="true" className="absolute top-2 right-2 h-5 w-5 text-violet" />}
             </button>

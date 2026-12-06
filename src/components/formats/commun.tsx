@@ -1,9 +1,12 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
+import CadreExplicatif from "@/components/CadreExplicatif";
+import Consigne from "@/components/Consigne";
 import Icone from "@/components/Icone";
 import Pourquoi from "@/components/Pourquoi";
 import type { Element, Valeur } from "@/lib/donnees";
+import { explicationDe } from "@/lib/explications";
 import { aideDe, type Etat } from "@/lib/moteur";
 
 // Ce que reçoit chaque format : l'élément, l'état du parcours, la réponse déjà donnée (pour « revoir »),
@@ -36,14 +39,17 @@ export function PourquoiEcran({ aide, id }: { aide: Element["aide"]; id: string 
   return <Pourquoi key={id} aide={aide} />;
 }
 
-// Le haut de chaque écran : le thème en pastille, la question (titre de l'écran, reçoit le focus), une phrase, « Pourquoi ».
+// Le haut de chaque écran : le thème en pastille, la question (titre de l'écran, reçoit le focus), la consigne (une idée
+// par ligne), le cadre explicatif (l'encart de l'élément, toujours ; le mode d'emploi d'un format, la première fois), « Pourquoi ».
 export function EnTete({ element, titreId = "titre-ecran", titre, texte, etat }: { element: Element; titreId?: string; titre?: string; texte?: string; etat?: Etat }) {
+  const explication = explicationDe(element, etat);
   return (
     <>
       <p className="pastille pastille-theme self-start">{element.theme}</p>
       <h1 id={titreId} tabIndex={-1} className="mt-1 text-2xl leading-snug font-semibold break-words outline-none">{titre ?? element.titre}</h1>
-      {element.encart && <p className="mt-3 rounded-carte border border-violet bg-violet-doux px-4 py-3 text-lg leading-snug font-semibold">{element.encart}</p>}
-      {(texte ?? element.texte) && <p className="mt-2 text-lg leading-snug">{texte ?? element.texte}</p>}
+      <Consigne texte={texte ?? element.consigne ?? element.texte} />
+      {element.encart && <CadreExplicatif texte={element.encart} className="mt-3" />}
+      {explication && <CadreExplicatif texte={explication} className="mt-3" />}
       <PourquoiEcran id={element.id} aide={aideDe(element, etat?.profil)} />
     </>
   );
