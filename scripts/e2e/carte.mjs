@@ -121,8 +121,15 @@ async function ouvrir(opts) {
 // ---------- Clavier et lecteur d'écran : groupes, réponse enregistrée ----------
 {
   const { ctx, page, valeur } = await ouvrir({ viewport: { width: 1024, height: 768 } });
-  await page.getByRole("button", { name: "Océanie" }).click();
-  verifier(await page.getByRole("button", { name: "Océanie" }).getAttribute("aria-pressed") === "true", "groupe : Océanie pas coché");
+  // Refonte, bloc 1 : les régions ne sont plus affichées ; elles restent au clavier et apparaissent au focus.
+  const oceanie = page.getByRole("button", { name: "Océanie", exact: true });
+  const regions = page.locator("fieldset").filter({ has: oceanie });
+  verifier((await regions.boundingBox()).width <= 1, "groupe : régions encore affichées sans focus");
+  await oceanie.focus();
+  verifier((await regions.boundingBox()).width > 40, "groupe : régions invisibles au focus");
+  await page.keyboard.press("Enter");
+  verifier(await oceanie.getAttribute("aria-pressed") === "true", "groupe : Océanie pas coché");
+  verifier(await page.getByRole("button", { name: "Retirer Océanie" }).isVisible(), "groupe : région choisie absente de la liste des zones");
   verifier((await page.locator("#carte-resume").getAttribute("aria-live")) === "polite", "texte vivant : pas d'aria-live");
   verifier((await page.locator("#carte-resume").innerText()).includes("Australie"), "groupe : Australie absente du texte");
   const attendu = await valeur();

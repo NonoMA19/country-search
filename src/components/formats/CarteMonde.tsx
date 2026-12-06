@@ -232,7 +232,7 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
         </ul>
       )}
 
-      <fieldset className="sr-only focus-within:not-sr-only focus-within:mt-4">
+      <fieldset className="min-w-0 sr-only focus-within:not-sr-only focus-within:mt-4">
         <legend className="font-medium">Au clavier, choisis une ou plusieurs régions</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {el.groupes.map((g) => {
