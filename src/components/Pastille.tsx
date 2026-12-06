@@ -2,16 +2,19 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ExternalLink, X } from "lucide-react";
+import { ExternalLink, Info, X } from "lucide-react";
+import InfoBulle from "@/components/InfoBulle";
 import { CONTACT_EMAIL } from "@/config";
 import { EXPLICATION_TYPE, LIBELLE_TYPE, dateFr, type Preuve } from "@/lib/donnees";
 
+// Refonte, bloc 8 : un même style cliquable pour toutes les pastilles (fond violet clair, bordure violette, petit ⓘ),
+// le nom dit le niveau de preuve. « À vérifier » garde une bordure en pointillés.
 const STYLE: Record<Preuve["type"], string> = {
-  officiel: "bg-violet text-blanc",
-  "donnee-ouverte": "bg-violet-doux text-encre",
-  "notre-avis": "border border-bord bg-blanc text-encre",
-  temoignages: "border border-violet bg-blanc text-violet",
-  "a-verifier": "border border-dashed border-bord-champ text-encre-douce",
+  officiel: "border-violet",
+  "donnee-ouverte": "border-violet",
+  "notre-avis": "border-violet",
+  temoignages: "border-violet",
+  "a-verifier": "border-dashed border-bord-champ text-encre-douce",
 };
 
 const MOTIFS = ["Lien cassé", "Information fausse", "Information dépassée", "Autre"];
@@ -30,7 +33,8 @@ const nommer = (urls: string[]) =>
     return { url, nom: memes.length > 1 ? `${nom} (${memes.indexOf(url) + 1})` : nom };
   });
 
-// Une pastille (Officiel, Donnée ouverte, Notre avis). Un tap ouvre la preuve.
+// Une pastille (Officiel, Donnée ouverte, Notre avis). Survol ou focus au clavier : une infobulle dit ce que veut dire
+// ce niveau de preuve. Clic ou toucher : la fenêtre de la preuve (source, date, lien), comme avant.
 // La fenêtre est placée à la fin de la page (portail) : une pastille vit souvent
 // dans un paragraphe, et un paragraphe ne peut pas contenir de bloc.
 // « contexte » complète le nom lu par les lecteurs d'écran : toutes les pastilles ne s'appellent pas « Officiel ».
@@ -38,15 +42,16 @@ export default function Pastille({ preuve, pays, contexte }: { preuve: Preuve; p
   const [ouvert, setOuvert] = useState(false);
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOuvert(true)}
-        className={`relative ml-1 inline-flex min-h-7 items-center rounded-full max-w-full px-2.5 text-left align-middle text-[13px] font-semibold after:absolute after:-inset-x-2 after:-inset-y-2 after:content-[''] ${STYLE[preuve.type]}`}
-        aria-label={`${libelle(preuve)} : voir la preuve pour ${contexte ?? preuve.titre}${pays ? `, ${pays}` : ""}`}
-        aria-haspopup="dialog"
+      <InfoBulle
+        contenu={<><span className="font-semibold">{libelle(preuve)}{"\u00a0"}: </span>{EXPLICATION_TYPE[preuve.type]} Ouvre-la pour voir la source et la date.</>}
+        activer={() => setOuvert(true)}
+        haspopup="dialog"
+        className={`pastille-preuve relative ml-1 inline-flex min-h-7 max-w-full items-center gap-1 rounded-full border bg-violet-doux px-2.5 text-left align-middle text-[13px] font-semibold text-encre after:absolute after:-inset-x-2 after:-inset-y-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet ${STYLE[preuve.type]}`}
+        ariaLabel={`${libelle(preuve)} : voir la preuve pour ${contexte ?? preuve.titre}${pays ? `, ${pays}` : ""}`}
       >
         {libelle(preuve)}
-      </button>
+        <Info aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-violet" />
+      </InfoBulle>
       {ouvert && createPortal(<Fenetre preuve={preuve} pays={pays} fermer={() => setOuvert(false)} />, document.body)}
     </>
   );

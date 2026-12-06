@@ -3,7 +3,8 @@
 import { questionnaireFini } from "@/lib/parcours";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { CircleAlert, CircleCheck, CircleHelp, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import Signe from "@/components/Signe";
 import Definition from "@/components/Definition";
 import LienOfficiel from "@/components/LienOfficiel";
 import { useSession } from "@/lib/memoire";
@@ -49,14 +50,16 @@ export function BadgeFiabilite({ f, paysId }: { f: Fiabilite; paysId?: string })
 
 function Liste({ titre, items, icone }: { titre: string; items: string[]; icone: "ok" | "non" | "?" }) {
   if (items.length === 0) return null;
-  const I = icone === "ok" ? CircleCheck : icone === "non" ? CircleAlert : CircleHelp;
+  // Refonte, bloc 8 : ✓ vert (rempli), ! orange (à remplir), ? gris (à vérifier) ; trois formes différentes.
+  const ton = icone === "ok" ? "bon" : icone === "non" ? "attention" : "neutre";
+  const couleur = icone === "ok" ? "text-succes" : icone === "non" ? "text-attention" : "text-encre-douce";
   return (
     <div className="mt-3">
       <p className="text-sm font-semibold">{titre}</p>
       <ul className="mt-1 space-y-1">
         {items.map((t) => (
           <li key={t} className="flex items-start gap-2 text-sm leading-snug">
-            <I aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 ${icone === "ok" ? "text-violet" : "text-encre-douce"}`} />
+            <Signe ton={ton} className={`mt-0.5 h-4 w-4 ${couleur}`} />
             <span className="min-w-0">{t}</span>
           </li>
         ))}

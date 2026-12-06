@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { DUREE_REVELATION, useFlip } from "@/lib/animation";
-import { ArrowUp, BadgeCheck, ChevronDown, CircleAlert, CircleCheck, DoorOpen, Download, FileCheck, FolderOpen, Hourglass, Lock, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowUp, BadgeCheck, ChevronDown, CircleAlert, DoorOpen, Download, FileCheck, FolderOpen, Hourglass, Lock, RotateCcw, Sparkles } from "lucide-react";
 import { AvecDefinitions } from "@/components/Definition";
 import Drapeau from "@/components/Drapeau";
 import EffacerReponses from "@/components/EffacerReponses";
 import { ErreurPdf } from "@/components/BoutonDossier";
 import Chargement from "@/components/Chargement";
 import Pastille from "@/components/Pastille";
+import Signe from "@/components/Signe";
 import PiedDePage from "@/components/PiedDePage";
 import SyntheseProfil from "@/components/SyntheseProfil";
 import Departage, { type EtatDepartage } from "@/components/resultat/Departage";
@@ -31,12 +32,14 @@ import { prochainAffiner, questionnaireFini, resultatProvisoire } from "@/lib/pa
 import { portrait, portraitComplet } from "@/lib/portrait";
 import { syntheseProfil } from "@/lib/profil";
 
+// Refonte, bloc 8 : vert = porte ouverte pour toi, orange = conditions ou difficile, rouge = fermée (bloquant).
+// Chaque badge garde son icône et son libellé : la couleur n'est jamais seule.
 const STYLE_BADGE: Record<Badge, string> = {
-  nationalite: "bg-violet text-blanc",
-  ouverte: "bg-violet text-blanc",
-  conditions: "bg-violet-doux text-encre",
-  difficile: "bg-encre text-blanc",
-  fermee: "border border-bord bg-canvas text-encre",
+  nationalite: "border border-succes-vif bg-succes-doux text-succes",
+  ouverte: "border border-succes-vif bg-succes-doux text-succes",
+  conditions: "border border-attention-vif bg-attention-doux text-attention",
+  difficile: "border border-attention-vif bg-attention-doux text-attention",
+  fermee: "border border-erreur-vif bg-erreur-doux text-erreur",
 };
 const ICONE_BADGE = { nationalite: BadgeCheck, ouverte: DoorOpen, conditions: FileCheck, difficile: Hourglass, fermee: Lock };
 
@@ -53,8 +56,8 @@ export function BadgePorte({ badge, petit = false }: { badge: Badge; petit?: boo
 function Affirmation({ texte, preuve, pays, icone }: { texte: string; preuve: Preuve | null; pays: string; icone?: "pour" | "contre" }) {
   return (
     <li className="flex items-start gap-2 leading-snug">
-      {icone === "pour" && <CircleCheck aria-hidden="true" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-violet" />}
-      {icone === "contre" && <CircleAlert aria-hidden="true" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-encre-douce" />}
+      {icone === "pour" && <Signe ton="bon" className="mt-0.5 h-4.5 w-4.5 text-succes" />}
+      {icone === "contre" && <Signe ton="attention" className="mt-0.5 h-4.5 w-4.5 text-attention" />}
       <span className="min-w-0">
         {icone && <span className="sr-only">{icone === "pour" ? "Point fort : " : "Point faible : "}</span>}
         {texte}
@@ -196,7 +199,7 @@ function CartePays({ ligne, rang, egalite, etat, points, budget, provisoire = fa
         </summary>
         <div className="px-4 pb-4">
           <section className="mt-1">
-            <h4 className="font-semibold">Tes critères, valeur par valeur</h4>
+            <h4 className="font-semibold">Chiffres clés</h4>
             <Mesures ligne={ligne} etat={etat} />
             {ligne.neutres.length > 0 && (
               <p className="mt-2 text-sm text-encre-douce">Compté à 50 % faute de donnée vérifiée : {ligne.neutres.map((m) => mesures[m]?.court ?? m).join(", ")}.</p>
