@@ -11,7 +11,7 @@ export const EXPLICATIONS: Record<FamilleFormat, string> = {
   swipe: "**Une carte à la fois.**\nTu peux aussi toucher les boutons ✕ et ✓ sous la carte.",
   echelle: "Choisis **A** ou **B**, puis la force de ton choix.\n« Plutôt » pèse **deux fois plus** que « Un peu ».",
   aveugle: "Les **noms sont cachés** : choisis sur ces repères seuls.\nUne barre **verte** veut dire « bon pour toi ». Une barre violette, une affaire de goût.",
-  limites: "Pour chaque situation, dis si ça te gêne.\nUne limite ne retire **aucun pays** : elle le rend **moins accessible** pour toi.",
+  limites: "Dis si ça te gênerait.\nUne limite ne retire **aucun pays** : elle le rend **moins accessible** pour toi.",
 };
 
 export function familleDe(el: Element): FamilleFormat | null {
@@ -19,7 +19,8 @@ export function familleDe(el: Element): FamilleFormat | null {
     case "classement": return "classement";
     case "swipe": return "swipe";
     case "blind-test": return "aveugle";
-    case "tri-limites": return "limites";
+    // La distance en trois cartes illustrées n'a pas de boutons : elle a son propre encart (content/quiz.json).
+    case "tri-limites": return el.cartes ? null : "limites";
     case "dilemme": return el.echelle ? "echelle" : null;
     default: return null;
   }

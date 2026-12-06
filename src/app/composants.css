@@ -184,6 +184,21 @@
   .ton-bon { --ton-vif: var(--succes-vif); --ton-texte: var(--succes); --ton-doux: var(--succes-doux); }
   .ton-attention { --ton-vif: var(--attention-vif); --ton-texte: var(--attention); --ton-doux: var(--attention-doux); }
   .ton-bloquant { --ton-vif: var(--erreur-vif); --ton-texte: var(--erreur); --ton-doux: var(--erreur-doux); }
+  /* Les trois réponses d'une limite (refonte, bloc 6) : grandes, pleine largeur au téléphone, une forme et une couleur
+     vive par réponse (vert, orange, rouge). Choisie : fond vif, texte blanc en gras d'au moins 19 px (texte large, 3:1). */
+  .bouton-limite {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3.5rem; padding: 0.5rem 0.75rem;
+    border: 2px solid var(--bord); border-radius: var(--rayon-bouton);
+    background: var(--blanc); color: var(--encre);
+    font-size: 1.1875rem; line-height: 1.2; font-weight: 700; text-align: center;
+    white-space: nowrap; hyphens: none;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  .bouton-limite svg { color: var(--ton-texte); }
+  .bouton-limite:hover { border-color: var(--ton-vif); }
+  .bouton-limite[aria-pressed="true"] { background: var(--ton-vif); border-color: var(--ton-vif); color: var(--blanc); }
+  .bouton-limite[aria-pressed="true"] svg { color: var(--blanc); }
   .ton-neutre { --ton-vif: var(--violet); --ton-texte: var(--encre-douce); --ton-doux: var(--canvas); }
   .statut-ok { background: var(--succes-doux); color: var(--succes); }
   .statut-attention { background: var(--attention-doux); color: var(--attention); }
@@ -285,7 +300,7 @@
 
 /* Mode contraste forcé : la sélection et l'état désactivé restent visibles. */
 @media (forced-colors: active) {
-  .carte-reponse[aria-pressed="true"], .carte-reponse[aria-checked="true"] { outline: 3px solid Highlight; }
+  .carte-reponse[aria-pressed="true"], .carte-reponse[aria-checked="true"], .bouton-limite[aria-pressed="true"] { outline: 3px solid Highlight; }
   .carte-reponse[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
   .btn-principal { border: 1px solid ButtonText; }
 }
