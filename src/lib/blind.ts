@@ -5,30 +5,44 @@ import { BLIND_UNIVERSELS, objetReponse } from "./elements";
 import { hacher, mesureClassante, valeurLisible, type Etat } from "./moteur";
 import { etatAvant, topCourant } from "./parcours";
 
-// Un fait : le nom du thème, une jauge (la note de 1 à 5), un emoji et quelques mots simples (« Hiver frais, 4 °C »).
+// Un fait : le nom du thème, une jauge (la note de 1 à 5), un emoji et un ou deux mots (« Très sûr », « Abordable »).
 // universel : le vert veut dire « bon pour toi » (voir BLIND_UNIVERSELS) ; sinon la jauge est neutre (une affaire de goût).
 export type FaitBlind = { mesure: string; theme: string; valeur: string; emoji: string; note: number | null; universel: boolean };
 export const THEME_BLIND: Record<string, string> = {
   prix: "Coût de la vie", emploi: "Chômage des jeunes", securite: "Sécurité", heures: "Charge de travail", langue: "Langue au quotidien",
   hiver: "Hiver", ete: "Été", vol: "Distance", soleil: "Soleil", "grande-ville": "Grandes villes", nature: "Nature",
 };
+// Le même emoji que le critère partout où il apparaît (cartes « Ce qui compte pour toi », content/quiz.json, envies).
+// La charge de travail reprend celui de l'envie « Équilibre vie pro et vie perso ». L'été n'a pas d'envie : thermomètre.
 const EMOJI_FAIT: Record<string, string> = {
   prix: "pig-face", emploi: "briefcase", hiver: "snowflake", ete: "thermometer", securite: "shield", vol: "airplane",
-  heures: "mantelpiece-clock", "grande-ville": "cityscape", nature: "evergreen-tree", langue: "speech-balloon", soleil: "sun",
+  heures: "person-in-lotus-position", "grande-ville": "cityscape", nature: "evergreen-tree", langue: "speech-balloon", soleil: "sun",
 };
-const arrondi = (n: number) => Math.round(n).toLocaleString("fr-FR");
+// Refonte, bloc 5 : un ou deux mots par niveau de note (1 à 5), tirés des étiquettes de content/criteres.json, sans
+// comparaison avec la France ni chiffre. Le niveau reste celui du calcul : seuls les mots changent.
+const MOTS_COURTS: Record<string, string[]> = {
+  prix: ["Très cher", "Cher", "Prix moyens", "Abordable", "Très abordable"],
+  emploi: ["Très élevé", "Élevé", "Moyen", "Faible", "Très faible"],
+  securite: ["Risqué", "Peu sûr", "Moyenne", "Sûr", "Très sûr"],
+  heures: ["Très lourde", "Lourde", "Moyenne", "Plutôt légère", "Légère"],
+  langue: ["Très éloignée", "Alphabet latin", "Anglais", "Proche", "Français"],
+  hiver: ["Très froid", "Froid", "Frais", "Doux", "Chaud"],
+  ete: ["Frais", "Tempéré", "Chaud", "Très chaud", "Étouffant"],
+  vol: ["Très loin", "Loin", "Assez loin", "Proche", "Très proche"],
+  soleil: ["Très peu", "Peu", "Moyen", "Ensoleillé", "Très ensoleillé"],
+  "grande-ville": ["Aucune", "Peu", "Taille humaine", "Plusieurs", "Métropoles"],
+  nature: ["Très loin", "Limitée", "Accessible", "Proche", "Aux portes"],
+};
+const noteDe = (pays: string, m: string) => { const n = notes[pays]?.[m]; return n?.statut === "verifie" && typeof n.note === "number" ? n.note : null; };
 function faitSimple(paysId: string, m: string, etat: Etat): string {
   const v = valeurLisible(paysId, m, etat.profil);
   if (!v) return "À vérifier";
-  const x = notes[paysId]?.[m]?.valeur;
-  if (m === "vol" && typeof x === "number") return `${v.mot}, ${arrondi(x)}\u00a0h de vol`;
-  if ((m === "hiver" || m === "ete") && typeof x === "number") return `${v.mot}, ${arrondi(x)}\u00a0°C`;
-  if (m === "prix") return v.mot.replace("que la France", "qu’en France").replace("ceux de la France", "ceux de France");
-  return v.mot;
+  if (v.mot === "Tu parles la langue") return "Déjà parlée";
+  const n = noteDe(paysId, m);
+  return (n && MOTS_COURTS[m]?.[n - 1]) || v.mot;
 }
 export type CarteBlind = { pays: string; faits: FaitBlind[] };
 
-const noteDe = (pays: string, m: string) => { const n = notes[pays]?.[m]; return n?.statut === "verifie" && typeof n.note === "number" ? n.note : null; };
 
 export function paysBlind(el: BlindTest, etat: Etat): { pays: string[]; mesures: string[] } {
   const deja = objetReponse(etat.reponses[el.id]);

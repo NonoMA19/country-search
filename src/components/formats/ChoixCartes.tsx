@@ -37,7 +37,7 @@ function Tuile({ o, actif, desactive, onClick, onRefus, idBase, classe = "" }: {
         {o.emoji ? <Emoji nom={o.emoji} className="h-6 w-6 min-[400px]:h-7 min-[400px]:w-7" /> : <Icone nom={o.icone ?? "circle-help"} className="h-5 w-5 text-violet" />}
       </span>
       <span className="min-w-0 flex-1">
-        <span id={idBase} lang="fr" className="block text-sm leading-tight font-semibold hyphens-auto [overflow-wrap:normal]">{o.label}</span>
+        <span id={idBase} lang="fr" className="block text-sm leading-tight font-semibold [overflow-wrap:normal]">{o.label}</span>
         {(o.phrase || o.indispo) && <span id={`${idBase}-d`} className="carte-texte mt-0.5 block text-xs leading-snug text-encre-douce">{o.indispo ?? o.phrase}</span>}
       </span>
       {actif && (

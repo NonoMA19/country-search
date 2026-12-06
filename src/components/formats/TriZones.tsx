@@ -26,7 +26,9 @@ function CartesATouchers({ element: el, valeur, repondre, passer, libellePasser,
   return (
     <>
       <EnTete element={el} titreId={titreId} />
-      <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="group" aria-labelledby={titreId ?? "titre-ecran"}>
+      {/* Refonte, bloc 7 : cartes de hauteur fixe, emoji et titre toujours au même endroit (la ligne « Enrichit ton portrait »
+          a sa place réservée en bas) ; 2 par ligne au téléphone, 3 ensuite, et la dernière ligne incomplète est centrée. */}
+      <div className="mt-5 flex flex-wrap justify-center gap-2.5" role="group" aria-labelledby={titreId ?? "titre-ecran"}>
         {el.cartes.map((c) => {
           const actif = choix.includes(c.id);
           const bloque = plein && !actif;
@@ -34,10 +36,11 @@ function CartesATouchers({ element: el, valeur, repondre, passer, libellePasser,
           const portrait = !c.mesures.length || !c.mesures.every(mesureClassante);
           return (
             <button key={c.id} type="button" data-option aria-pressed={actif} aria-disabled={bloque || undefined} onClick={() => basculer(c.id)}
-              className={`carte-reponse min-h-28 items-center justify-center gap-2 px-2 py-3 text-center ${FOCUS}`}>
-              {c.emoji && <Emoji nom={c.emoji} className="h-10 w-10" />}
-              <span lang="fr" className="text-sm leading-tight font-semibold hyphens-auto">{c.label}</span>
-              {portrait && <span className="text-xs leading-tight text-encre-douce">Enrichit ton portrait</span>}
+              className={`carte-reponse h-32 w-[calc((100%-0.625rem)/2)] items-center justify-start gap-2 px-2 pt-4 pb-8 text-center sm:w-[calc((100%-1.25rem)/3)] ${FOCUS}`}>
+              <span className="flex h-10 items-center">{c.emoji && <Emoji nom={c.emoji} className="h-10 w-10" />}</span>
+              {/* Un mot composé (« femmes-hommes ») ne se coupe pas à son trait d'union. */}
+              <span className="text-sm leading-tight font-semibold">{c.label.split(" ").map((m, k) => <span key={k}>{k > 0 && " "}{m.includes("-") ? <span className="whitespace-nowrap">{m}</span> : m}</span>)}</span>
+              {portrait && <span className="absolute inset-x-2 bottom-3 text-xs leading-tight text-encre-douce">Enrichit ton portrait</span>}
               {actif && (
                 <span aria-hidden="true" className="absolute top-2 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-violet">
                   <Check className="h-3.5 w-3.5 text-blanc" strokeWidth={3} />
@@ -77,7 +80,7 @@ function Zones({ element: el, valeur, repondre, passer, libellePasser, titreId }
                   return (
                     <button key={z.id} type="button" aria-pressed={actif} lang="fr"
                       onClick={() => setChoix((x) => { const y = { ...x }; if (actif) delete y[c.id]; else y[c.id] = z.id; return y; })}
-                      className={`carte-reponse min-h-12 min-w-0 items-center justify-center rounded-xl px-0.5 text-center text-[13px] leading-tight font-semibold hyphens-auto min-[360px]:text-sm ${actif && z.id === "indispensable" ? "border-encre bg-encre text-canvas shadow-none" : ""} ${FOCUS}`}>
+                      className={`carte-reponse min-h-12 min-w-0 items-center justify-center rounded-xl px-0.5 text-center text-[13px] leading-tight font-semibold min-[360px]:text-sm ${actif && z.id === "indispensable" ? "border-encre bg-encre text-canvas shadow-none" : ""} ${FOCUS}`}>
                       {z.label}
                     </button>
                   );

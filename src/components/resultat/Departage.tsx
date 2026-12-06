@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { Scale } from "lucide-react";
 import Drapeau from "@/components/Drapeau";
 import { CarteDilemme } from "@/components/formats/Dilemme";
-import { bilanDepartage, comparer, encoreEgalite, MAX_DEPARTAGE, prochainDepartage, raisonDepartage, reflexionDuo, repondre, sceneDe, type Etat, type Ligne } from "@/lib/moteur";
+import { mesures } from "@/lib/donnees";
+import { bilanDepartage, CATEGORIES, categorieDe, comparer, encoreEgalite, MAX_DEPARTAGE, prochainDepartage, raisonDepartage, reflexionDuo, repondre, sceneDe, type Etat, type Ligne } from "@/lib/moteur";
 
 // L'état du départage, gardé par la page résultat le temps de la visite.
 export type EtatDepartage =
@@ -17,44 +18,69 @@ const BOUTON = "w-full lg:w-auto lg:px-6";
 
 // Les deux pays côte à côte, sans nouveau calcul : une ligne par critère qui compte pour toi,
 // la vraie valeur de chaque pays, et au centre une barre qui part du milieu vers le pays qui gagne.
+// Refonte, bloc 8 : les lignes sont rangées sous les mêmes titres que les points forts (Travailler, Vivre, Culture au
+// travail), chaque jauge a une courte question pour titre, et une légende dit ce que montrent le trait et la barre.
+// Ce qu'ils montrent, lu dans le code : le trait du milieu = égalité ; la barre va vers le pays dont la note est la plus
+// proche de ce que tu veux (écart d'« accord » de comparer, src/lib/moteur.ts), sa longueur est cet écart (la moitié de la
+// piste au plus).
 function Comparaison({ la, lb, etat }: { la: Ligne; lb: Ligne; etat: Etat }) {
   const { lignes, synthese } = comparer(la, lb, etat);
   const valeur = (v: { valeur: string | null; mot: string } | null) => (v ? (v.valeur ? `${v.valeur} · ${v.mot}` : v.mot) : "Pas de donnée");
-  const qui = (ecart: number | null) => (ecart === null ? "Non comparable : une donnée manque d’un côté" : Math.abs(ecart) < 1e-9 ? "Égalité" : `${ecart > 0 ? la.pays.nom : lb.pays.nom} gagne`);
+  const qui = (ecart: number | null) => (ecart === null ? "Non comparable : une donnée manque d’un côté" : Math.abs(ecart) < 1e-9 ? "Égalité" : `${ecart > 0 ? la.pays.nom : lb.pays.nom} gagne`);
+  const question = (mesure: string, libelle: string) => {
+    const sujet = mesures[mesure]?.sujet;
+    return sujet ? `Qui gagne sur ${sujet}\u00a0?` : `${libelle}\u00a0: qui gagne\u00a0?`;
+  };
+  const sections = CATEGORIES.map((c) => ({ ...c, lignes: lignes.filter((x) => categorieDe(x.mesure) === c.id) })).filter((c) => c.lignes.length);
   return (
     <div className="mt-4 overflow-hidden rounded-2xl border border-bord bg-blanc">
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 border-b border-bord px-4 py-3 text-sm font-semibold">
         <span className="flex min-w-0 items-center gap-2"><Drapeau iso2={la.pays.iso2} className="h-4 w-6" /><span className="break-words">{la.pays.nom}</span></span>
         <span className="flex min-w-0 items-center justify-end gap-2 text-right"><span className="break-words">{lb.pays.nom}</span><Drapeau iso2={lb.pays.iso2} className="h-4 w-6" /></span>
       </div>
-      <ul className="divide-y divide-bord">
-        {lignes.map((x) => {
-          const largeur = `${Math.round(Math.min(1, Math.abs(x.ecart ?? 0)) * 50)}%`;
-          return (
-            <li key={x.mesure} className="px-4 py-3">
-              <p className="sr-only">{x.libelle} : {la.pays.nom}, {valeur(x.a)} ; {lb.pays.nom}, {valeur(x.b)}. {qui(x.ecart)}.{x.france ? ` Pour comparer, ${x.france}.` : ""}</p>
-              <div aria-hidden="true">
-                <p className="text-center text-sm font-semibold">{x.libelle}{x.priorite && <span className="font-normal text-encre-douce"> · priorité</span>}</p>
-                <div className="mt-1.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 text-sm leading-snug">
-                  <span className="min-w-0 break-words">{valeur(x.a)}</span>
-                  <span className="min-w-0 text-right break-words">{valeur(x.b)}</span>
-                </div>
-                <div className="relative mt-2 h-2.5 rounded-full bg-canvas">
-                  <span className="absolute top-[-3px] left-1/2 h-4 w-px bg-encre-douce" />
-                  {x.ecart === null ? (
-                    <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 rounded bg-blanc px-1 text-[11px] leading-none whitespace-nowrap text-encre-douce">non comparable</span>
-                  ) : Math.abs(x.ecart) < 1e-9 ? (
-                    <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 rounded bg-blanc px-1 text-[11px] leading-none text-encre-douce">égalité</span>
-                  ) : (
-                    <span className="jauge absolute top-0 h-full rounded-full bg-violet" style={x.ecart > 0 ? { right: "50%", width: largeur } : { left: "50%", width: largeur }} />
-                  )}
-                </div>
-                {x.france && <p className="mt-1.5 text-center text-xs text-encre-douce">{x.france}</p>}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      {/* La légende : un exemple de jauge, puis ce que veulent dire le trait et la barre. */}
+      <div className="border-b border-bord bg-canvas px-4 py-3 text-sm leading-snug">
+        <div aria-hidden="true" className="relative mx-auto h-2.5 max-w-48 rounded-full bg-bord">
+          <span className="absolute top-[-4px] left-1/2 h-[18px] w-0.5 -translate-x-1/2 bg-encre" />
+          <span className="absolute top-0 right-1/2 h-full w-[30%] rounded-full bg-violet" />
+        </div>
+        <p className="mt-2"><strong>Le trait du milieu</strong> : les deux pays se valent.</p>
+        <p><strong>La barre</strong> part du milieu vers le pays qui te correspond le mieux. Plus elle est longue, plus l’écart est grand.</p>
+      </div>
+      {sections.map((sec) => (
+        <section key={sec.id} aria-labelledby={`comparaison-${sec.id}`}>
+          <h4 id={`comparaison-${sec.id}`} className="border-b border-bord px-4 pt-4 pb-2 text-base font-bold">{sec.nom}</h4>
+          <ul className="divide-y divide-bord">
+            {sec.lignes.map((x) => {
+              const largeur = `${Math.round(Math.min(1, Math.abs(x.ecart ?? 0)) * 50)}%`;
+              return (
+                <li key={x.mesure} className="px-4 py-3">
+                  <p className="sr-only">{question(x.mesure, x.libelle)} {la.pays.nom}, {valeur(x.a)} ; {lb.pays.nom}, {valeur(x.b)}. {qui(x.ecart)}.{x.france ? ` Pour comparer, ${x.france}.` : ""}</p>
+                  <div aria-hidden="true">
+                    <p className="text-center text-sm font-semibold">{question(x.mesure, x.libelle)}{x.priorite && <span className="font-normal text-encre-douce"> · priorité</span>}</p>
+                    <div className="mt-1.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 text-sm leading-snug">
+                      <span className="min-w-0 [overflow-wrap:normal]">{valeur(x.a)}</span>
+                      <span className="min-w-0 text-right [overflow-wrap:normal]">{valeur(x.b)}</span>
+                    </div>
+                    <div className="relative mt-2 h-2.5 rounded-full bg-bord">
+                      <span className="absolute top-[-4px] left-1/2 h-[18px] w-0.5 -translate-x-1/2 bg-encre" />
+                      {x.ecart === null ? (
+                        <span className="absolute top-3.5 left-1/2 -translate-x-1/2 px-1 text-xs whitespace-nowrap text-encre-douce">non comparable</span>
+                      ) : Math.abs(x.ecart) < 1e-9 ? (
+                        <span className="absolute top-3.5 left-1/2 -translate-x-1/2 px-1 text-xs whitespace-nowrap text-encre-douce">égalité</span>
+                      ) : (
+                        <span className="jauge absolute top-0 h-full rounded-full bg-violet" style={x.ecart > 0 ? { right: "50%", width: largeur } : { left: "50%", width: largeur }} />
+                      )}
+                    </div>
+                    {(x.ecart === null || Math.abs(x.ecart) < 1e-9) && <div className="h-4" />}
+                    {x.france && <p className="mt-1.5 text-center text-xs text-encre-douce">{x.france}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
       <div className="border-t border-bord px-4 py-3">
         <p className="font-medium">{synthese}</p>
         <p className="mt-1 text-sm text-encre-douce">À toi de voir ce qui compte le plus.</p>

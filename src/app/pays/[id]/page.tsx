@@ -97,7 +97,7 @@ function CarteSecteurs({ c, paysId, nomPays }: { c: Critere; paysId: string; nom
           <li key={o.id} className="flex items-center gap-3 rounded-xl bg-canvas px-3 py-2">
             {o.emoji && <Emoji nom={o.emoji} className="h-7 w-7" />}
             <span className="min-w-0 flex-1 leading-snug">
-              <span lang="fr" className="block text-sm font-semibold hyphens-auto">{o.label}</span>
+              <span lang="fr" className="block text-sm font-semibold">{o.label}</span>
               <span className={`text-sm ${ok ? "" : "text-encre-douce"}`}>{mot}</span>
               <Pastille preuve={preuveMesure(paysId, m!.id)} pays={nomPays} contexte={o.label} />
             </span>

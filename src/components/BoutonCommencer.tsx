@@ -11,15 +11,16 @@ const PLEIN = "btn-principal w-full px-8 sm:w-auto";
 const VIDE = "btn-secondaire w-full px-8 sm:w-auto";
 
 // Si un quiz est déjà entamé dans ce navigateur, on le dit au lieu de le reprendre en silence, et on propose de l'effacer.
-export default function BoutonCommencer() {
+// centre : l'accueil (refonte, bloc 9) centre les boutons et le texte.
+export default function BoutonCommencer({ centre = false }: { centre?: boolean }) {
   const session = useSession();
   const router = useRouter();
   const entame = quizEntame(session);
   const [efface, setEfface] = useState(false);
   return (
-    <div>
+    <div className={centre ? "flex w-full flex-col items-center text-center" : undefined}>
       {entame ? (
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className={`flex w-full flex-col gap-3 sm:flex-row ${centre ? "sm:w-auto sm:justify-center" : ""}`}>
           <Link href="/quiz" className={PLEIN}>Reprendre mon quiz</Link>
           <button type="button" onClick={() => { recommencer(); router.push("/quiz"); }} className={VIDE}>Recommencer</button>
         </div>

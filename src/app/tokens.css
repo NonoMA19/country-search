@@ -21,12 +21,15 @@
   --jaune-fonce: #8A6508;
   --bleu-fonce: #26739A;
   --encre-douce: #615C80;
-  --succes: #176B4B;
-  --attention: #87521C;
-  --erreur: #A33E42;
-  --succes-doux: #E5F3EC;
-  --attention-doux: #FBF0E2;
-  --erreur-doux: #FBEAEA;
+  --succes-vif: #10A05D;
+  --attention-vif: #E86306;
+  --erreur-vif: #F04438;
+  --succes: #0D7F4A;
+  --attention: #B94E05;
+  --erreur: #D61D10;
+  --succes-doux: #E6F7EE;
+  --attention-doux: #FEF1DE;
+  --erreur-doux: #FEEBE9;
   --bord: #E4E1EE;
   --bord-champ: #908AAE;
 }

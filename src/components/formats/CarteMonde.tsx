@@ -51,7 +51,9 @@ function liste(ids: string[]): string {
 // « Où te vois-tu vivre ? » : un planisphère où l'on place jusqu'à 3 zones (un centre et un rayon réel en km).
 // Souris : un cercle fantôme suit le curseur, les pays dedans s'éclairent ; un clic le pose.
 // Doigt : on touche, l'aperçu suit le doigt, le cercle se pose au relâchement. Le bord (ou sa poignée) se glisse pour changer le rayon.
-// Clavier et lecteur d'écran : les 6 groupes de pays font la même chose.
+// Clavier et lecteur d'écran : les 6 groupes de pays font la même chose. Refonte (bloc 1) : ils ne sont plus montrés à
+// l'écran (la carte suffit au doigt et à la souris), mais restent dans la page pour le lecteur d'écran et apparaissent
+// dès qu'ils reçoivent le focus au clavier. Une région choisie reste visible dans la liste de tes zones, avec sa croix.
 export default function CarteMonde({ element: el, etat, valeur, repondre, passer, libellePasser, titreId }: PropsFormat<TCarte>) {
   const depart = Array.isArray(valeur) ? (valeur as string[]) : [];
   const [cercles, setCercles] = useState<Cercle[]>(() => depart.map(lireCercle).filter((c): c is Cercle => !!c));
@@ -148,7 +150,7 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
 
   // ---------- Le texte vivant ----------
   let resume: string;
-  if (!aUneZone) resume = "Pas encore de zone. Touche la carte pour placer la première, ou choisis une région plus bas.";
+  if (!aUneZone) resume = "Pas encore de zone.";
   else if (dansZone.length) resume = `${dansZone.length} pays de notre base dans ta zone${" "}: ${liste(dansZone)}.`;
   else {
     // Aucun pays : on dit le plus proche du bord d'une zone, sans bloquer.
@@ -199,8 +201,6 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
         </svg>
         <p className="mt-1 text-xs text-encre-douce">
           Carte : Natural Earth (domaine public). Un point = la ville de référence d’un pays de notre base.
-          <span className="hidden pointeur-fin:inline"> Clique pour placer une zone ; glisse son bord pour changer le rayon.</span>
-          <span className="pointeur-fin:hidden"> Touche et glisse pour placer une zone ; glisse son bord pour changer le rayon.</span>
         </p>
       </div>
 
@@ -209,7 +209,7 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
       {message && <p role="status" className="mt-2 text-sm font-medium text-violet">{message}</p>}
       {doublon && <p className="mt-2 text-sm text-encre-douce">Ta zone contient la France et tu as choisi l’envie « Proche de la France »{" "}: elle ne donne pas de bonus en plus, la proximité compte déjà une fois.</p>}
 
-      {cercles.length > 0 && (
+      {cercles.length + groupes.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Tes zones">
           {cercles.map((c, i) => (
             <li key={`z${i}`} className={`flex items-center rounded-full border ${i === actif ? "border-violet bg-violet-doux shadow-[inset_0_0_0_1px_var(--violet)]" : "border-bord bg-blanc"}`}>
@@ -221,11 +221,19 @@ export default function CarteMonde({ element: el, etat, valeur, repondre, passer
               </button>
             </li>
           ))}
+          {el.groupes.filter((g) => groupes.includes(g.id)).map((g) => (
+            <li key={g.id} className="flex items-center rounded-full border border-bord bg-blanc">
+              <span className="py-1 pr-2 pl-4 text-sm font-medium">{g.label}</span>
+              <button type="button" onClick={() => basculerGroupe(g.id)} aria-label={`Retirer ${g.label}`} className={`flex h-11 w-11 items-center justify-center rounded-r-full text-encre-douce hover:text-encre ${FOCUS}`}>
+                <X aria-hidden="true" className="h-4 w-4" />
+              </button>
+            </li>
+          ))}
         </ul>
       )}
 
-      <fieldset className="mt-4">
-        <legend className="font-medium">Ou choisis une ou plusieurs régions</legend>
+      <fieldset className="min-w-0 sr-only focus-within:not-sr-only focus-within:mt-4">
+        <legend className="font-medium">Au clavier, choisis une ou plusieurs régions</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {el.groupes.map((g) => {
             const on = groupes.includes(g.id);
