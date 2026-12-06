@@ -10,7 +10,7 @@ export const EXPLICATIONS: Record<FamilleFormat, string> = {
   classement: "**Appuie sur une carte et glisse-la** vers le haut ou le bas.\nTu peux aussi utiliser les **flèches**.",
   swipe: "**Une carte à la fois.**\nTu peux aussi toucher les boutons ✕ et ✓ sous la carte.",
   echelle: "Choisis **A** ou **B**, puis la force de ton choix.\n« Plutôt » pèse **deux fois plus** que « Un peu ».",
-  aveugle: "Les **noms sont cachés** : choisis sur les chiffres seuls.\nUne barre **verte** veut dire « bon pour toi ». Une barre violette, une affaire de goût.",
+  aveugle: "Les **noms sont cachés** : choisis sur ces repères seuls.\nUne barre **verte** veut dire « bon pour toi ». Une barre violette, une affaire de goût.",
   limites: "Pour chaque situation, dis si ça te gêne.\nUne limite ne retire **aucun pays** : elle le rend **moins accessible** pour toi.",
 };
 

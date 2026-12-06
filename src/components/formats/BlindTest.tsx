@@ -3,26 +3,34 @@
 import { useMemo, useState } from "react";
 import { Check } from "lucide-react";
 import Drapeau from "@/components/Drapeau";
+import Emoji from "@/components/Emoji";
 import type { BlindTest as TBlind } from "@/lib/donnees";
 import { cartesBlind, paysBlind, type FaitBlind } from "@/lib/blind";
 import { pays } from "@/lib/pays";
 import { Actions, BOUTON_DISCRET, BOUTON_PLEIN, EnTete, FOCUS, type PropsFormat } from "./commun";
 
 const LETTRES = ["A", "B", "C", "D"];
-// Du rouge (défavorable pour toi) au vert (favorable), selon la note de 1 à 5. Thèmes de goût : violet neutre.
-// Les tokens foncés de la DA : 3:1 au moins sur la piste et sur blanc (npm run contraste) ; la valeur est aussi écrite à côté.
-const COULEUR_NOTE = ["bg-erreur", "bg-corail-fonce", "bg-attention", "bg-menthe-fonce", "bg-succes"];
+// Refonte, bloc 5 : du rouge vif (défavorable pour toi) au vert vif (favorable), selon la note de 1 à 5, avec deux teintes
+// intermédiaires (rouge orangé ; vert clair, car le mélange orange et vert donne un brun qui ne se lit pas). Thèmes de goût : violet (ni bon ni mauvais). Le mot écrit à droite dit toujours la même chose.
+const COULEUR_NOTE = [
+  "var(--erreur-vif)",
+  "color-mix(in oklab, var(--erreur-vif), var(--attention-vif))",
+  "var(--attention-vif)",
+  "color-mix(in oklab, var(--succes-vif) 70%, var(--blanc))",
+  "var(--succes-vif)",
+];
 
 function Jauge({ f }: { f: FaitBlind }) {
   const n = f.note ?? 0;
   return (
     <li aria-label={`${f.theme} : ${f.valeur}`} className="leading-snug">
-      <span aria-hidden="true" className="flex items-baseline justify-between gap-2">
-        <span className="text-xs font-semibold tracking-wide text-encre-douce uppercase">{f.theme}</span>
-        <span className="min-w-0 truncate text-right text-xs text-encre-douce">{f.valeur}</span>
+      <span aria-hidden="true" className="flex items-center gap-2">
+        <Emoji nom={f.emoji} className="h-5 w-5" />
+        <span className="min-w-0 flex-1 text-xs font-semibold tracking-wide text-encre-douce uppercase">{f.theme}</span>
+        <span className="shrink-0 text-right text-sm font-semibold whitespace-nowrap">{f.valeur}</span>
       </span>
       <span aria-hidden="true" className="mt-1 block h-2.5 overflow-hidden rounded-full bg-bord">
-        <span className={`block h-full rounded-full ${f.universel ? (n ? COULEUR_NOTE[n - 1] : "") : "bg-violet"}`} style={{ width: `${(n / 5) * 100}%` }} />
+        <span className={`block h-full rounded-full ${f.universel ? "" : "bg-violet"}`} style={{ width: `${(n / 5) * 100}%`, ...(f.universel && n ? { background: COULEUR_NOTE[n - 1] } : {}) }} />
       </span>
     </li>
   );
@@ -46,7 +54,7 @@ export default function BlindTest({ element: el, etat, repondre, passer, libelle
     <>
       <EnTete element={el} etat={etat} titreId={titreId} />
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-encre-douce" aria-hidden="true">
-        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-8 rounded-full" style={{ background: "linear-gradient(90deg, var(--erreur), var(--attention), var(--succes))" }} />du moins bon au meilleur pour toi</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-8 rounded-full" style={{ background: "linear-gradient(90deg, var(--erreur-vif), var(--attention-vif), var(--succes-vif))" }} />du rouge au vert : du moins bon au meilleur pour toi</span>
         <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-8 rounded-full bg-violet" />une affaire de goût</span>
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
