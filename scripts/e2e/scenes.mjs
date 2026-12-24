@@ -11,16 +11,21 @@ if (CAPTURES) fs.mkdirSync(CAPTURES, { recursive: true });
 let essais = 0, echecs = 0;
 const verifier = (ok, message) => { essais++; if (!ok) { echecs++; console.log(`ÉCHEC : ${message}`); } };
 
-// 1. Chaque pays illustré a ses trois fichiers, et chaque fichier a son pays.
+// 1. Chaque pays illustré a ses fichiers (sauf ce que sa ligne déclare absent), et chaque fichier a son pays.
 const pays = JSON.parse(fs.readFileSync("content/pays.json", "utf8"));
 const source = fs.readFileSync("src/lib/illustrations.ts", "utf8");
-const illustres = pays.filter((p) => new RegExp(`^  "?${p.id}"?: \\{`, "m").test(source));
+const ligneDe = (id) => source.match(new RegExp(`^  "?${id}"?: \\{.*$`, "m"))?.[0];
+const illustres = pays.filter((p) => ligneDe(p.id));
 const DOSSIER = "public/illustrations/pays";
+const attendus = new Set(["japon.webp", "canada.webp"]); // les prototypes s'en servent encore
 for (const p of illustres) {
-  for (const suffixe of ["", "-fond", "-branche"]) verifier(fs.existsSync(`${DOSSIER}/${p.id}${suffixe}.webp`), `${p.id}${suffixe}.webp manque`);
-  verifier(source.includes(`alt: "${p.ville} : `), `${p.id} : le texte de l'image ne commence pas par la ville de référence (${p.ville})`);
+  const ligne = ligneDe(p.id);
+  const sans = JSON.parse(ligne.match(/sansPlans: (\[[^\]]*\])/)?.[1] ?? "[]");
+  const noms = ["fond", ...(ligne.includes("sansBranche") ? [] : ["branche"]), ...[0, 1, 2, 3, 4].filter((n) => !sans.includes(n)).map((n) => `plan${n}`)];
+  for (const n of noms) { attendus.add(`${p.id}-${n}.webp`); verifier(fs.existsSync(`${DOSSIER}/${p.id}-${n}.webp`), `${p.id}-${n}.webp manque`); }
+  verifier(ligne.includes(`alt: "${p.ville} : `), `${p.id} : le texte de l'image ne commence pas par la ville de référence (${p.ville})`);
 }
-for (const f of fs.readdirSync(DOSSIER)) verifier(illustres.some((p) => p.id === f.replace(/(-fond|-branche)?\.webp$/, "")), `${f} n'est relié à aucun pays`);
+for (const f of fs.readdirSync(DOSSIER)) verifier(attendus.has(f), `${f} n'est relié à aucun pays`);
 console.log(`${illustres.length} pays illustrés sur ${pays.length}. À dessiner : ${pays.filter((p) => !illustres.includes(p)).map((p) => `${p.ville} (${p.nom})`).join(", ") || "rien"}.`);
 
 const session = JSON.parse(fs.readFileSync(process.env.SESSIONS ?? "sessions.json", "utf8")).resultat;
@@ -59,12 +64,25 @@ async function ordinateur() {
     verifier(vu.vu, `${nom} : la scène n'est pas lancée`);
     if (illustres.includes(p)) verifier(vu.largeur > 0, `${nom} : image non chargée`);
   }
-  // 3. Revenir sur un onglet rejoue l'arrivée, et tout s'arrête en moins de 5 s (hors effets liés au défilement).
-  await boutons.nth(1).click(); await page.waitForTimeout(300); await boutons.first().click(); await page.waitForTimeout(300);
+  // 3. Première rencontre (page neuve) : la caméra tourne, puis les feuilles. Au retour sur l'onglet : les feuilles seulement.
+  await page.reload({ waitUntil: "load" });
+  await boutons.first().waitFor();
+  await boutons.first().scrollIntoViewIfNeeded();
+  const nomVu = await boutons.filter({ hasText: /Royaume|Suisse|Allemagne/ }).first().locator("span").nth(1).innerText();
+  await boutons.filter({ hasText: nomVu }).first().click();
+  const scene = visible.first().locator(".scene");
+  const phase = (p, delai) => page.waitForFunction((p) => [...document.querySelectorAll("#fiche-choisie .scene")].some((s) => s.offsetParent && s.dataset.phase === p), p, { timeout: delai }).then(() => true, () => false);
+  verifier(await phase("tour", 9000), `${nomVu} : la caméra ne tourne pas`);
+  await page.waitForTimeout(1500);
+  await capture(page, "1440-tour");
+  verifier(await phase("feuilles", 9000), `${nomVu} : le tour ne finit pas sur les feuilles`);
+  await page.waitForTimeout(1200);
+  verifier(await scene.locator(".scene-decor").count() === 0, "le décor du tour n'est pas retiré");
+  await boutons.filter({ hasNotText: nomVu }).first().click(); await page.waitForTimeout(300);
+  await boutons.filter({ hasText: nomVu }).first().click();
+  verifier(await phase("retombe", 3000), "revenir sur l'onglet rejoue le tour");
   const enCours = () => page.evaluate(() => document.getAnimations().filter((a) => a.timeline === document.timeline && a.playState === "running").length);
-  verifier(await enCours() > 0, "revenir au n° 1 ne rejoue pas l'arrivée");
-  await capture(page, "1440-arrivee");
-  await page.waitForTimeout(5200);
+  await page.waitForTimeout(5400);
   verifier(await enCours() === 0, "une animation tourne encore après 5 s");
   await capture(page, "1440-pose");
   // 4. Du résultat à la fiche : la bonne ville en haut de page.
@@ -78,9 +96,18 @@ async function ordinateur() {
   await page.waitForURL(/\/pays\//);
   await page.waitForTimeout(600);
   verifier((await page.evaluate(() => window.glisse)).some((n) => n.includes("group(ville-")), "du résultat à la fiche : l'illustration ne glisse pas");
-  await page.locator(".scene[data-immediat]").waitFor();
-  verifier(await page.locator(".scene[data-immediat]").getAttribute("data-illustration") === id, "fiche pays : pas la même ville que dans le résultat");
+  await page.locator("main > .scene").waitFor();
+  verifier(await page.locator("main > .scene").getAttribute("data-illustration") === id, "fiche pays : pas la même ville que dans le résultat");
+  await page.waitForTimeout(700);
+  verifier(await page.locator("main > .scene").getAttribute("data-phase") === "retombe", "ouvrir le dossier rejoue le tour");
   verifier(await deborde(page) <= 0, "ordinateur : la fiche déborde");
+  // Un clic sur l'image de la fiche : les feuilles retombent, rien d'autre.
+  await page.waitForTimeout(5000);
+  verifier(await enCours() === 0, "fiche : une animation tourne encore");
+  await page.locator("main > .scene").click({ position: { x: 500, y: 150 } });
+  await page.waitForTimeout(200);
+  const noms = await page.evaluate(() => [...new Set(document.getAnimations().filter((a) => a.timeline === document.timeline && a.animationName && a.playState === "running").map((a) => a.animationName))]);
+  verifier(noms.length === 1 && noms[0] === "scene-chute", `clic sur l'image : ${noms.join(", ") || "rien"}`);
   await page.waitForTimeout(900);
   await capture(page, "1440-fiche");
   verifier(page.erreurs.length === 0, `ordinateur : ${page.erreurs.join(" | ")}`);
@@ -99,7 +126,7 @@ async function telephone() {
     await cartes.nth(i).evaluate((a) => scrollTo(0, a.getBoundingClientRect().top + scrollY - 90));
     const t = await page.evaluate(() => new Promise((fin) => {
       const temps = []; let avant = performance.now(); const debut = avant;
-      requestAnimationFrame(function image(n) { temps.push(n - avant); avant = n; scrollBy(0, Math.sin((n - debut) / 300) * 2); if (n - debut < 2500) requestAnimationFrame(image); else { temps.sort((a, b) => a - b); fin({ median: temps[temps.length >> 1], p95: temps[Math.floor(temps.length * 0.95)] }); } });
+      requestAnimationFrame(function image(n) { temps.push(n - avant); avant = n; scrollBy(0, Math.sin((n - debut) / 300) * 2); if (n - debut < 6000) requestAnimationFrame(image); else { temps.sort((a, b) => a - b); fin({ median: temps[temps.length >> 1], p95: temps[Math.floor(temps.length * 0.95)] }); } });
     }));
     console.log(`téléphone, carte ${i + 1} (processeur ralenti 4 fois) : ${t.median.toFixed(1)} ms entre deux images, ${t.p95.toFixed(1)} ms au pire 95 %.`);
     verifier(t.median < 25, `téléphone, carte ${i + 1} : ${t.median.toFixed(1)} ms entre deux images`);

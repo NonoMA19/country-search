@@ -220,7 +220,7 @@ export default async function PagePays({ params }: { params: Promise<{ id: strin
       <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-violet underline">Accueil</Link>
       <div aria-hidden="true" className="ambiance" style={styleTeinte(p.id)} />
       <ViewTransition name={`ville-${p.id}`} share="ville" default="none">
-        <SceneVille pays={p} immediat className="mt-2 aspect-3/2 rounded-carte-grande sm:aspect-2/1 lg:aspect-9/4" sizes="(min-width: 1152px) 1088px, 100vw" />
+        <SceneVille pays={p} tour immediat className="mt-2 aspect-3/2 rounded-carte-grande sm:aspect-2/1 lg:aspect-9/4" sizes="(min-width: 1152px) 1088px, 100vw" />
       </ViewTransition>
       <header className="relative z-1 mx-3 -mt-5 flex items-center gap-4 rounded-carte-grande border border-bord bg-blanc p-4 shadow-douce sm:mx-6 sm:p-5">
         <Drapeau iso2={p.iso2} className="h-10 w-15 sm:h-12 sm:w-18" />

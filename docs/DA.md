@@ -1802,8 +1802,10 @@ Le système visuel qui applique ces décisions est présenté sur
 Demande de Nolhan : une illustration liée au pays affiché, avec du mouvement, fluide. Cette section prévaut sur la section 12
 pour les illustrations de villes seulement.
 
-1.  **Trois plans** : la ville au fond, la branche fleurie devant, des pétales ou des feuilles qui tombent une fois.
-2.  **Rien en boucle** : tout s'arrête en moins de 5 secondes, puis suit un peu la souris et le défilement.
+1.  **Première rencontre avec un pays** : la caméra tourne autour du monument (4,6 s), s'arrête sur le dessin, puis la branche
+    fleurie arrive et des pétales ou des feuilles tombent. Le dessin est découpé en plans, comme un décor de théâtre en papier.
+2.  **Une seule fois par pays et par visite** : au retour, à l'ouverture du dossier ou au clic, seules les feuilles tombent.
+    Rien en boucle. Le pays surprise garde l'arrivée simple, sans tour de caméra.
 3.  **La page prend la lumière du pays** : une teinte pâle de la palette derrière la fiche.
 4.  **Mouvement réduit** : un simple fondu.
 5.  **La ville est celle des données** (`content/pays.json`). Liste à dessiner : `docs/illustrations-manquantes.md`.

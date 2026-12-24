@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  // 88 : les illustrations de villes restent nettes sur un écran fin (75 : tout le reste).
+  images: { qualities: [75, 88] },
   async headers() {
     return [{ source: "/:path*", headers: ENTETES }];
   },

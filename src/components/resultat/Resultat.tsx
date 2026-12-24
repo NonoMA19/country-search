@@ -165,7 +165,7 @@ function CartePays({ ligne, rang, egalite, etat, points, budget, provisoire = fa
   return (
     <article data-scene="" className="rounded-carte-grande border border-bord bg-blanc shadow-sm">
       <ViewTransition name={`ville-${p.id}`} share="ville" default="none">
-        <SceneVille pays={p} avance={avance} className="aspect-3/2 rounded-t-[17px] sm:aspect-2/1" sizes="(min-width: 1024px) 740px, (min-width: 672px) 640px, 100vw">
+        <SceneVille pays={p} tour avance={avance} className="aspect-3/2 rounded-t-[17px] sm:aspect-2/1" sizes="(min-width: 1024px) 740px, (min-width: 672px) 640px, 100vw">
           {/* Toucher l'image ouvre aussi le dossier ; au clavier et au lecteur d'écran, le bouton du bas suffit. */}
           <Link href={`/pays/${p.id}`} tabIndex={-1} aria-hidden="true" data-ouvrir="" className="absolute inset-0 z-1" />
           <p className="scene-etiquette pointer-events-none top-4 left-4 tabular-nums">N° {rang}</p>

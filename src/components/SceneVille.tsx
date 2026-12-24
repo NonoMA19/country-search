@@ -1,16 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MapPin } from "lucide-react";
 import { mouvementReduit } from "@/lib/animation";
+import { PLANS, tourner } from "@/lib/tour-ville";
 import { AMBIANCE_SIMPLE, ILLUSTRATIONS, type Forme } from "@/lib/illustrations";
 
 // La ville du pays, en trois plans : la ville au fond, la branche devant, puis quelques pétales ou feuilles.
-// À l'arrivée, la ville se pose, la branche se balance et s'arrête, les pétales tombent une fois (moins de 5 s en tout,
-// rien ne tourne en boucle). Ensuite, les plans suivent un peu la souris et le défilement. Styles : src/app/scene.css.
+// Première rencontre avec un pays (« tour ») : la caméra tourne autour du monument et s'arrête sur le dessin, puis la
+// branche arrive et les feuilles tombent. Le tour n'est joué qu'une fois par pays et par visite : ensuite (retour sur
+// l'onglet, ouverture du dossier, clic sur l'image), seules les feuilles tombent. Rien ne tourne en boucle.
+// Le pays surprise n'a pas de tour : la ville se pose, simplement. Styles : src/app/scene.css.
 // La carte qui contient la scène porte data-scene : elle reçoit data-vu (à l'écran) et data-pret (image chargée),
-// ce qui lance aussi les jauges de la carte. Une carte cachée (onglet) puis remontrée rejoue son arrivée.
+// ce qui lance aussi les jauges de la carte. La scène porte data-phase : attente, tour, feuilles (la branche arrive),
+// retombe (elle est déjà là, un souffle de vent suffit).
+const dejaVues = new Set<string>();
 
 const DESSINS: Record<Forme, ReactNode> = {
   petale: <path d="M10 1C15 5 16 13 10 19 4 13 5 5 10 1Z" />,
@@ -36,34 +41,89 @@ function PaysageSimple() {
   );
 }
 
-export default function SceneVille({ pays, className = "", sizes, immediat = false, avance = false, children }: {
+export default function SceneVille({ pays, className = "", sizes, immediat = false, avance = false, tour = false, children }: {
   pays: { id: string; ville: string };
   className?: string;
   sizes: string;
-  immediat?: boolean; // en haut de page : visible dès le HTML, sans attendre le JavaScript
+  immediat?: boolean; // en haut de page : image demandée dès le HTML
   avance?: boolean; // charger même si la carte est cachée (les onglets du top 3)
+  tour?: boolean; // la caméra tourne autour du monument la première fois
   children?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const image = ILLUSTRATIONS[pays.id];
   const { forme, couleurs } = image ?? AMBIANCE_SIMPLE;
+  // Déjà rencontré pendant cette visite : le dessin est là tout de suite, sans arrivée.
+  const [connu] = useState(() => tour && dejaVues.has(pays.id));
+  // Les plans du décor ne sont téléchargés que pour le tour, et retirés dès qu'il est fini.
+  const [decor, setDecor] = useState(false);
 
   useEffect(() => {
     const scene = ref.current;
-    if (!scene || immediat) return;
+    if (!scene) return;
     const carte = scene.closest<HTMLElement>("[data-scene]") ?? scene;
-    const pret = () => { carte.dataset.pret = ""; };
-    const img = scene.querySelector("img");
+    const img = scene.querySelector<HTMLImageElement>("img");
+    let aLecran = false;
+
+    const jouer = () => {
+      if (!aLecran || !("pret" in carte.dataset) || scene.dataset.phase) return;
+      if (tour && image && img?.naturalWidth && !mouvementReduit() && !dejaVues.has(pays.id)) {
+        scene.dataset.phase = "attente";
+        setDecor(true);
+        return;
+      }
+      scene.dataset.phase = tour && dejaVues.has(pays.id) ? "retombe" : "feuilles";
+      if (tour) { dejaVues.add(pays.id); scene.dataset.connu = ""; }
+    };
+    const pret = () => { carte.dataset.pret = ""; jouer(); };
+    const vue = new IntersectionObserver(([e]) => {
+      aLecran = e.isIntersecting;
+      if (aLecran) { carte.dataset.vu = ""; jouer(); return; }
+      // Onglet refermé ou carte sortie de l'écran : la caméra s'arrête, le dessin fixe reste.
+      setDecor(false);
+      if (scene.offsetParent === null) { delete carte.dataset.vu; delete scene.dataset.phase; }
+    }, { threshold: 0.25 });
     if (!img || img.complete) pret();
     img?.addEventListener("load", pret);
     img?.addEventListener("error", pret);
-    const vue = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) carte.dataset.vu = "";
-      else if (scene.offsetParent === null) delete carte.dataset.vu; // onglet refermé
-    }, { threshold: 0.25 });
     vue.observe(scene);
     return () => { vue.disconnect(); img?.removeEventListener("load", pret); img?.removeEventListener("error", pret); };
-  }, [immediat]);
+  }, [tour, image, pays.id]);
+
+  // Le tour : attendre tous les plans, tourner, puis laisser la place au dessin et aux feuilles.
+  useEffect(() => {
+    const scene = ref.current;
+    const theatre = scene?.querySelector<HTMLElement>(".scene-decor");
+    if (!decor || !scene || !theatre) return;
+    theatre.style.setProperty("--r", String(theatre.clientWidth / theatre.clientHeight));
+    const stop = new AbortController();
+    void (async () => {
+      const photos = [...theatre.querySelectorAll("img")];
+      const chargees = Promise.all(photos.map((i) => i.decode().then(() => true, () => false)));
+      // Réseau trop lent : pas de tour, le dessin est déjà là.
+      const pret = await Promise.race([chargees.then((l) => l.every(Boolean)), new Promise<boolean>((r) => setTimeout(() => r(false), 5000))]);
+      if (stop.signal.aborted) return;
+      dejaVues.add(pays.id);
+      if (pret) { scene.dataset.phase = "tour"; await tourner(theatre, stop.signal); }
+      if (stop.signal.aborted) return;
+      scene.dataset.connu = "";
+      scene.dataset.phase = "feuilles";
+      setTimeout(() => { if (!stop.signal.aborted) setDecor(false); }, 500); // le temps du fondu vers le dessin
+    })();
+    return () => {
+      stop.abort();
+      // Interrompu en route : le dessin, sans rejouer.
+      if (scene.dataset.phase === "attente" || scene.dataset.phase === "tour") {
+        if (dejaVues.has(pays.id)) { scene.dataset.connu = ""; scene.dataset.phase = "retombe"; } else delete scene.dataset.phase;
+      }
+    };
+  }, [decor, pays.id]);
+
+  // Un clic sur l'image fait retomber quelques feuilles, sans rejouer le reste.
+  const feuilles = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!["feuilles", "retombe"].includes(e.currentTarget.dataset.phase ?? "")) return;
+    for (const f of e.currentTarget.querySelectorAll(".scene-petale")) for (const a of f.getAnimations()) { a.cancel(); a.play(); }
+  };
 
   // À la souris seulement : chaque plan se décale un peu, la branche plus que la ville.
   const suivre = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -76,16 +136,25 @@ export default function SceneVille({ pays, className = "", sizes, immediat = fal
 
   const chargement = immediat ? ({ preload: true } as const) : ({ loading: avance ? "eager" : "lazy" } as const);
   return (
-    <div ref={ref} className={`scene ${className}`} data-immediat={immediat || undefined} data-illustration={image ? pays.id : "paysage"} onPointerMove={suivre} onPointerLeave={quitter}>
+    <div ref={ref} className={`scene ${className}`} data-tour={tour || undefined} data-connu={connu || undefined} data-illustration={image ? pays.id : "paysage"} onPointerMove={suivre} onPointerLeave={quitter} onClick={feuilles}>
       <div className="scene-plan scene-plan-fond">
+        <div className="scene-defile">
         <div className="scene-pose">
-          {image ? <Image src={`/illustrations/pays/${pays.id}-fond.webp`} alt={`Illustration de ${image.alt}`} fill sizes={sizes} className="scene-image" {...chargement} /> : <PaysageSimple />}
+          {image ? <Image src={`/illustrations/pays/${pays.id}-fond.webp`} alt={`Illustration de ${image.alt}`} fill sizes={sizes} quality={88} className="scene-image" {...chargement} /> : <PaysageSimple />}
+{decor && image && (
+            <div className="scene-decor" aria-hidden="true" style={{ "--cx": image.centre[0], "--cy": image.centre[1] } as React.CSSProperties}>
+              {PLANS.map((_, n) => (image.sansPlans?.includes(n) ? null : (
+                <div key={n} data-plan={n} className="scene-carton"><Image src={`/illustrations/pays/${pays.id}-plan${n}.webp`} alt="" fill sizes={sizes} className="scene-image" loading="eager" /></div>
+              )))}
+            </div>
+          )}
+        </div>
         </div>
       </div>
-      {image && (
+      {image && !image.sansBranche && (
         <div className="scene-plan scene-plan-branche" aria-hidden="true">
           <div className="scene-balance" data-tronc={image.tronc}>
-            <Image src={`/illustrations/pays/${pays.id}-branche.webp`} alt="" fill sizes={sizes} className="scene-image" loading={immediat || avance ? "eager" : "lazy"} />
+            <Image src={`/illustrations/pays/${pays.id}-branche.webp`} alt="" fill sizes={sizes} quality={88} className="scene-image" loading={immediat || avance ? "eager" : "lazy"} />
           </div>
         </div>
       )}
