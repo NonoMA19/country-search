@@ -48,7 +48,7 @@ export default function Pastille({ preuve, pays, contexte, compacte = false }: {
         activer={() => setOuvert(true)}
         haspopup="dialog"
         className={compacte
-          ? "pastille-preuve relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blanc after:absolute after:-inset-2 after:content-['']"
+          ? `pastille-preuve relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border bg-blanc after:absolute after:-inset-2 after:content-[''] ${preuve.type === "a-verifier" ? STYLE["a-verifier"] : "border-transparent"}`
           : `pastille-preuve relative ml-1 inline-flex min-h-7 max-w-full items-center gap-1 rounded-full border bg-violet-doux px-2.5 text-left align-middle text-[13px] font-semibold text-encre after:absolute after:-inset-x-2 after:-inset-y-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet ${STYLE[preuve.type]}`}
         ariaLabel={`${libelle(preuve)} : voir la preuve pour ${contexte ?? preuve.titre}${pays ? `, ${pays}` : ""}`}
       >

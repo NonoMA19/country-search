@@ -15,7 +15,7 @@ import { candidatsAdaptatifs, etatAvant, prochainAffiner, restantsAffiner, resul
 import { portrait, portraitComplet } from "@/lib/portrait";
 import { construireProfil, contradictions, niveauCertitude, syntheseProfil } from "@/lib/profil";
 import { intuition, zoneDuPays } from "@/lib/intuition";
-import { ECART_EX_AEQUO } from "@/config";
+import { ECART_EX_AEQUO, MESURES_ESSENTIELLES } from "@/config";
 import { prioritesPays, tuilesPays } from "@/lib/apercu";
 import { DUREE_DEPLACEMENT, DUREE_REVELATION, dureeAnimation, mouvementReduit } from "@/lib/animation";
 import { pays, trouverPays } from "@/lib/pays";
@@ -137,6 +137,9 @@ for (let i = 0; i < NB; i++) {
   // « Pour toi » : seulement des points notés 4 ou 5 sur 5 dans le sens des réponses, liés à une priorité,
   // au projet ou à un dilemme. « À savoir » : un point moyen ou défavorable. Jamais deux fois la même phrase.
   // Par catégorie (Travailler, Vivre, Culture au travail) : au plus 2 points forts et 1 point faible.
+  // Un pays sans assez de données passe toujours après les autres : le top 3 est donc le début de la liste, partout.
+  const rangs = lignes.filter((l) => !l.ecart).map((l) => l.peuDeDonnees);
+  verifier(!rangs.some((x, k) => k > 0 && rangs[k - 1] && !x), `quiz ${i} : un pays sans assez de données passe devant un autre`);
   // Les chiffres en gros de la page résultat : rien de cassé, rien en double, et le même tri que le calcul.
   for (const l of top) {
     const t = tuilesPays(l, etat);
@@ -149,6 +152,9 @@ for (let i = 0; i < NB; i++) {
       const d = l.details.find((y) => y.mesure === x.mesure && !y.neutre);
       if (d && x.avis === "bon") verifier(l.details.some((y) => y.mesure === x.mesure && y.accord >= 0.75), `${l.pays.id}, ${x.mesure} : « Fait pour toi » sans accord dans le calcul`);
     }
+    // L'ordre annoncé : tes priorités, puis les sujets essentiels, puis le reste (ton secteur peut fermer la marche).
+    const groupe = (x: (typeof t)[number]) => (x.rang ? 0 : MESURES_ESSENTIELLES.includes(x.mesure) ? 1 : 2);
+    verifier(t.every((x, k) => k === 0 || groupe(t[k - 1]) <= groupe(x)), `${l.pays.id} : tuiles dans le désordre (${t.map((x) => x.mesure).join(", ")})`);
     const prios = prioritesPays(l, etat);
     verifier(prios.length <= enviesDe(etat).length && prios.every((x) => x.avis === "inconnu" || !!x.valeur), `${l.pays.id} : une priorité sans valeur`);
   }
