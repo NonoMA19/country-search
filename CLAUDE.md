@@ -359,3 +359,13 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 
 **Ce qui reste à faire**
 - Étape 5, lot 1 sur le vrai site : tokens, Figtree, logotype, composants de base (et retrait du mode sombre de `globals.css`).
+
+### 24 décembre 2026 : illustrations de villes animées
+**Ce qui est fait**
+- 20 illustrations reçues de Nolhan (Japon déjà présent, Canada gardé) : 21 pays sur 38. `scripts/illustrations.py` détache la branche du haut à droite et reconstitue le ciel : `<id>.webp`, `<id>-fond.webp`, `<id>-branche.webp`.
+- `src/components/SceneVille.tsx`, `src/app/scene.css`, `src/lib/illustrations.ts` (texte, teinte, pétales par pays) : cartes du top 3, pays choisi sur ordinateur, pays surprise, haut de la fiche pays. L'illustration glisse du résultat à la fiche (`ViewTransition` de React). Pays sans image : paysage simple.
+- `npm run test:illustrations` (site lancé) : fichiers, bonne ville au bon pays, onglets, fluidité, mouvement réduit.
+
+**Ce qui reste à faire**
+- 17 villes à dessiner, dont la Suisse et les Pays-Bas, souvent n° 1 : `docs/illustrations-manquantes.md` (ordre, prompts, défauts des images reçues).
+- `npm run e2e:parcours` reste bloqué à l'écran « Deux entreprises », déjà avant ce lot : test à remettre à jour.

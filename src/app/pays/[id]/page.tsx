@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,9 +11,11 @@ import Emoji from "@/components/Emoji";
 import Icone from "@/components/Icone";
 import Pastille from "@/components/Pastille";
 import PiedDePage from "@/components/PiedDePage";
+import SceneVille from "@/components/SceneVille";
 import { FaisabilitePourToi } from "@/components/resultat/Faisabilite";
 import { paysCouverts, valeurFrance } from "@/lib/moteur";
 import { RAPPEL_VIE, criteres, dateFr, europe, notes, phraseIndemniteVie, mentionInformelle, portes, preuveMesure, preuveNote, preuveSource, trouverElement, vie, type Critere, type NoteSourcee } from "@/lib/donnees";
+import { styleTeinte } from "@/lib/illustrations";
 import { liensParEtape, type LienUtile } from "@/lib/liens";
 import { chargerDossier } from "@/lib/dossiers";
 import { NOM_FAMILLE, pays, trouverPays } from "@/lib/pays";
@@ -215,8 +218,12 @@ export default async function PagePays({ params }: { params: Promise<{ id: strin
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-8 lg:max-w-6xl lg:px-8 lg:py-10">
       <Link href="/" className="-ml-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-violet underline">Accueil</Link>
-      <header className="mt-2 flex flex-wrap items-center gap-4">
-        <Drapeau iso2={p.iso2} className="h-12 w-18" />
+      <div aria-hidden="true" className="ambiance" style={styleTeinte(p.id)} />
+      <ViewTransition name={`ville-${p.id}`} share="ville" default="none">
+        <SceneVille pays={p} immediat className="mt-2 aspect-3/2 rounded-carte-grande sm:aspect-2/1 lg:aspect-9/4" sizes="(min-width: 1152px) 1088px, 100vw" />
+      </ViewTransition>
+      <header className="relative z-1 mx-3 -mt-5 flex items-center gap-4 rounded-carte-grande border border-bord bg-blanc p-4 shadow-douce sm:mx-6 sm:p-5">
+        <Drapeau iso2={p.iso2} className="h-10 w-15 sm:h-12 sm:w-18" />
         <div className="min-w-0">
           <p className="text-sm font-medium text-encre-douce">Famille : {NOM_FAMILLE[p.famille]}</p>
           <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{p.nom}</h1>

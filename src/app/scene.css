@@ -1,0 +1,106 @@
+/* Les illustrations de villes animées (src/components/SceneVille.tsx) et la lumière de la page autour d'elles.
+   Seules l'opacité et la transformation bougent : le téléphone les calcule sans redessiner, donc sans saccade.
+   Rien ne tourne en boucle ; tout est fini en moins de 5 secondes. Moins de mouvement demandé : un simple fondu. */
+
+@property --teinte { syntax: "<color>"; inherits: true; initial-value: #EEEAFE; }
+
+/* La lumière de la page prend la teinte du pays affiché. */
+.ambiance {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 60% at 80% 0%, var(--teinte), transparent 75%),
+    radial-gradient(70% 50% at 0% 100%, var(--teinte), transparent 70%);
+  transition: --teinte 900ms ease-out;
+}
+
+.scene {
+  position: relative;
+  /* clip et non hidden : hidden ferait de la scène une zone qui défile, et couperait l'effet au défilement. */
+  overflow: clip;
+  isolation: isolate;
+  background: linear-gradient(to bottom, var(--bleu), var(--canvas) 70%);
+}
+.scene-plan, .scene-pose, .scene-balance, .scene-petales { position: absolute; inset: 0; }
+.scene-plan { inset: -4%; transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none; }
+.scene-image { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.scene-balance { transform-origin: 100% 0%; }
+.scene-balance[data-tronc] { transform-origin: 100% 45%; }
+.scene-petales { pointer-events: none; }
+.scene-petale { position: absolute; opacity: 0; }
+.scene-etiquette {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--blanc);
+  box-shadow: var(--ombre-douce);
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--encre);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-pose, .scene-balance { animation: fondu 0.3s ease-out both; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Souris : la ville recule un peu, la branche avance davantage, dans l'autre sens. */
+  .scene-plan-fond { transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px), 0); }
+  .scene-plan-branche { transform: translate3d(calc(var(--px, 0) * 26px), calc(var(--py, 0) * 14px), 0) scale(1.05); transform-origin: 100% 0%; }
+
+  /* Avant l'arrivée : un ciel vide. Les jauges de la carte attendent aussi. */
+  [data-scene]:not([data-vu][data-pret]) .scene:not([data-immediat]) :is(.scene-pose, .scene-balance) { opacity: 0; }
+  [data-scene]:not([data-vu]) .jauge { transform: scaleX(0); }
+  .jauge { transform-origin: 0 50%; }
+  [data-scene][data-vu] .jauge { animation: jauge-remplit 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both; }
+
+  [data-vu][data-pret] .scene-pose { animation: scene-pose 1300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .scene[data-immediat] .scene-pose { animation: scene-pose-douce 1300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  [data-vu][data-pret] .scene-balance, .scene[data-immediat] .scene-balance { animation: scene-balance 4200ms ease-in-out both; }
+  [data-vu][data-pret] .scene-petale, .scene[data-immediat] .scene-petale { animation: scene-chute 3.6s cubic-bezier(0.35, 0.1, 0.6, 1) both; }
+  .scene-petale:nth-child(even) { --derive: -190px; --tour: -320deg; }
+
+  /* Le contenu de la carte arrive en cascade, à l'ouverture de l'onglet comme au premier affichage. */
+  .cascade > * { animation: ligne-une-par-une 380ms ease-out both; }
+  .cascade > :nth-child(2) { animation-delay: 60ms; }
+  .cascade > :nth-child(3) { animation-delay: 120ms; }
+  .cascade > :nth-child(4) { animation-delay: 180ms; }
+  .cascade > :nth-child(n + 5) { animation-delay: 240ms; }
+
+  /* Défilement : la ville glisse moins vite que la page (Chrome, Safari récents ; ailleurs elle reste simplement en place). */
+  @supports (animation-timeline: view()) {
+    .scene-plan-fond .scene-image { animation: scene-defile linear both; animation-timeline: view(); }
+  }
+}
+
+@keyframes scene-pose { from { opacity: 0; transform: scale(1.14); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes scene-pose-douce { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes scene-defile { from { transform: translateY(-3%); } to { transform: translateY(3%); } }
+@keyframes scene-balance {
+  0% { opacity: 0; transform: translate(9%, -12%) rotate(5deg); }
+  20% { opacity: 1; transform: rotate(-1.8deg); }
+  42% { transform: rotate(1.2deg); }
+  62% { transform: rotate(-0.7deg); }
+  81% { transform: rotate(0.3deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes scene-chute {
+  0% { opacity: 0; transform: none; }
+  12% { opacity: 1; }
+  50% { transform: translate3d(calc(var(--derive, -130px) * 0.35), 130px, 0) rotate(calc(var(--tour, 260deg) * 0.5)); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--derive, -130px), 300px, 0) rotate(var(--tour, 260deg)); }
+}
+@keyframes jauge-remplit { from { transform: scaleX(0); } to { transform: none; } }
+
+/* Du résultat à la fiche du pays : l'illustration glisse d'une page à l'autre au lieu de disparaître. */
+::view-transition-group(.ville) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
