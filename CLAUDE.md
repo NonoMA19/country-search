@@ -368,7 +368,7 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 
 **Ce qui reste à faire**
 - 17 villes à dessiner, dont la Suisse et les Pays-Bas, souvent n° 1 : `docs/illustrations-manquantes.md` (ordre, prompts, défauts des images reçues).
-- `npm run e2e:parcours` reste bloqué à l'écran « Deux entreprises », déjà avant ce lot : test à remettre à jour.
+- `npm run e2e:parcours` : réparé par la PR n° 25.
 
 ### 24 décembre 2026 : images nettes, 8 villes de plus, caméra autour du monument
 **Ce qui est fait** (retour de Nolhan après la PR n° 24)
