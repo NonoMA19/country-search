@@ -15,6 +15,8 @@ const NOUVEAUX = ["Combien de temps", "Ton budget", "Le test à l’aveugle", "T
 for (const [mode, options] of [["telephone", { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true }], ["ordinateur", { viewport: { width: 1440, height: 900 } }]]) {
   const ctx = await browser.newContext({ ...options, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
+  // Au téléphone, un vrai toucher ; à l'ordinateur, un clic de souris.
+  const appuyer = (cible) => (options.hasTouch ? cible.tap() : cible.click());
   const erreurs = [];
   page.on("pageerror", (e) => erreurs.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") erreurs.push(m.text().slice(0, 400)); });
@@ -25,7 +27,7 @@ for (const [mode, options] of [["telephone", { viewport: { width: 375, height: 8
     await page.waitForTimeout(460);
     if (page.url().includes("/resultat")) break;
     const titre = (await page.locator("#titre-ecran").innerText().catch(() => "")).trim();
-    const theme = (await page.locator("main p.rounded-full").first().innerText().catch(() => "")).trim();
+    const theme = (await page.locator("main .pastille-theme").first().innerText({ timeout: 500 }).catch(() => "")).trim();
     const deborde = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     verifier(deborde <= 0, `${mode} : « ${titre} » déborde de ${deborde} px`);
     if (CAPTURES && (process.env.TOUS || (NOUVEAUX.some((t) => theme.startsWith(t)) && !vus.includes(theme)))) {
@@ -34,24 +36,26 @@ for (const [mode, options] of [["telephone", { viewport: { width: 375, height: 8
     }
     vus.push(theme);
     const bouton = (nom) => page.getByRole("button", { name: nom }).first();
-    if (await bouton(/^Commencer le chapitre/).isVisible().catch(() => false)) { await bouton(/^Commencer le chapitre/).click(); continue; }
-    if (await bouton(/C’est moi, voir mon résultat/).isVisible().catch(() => false)) { await bouton(/C’est moi, voir mon résultat/).click(); await page.waitForURL(/resultat/); break; }
-    if (await bouton(/Voir mon portrait/).isVisible().catch(() => false)) { await bouton(/Voir mon portrait/).click(); continue; }
+    if (await bouton(/^Commencer le chapitre/).isVisible().catch(() => false)) { await appuyer(bouton(/^Commencer le chapitre/)); continue; }
+    if (await bouton(/C’est moi, voir mon résultat/).isVisible().catch(() => false)) { await appuyer(bouton(/C’est moi, voir mon résultat/)); await page.waitForURL(/resultat/); break; }
+    if (await bouton(/Voir mon portrait/).isVisible().catch(() => false)) { await appuyer(bouton(/Voir mon portrait/)); continue; }
     ecrans++;
+    // L'étiquette du thème est sur chaque question : si son nom change dans le code, le test le dit au lieu d'attendre.
+    verifier(theme !== "", `${mode} : « ${titre} » sans étiquette de thème`);
     // Répondre : les situations à classer d'abord (un bouton par groupe), puis les options, puis valider ; sinon « Passer ».
     const groupes = page.locator("main [role='group']");
     const nbGroupes = await groupes.count();
-    if (nbGroupes > 1) for (let g = 0; g < nbGroupes; g++) await groupes.nth(g).locator("button").first().click();
-    const options = page.locator("main [data-option]:not([disabled]):not([aria-disabled='true'])");
-    const nbOptions = await options.count();
+    if (nbGroupes > 1) for (let g = 0; g < nbGroupes; g++) await appuyer(groupes.nth(g).locator("button").first());
+    const choix = page.locator("main [data-option]:not([disabled]):not([aria-disabled='true'])");
+    const nbOptions = await choix.count();
     const valider = page.locator("main [data-valider]:not([disabled])").first();
-    if (titre.startsWith("Choisis jusqu’à 5")) { for (let k = 0; k < 5; k++) await options.nth(k * 2).click(); }
-    else if (nbOptions && nbGroupes <= 1 && !(await valider.isVisible().catch(() => false))) await options.first().click();
-    else if (nbOptions && nbGroupes <= 1 && /test à l’aveugle|frise|durée|temps/i.test(theme + titre)) await options.first().click();
+    if (titre.startsWith("Choisis jusqu’à 5")) { for (let k = 0; k < 5; k++) await appuyer(choix.nth(k * 2)); }
+    else if (nbOptions && nbGroupes <= 1 && !(await valider.isVisible().catch(() => false))) await appuyer(choix.first());
+    else if (nbOptions && nbGroupes <= 1 && /test à l’aveugle|frise|durée|temps/i.test(theme + titre)) await appuyer(choix.first());
     await page.waitForTimeout(120);
-    if (await page.locator("main [data-valider]:not([disabled])").first().isVisible().catch(() => false)) { await page.locator("main [data-valider]:not([disabled])").first().click(); continue; }
+    if (await page.locator("main [data-valider]:not([disabled])").first().isVisible().catch(() => false)) { await appuyer(page.locator("main [data-valider]:not([disabled])").first()); continue; }
     const passer = page.getByRole("button", { name: /^(Passer|Je ne sais pas encore)$/ }).first();
-    if (await passer.isVisible().catch(() => false)) await passer.click();
+    if (await passer.isVisible().catch(() => false)) await appuyer(passer);
   }
   verifier(page.url().includes("/resultat"), `${mode} : le parcours n'arrive pas au résultat`);
   await page.waitForTimeout(800);
