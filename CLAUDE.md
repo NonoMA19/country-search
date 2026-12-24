@@ -368,4 +368,14 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 
 **Ce qui reste à faire**
 - 17 villes à dessiner, dont la Suisse et les Pays-Bas, souvent n° 1 : `docs/illustrations-manquantes.md` (ordre, prompts, défauts des images reçues).
-- `npm run e2e:parcours` reste bloqué à l'écran « Deux entreprises », déjà avant ce lot : test à remettre à jour.
+- `npm run e2e:parcours` : réparé par la PR n° 25.
+
+### 24 décembre 2026 : images nettes, 8 villes de plus, caméra autour du monument
+**Ce qui est fait** (retour de Nolhan après la PR n° 24)
+- 29 pays sur 38 : Rome, Luxembourg, Oslo, Amsterdam, Lisbonne, Stockholm, Zurich, Bruxelles en plus (Toronto reçu en double, même image).
+- Netteté : les originaux font 1 248 px, `scripts/illustrations.py` les redessine en 2 880 px (Real-ESRGAN, couleurs d'origine rendues) ; qualité 88 dans `next.config.ts`.
+- Tour de caméra : profondeur mesurée (Depth Anything V2 Small), scène découpée en 5 plans au plus (`-plan0` à `-plan4`), mouvement en CSS seulement (`src/lib/tour-ville.ts`). Joué une fois par pays et par visite (`dejaVues` dans `SceneVille.tsx`), pas pour le pays surprise. Remplace les 3 fichiers par pays du lot précédent.
+- Limite : un seul dessin ne montre pas l'arrière du monument ; la caméra balaie un arc, pas un tour complet.
+
+**Ce qui reste à faire**
+- 9 villes à dessiner : `docs/illustrations-manquantes.md`.
