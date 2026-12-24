@@ -17,7 +17,9 @@ const source = fs.readFileSync("src/lib/illustrations.ts", "utf8");
 const ligneDe = (id) => source.match(new RegExp(`^  "?${id}"?: \\{.*$`, "m"))?.[0];
 const illustres = pays.filter((p) => ligneDe(p.id));
 const DOSSIER = "public/illustrations/pays";
-const attendus = new Set(["japon.webp", "canada.webp"]); // les prototypes s'en servent encore
+// Les images complètes que les prototypes affichent encore : lues dans leur code, pas écrites ici.
+const prototypes = fs.readFileSync("src/app/prototypes/_composants/Image.tsx", "utf8");
+const attendus = new Set([...prototypes.matchAll(/"pays\/([a-z-]+)"/g)].map((m) => `${m[1]}.webp`));
 for (const p of illustres) {
   const ligne = ligneDe(p.id);
   const sans = JSON.parse(ligne.match(/sansPlans: (\[[^\]]*\])/)?.[1] ?? "[]");
@@ -75,6 +77,8 @@ async function ordinateur() {
   verifier(await phase("tour", 9000), `${nomVu} : la caméra ne tourne pas`);
   await page.waitForTimeout(1500);
   await capture(page, "1440-tour");
+  const qualites = await scene.locator("img").evaluateAll((l) => l.map((i) => new URL(i.currentSrc).searchParams.get("q")));
+  verifier(qualites.length > 4 && qualites.every((q) => q === "88"), `qualité des images pendant le tour : ${qualites.join(", ")}`);
   verifier(await phase("feuilles", 9000), `${nomVu} : le tour ne finit pas sur les feuilles`);
   await page.waitForTimeout(1200);
   verifier(await scene.locator(".scene-decor").count() === 0, "le décor du tour n'est pas retiré");
@@ -145,6 +149,17 @@ async function telephone() {
   await ctx.close();
 }
 
+// Connexion lente : les plans arrivent quand le dessin est déjà affiché. Fondu vers la caméra, jamais de saut.
+async function connexionLente() {
+  const { ctx, page } = await ouvrir(ORDI, "/mentions-legales");
+  await page.route(/plan\d/, async (r) => { await new Promise((f) => setTimeout(f, 3000)); await r.continue(); });
+  await page.goto(`${BASE}/pays/danemark`, { waitUntil: "commit" });
+  await page.waitForFunction(() => document.querySelector("main > .scene")?.dataset.phase === "tour", null, { timeout: 12000, polling: "raf" }).catch(() => {});
+  const o = await page.evaluate(() => { const d = document.querySelector(".scene-decor"); return d && { tard: "tard" in d.dataset, fondu: d.getAnimations().some((a) => a.transitionProperty === "opacity") }; });
+  verifier(o?.tard && o.fondu, `connexion lente : ${JSON.stringify(o)}`);
+  await ctx.close();
+}
+
 async function mouvementReduit() {
   const { ctx, page } = await ouvrir({ ...TEL, reducedMotion: "reduce" });
   const carte = page.locator("#fiche-choisie article").first();
@@ -157,7 +172,7 @@ async function mouvementReduit() {
   await ctx.close();
 }
 
-await Promise.all([ordinateur(), mouvementReduit()]);
+await Promise.all([ordinateur(), mouvementReduit(), connexionLente()]);
 await telephone(); // seul : la mesure de fluidité ne doit pas partager le processeur
 await navigateur.close();
 console.log(echecs ? `\n${echecs} échec(s) sur ${essais} vérifications.` : `\nIllustrations : ${essais} vérifications, toutes réussies.`);

@@ -101,10 +101,17 @@ export default function SceneVille({ pays, className = "", sizes, immediat = fal
       const photos = [...theatre.querySelectorAll("img")];
       const chargees = Promise.all(photos.map((i) => i.decode().then(() => true, () => false)));
       // Réseau trop lent : pas de tour, le dessin est déjà là.
-      const pret = await Promise.race([chargees.then((l) => l.every(Boolean)), new Promise<boolean>((r) => setTimeout(() => r(false), 5000))]);
+      let minuterie: ReturnType<typeof setTimeout> | undefined;
+      const pret = await Promise.race([chargees.then((l) => l.every(Boolean)), new Promise<boolean>((r) => { minuterie = setTimeout(() => r(false), 5000); })]);
+      clearTimeout(minuterie);
       if (stop.signal.aborted) return;
       dejaVues.add(pays.id);
-      if (pret) { scene.dataset.phase = "tour"; await tourner(theatre, stop.signal); }
+      if (pret) {
+        // Plans arrivés tard : le dessin est déjà affiché, on passe à la caméra en fondu et non d'un coup.
+        if (Number(getComputedStyle(theatre.parentElement!).opacity) > 0.1) theatre.dataset.tard = "";
+        scene.dataset.phase = "tour";
+        await tourner(theatre, stop.signal);
+      }
       if (stop.signal.aborted) return;
       scene.dataset.connu = "";
       scene.dataset.phase = "feuilles";
@@ -141,10 +148,10 @@ export default function SceneVille({ pays, className = "", sizes, immediat = fal
         <div className="scene-defile">
         <div className="scene-pose">
           {image ? <Image src={`/illustrations/pays/${pays.id}-fond.webp`} alt={`Illustration de ${image.alt}`} fill sizes={sizes} quality={88} className="scene-image" {...chargement} /> : <PaysageSimple />}
-{decor && image && (
+          {decor && image && (
             <div className="scene-decor" aria-hidden="true" style={{ "--cx": image.centre[0], "--cy": image.centre[1] } as React.CSSProperties}>
               {PLANS.map((_, n) => (image.sansPlans?.includes(n) ? null : (
-                <div key={n} data-plan={n} className="scene-carton"><Image src={`/illustrations/pays/${pays.id}-plan${n}.webp`} alt="" fill sizes={sizes} className="scene-image" loading="eager" /></div>
+                <div key={n} data-plan={n} className="scene-carton"><Image src={`/illustrations/pays/${pays.id}-plan${n}.webp`} alt="" fill sizes={sizes} quality={88} className="scene-image" loading="eager" /></div>
               )))}
             </div>
           )}

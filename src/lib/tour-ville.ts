@@ -38,6 +38,7 @@ export const pivots = (): Keyframe[] =>
 
 // Joue le tour sur les plans d'une scène. Répond quand la caméra est arrivée, ou dès que « stop » est demandé.
 export async function tourner(decor: HTMLElement, stop: AbortSignal) {
+  if (stop.aborted) return;
   const plans = [...decor.querySelectorAll<HTMLElement>("[data-plan]")];
   const reglage: KeyframeAnimationOptions = { duration: DUREE_TOUR, easing: "linear", fill: "both" };
   const mouvements = [decor.animate(pivots(), reglage), ...plans.map((p) => p.animate(poses(Number(p.dataset.plan)), reglage))];

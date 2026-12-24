@@ -329,11 +329,12 @@ def relief(ident, fond, session):
     plan = decouper(fond, profondeur(session, fond, centre_de(ident)), ident)
     if os.environ.get("CONTROLE"):
         cv2.imwrite(f"{os.environ['CONTROLE']}/{ident}.png", (plan * 60).astype(np.uint8))
-    for vieux in SORTIE.glob(f"{ident}-plan*.webp"):
-        vieux.unlink()
-    for i, calque in calques(fond, plan, ident):
-        if calque is not None:
-            ecrire(calque if i else calque[..., :3], ident, f"plan{i}", quality=74)
+    # Tout calculer avant de toucher aux fichiers : une erreur en route laisse les anciens plans en place.
+    neufs = {i: c if i else c[..., :3] for i, c in calques(fond, plan, ident) if c is not None}
+    for i, calque in neufs.items():
+        ecrire(calque, ident, f"plan{i}", quality=74)
+    for i in set(range(len(PLANS))) - set(neufs):
+        (SORTIE / f"{ident}-plan{i}.webp").unlink(missing_ok=True)
 
 
 def traiter(source, net, session):

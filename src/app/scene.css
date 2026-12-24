@@ -32,6 +32,7 @@
 .scene-decor, .scene-carton { position: absolute; inset: 0; transform-origin: calc(var(--cx) * 100%) var(--y); }
 .scene-carton { will-change: transform; }
 .scene[data-phase="tour"] .scene-decor { opacity: 1; transition: none; }
+.scene[data-phase="tour"] .scene-decor[data-tard] { transition: opacity 400ms ease-out; }
 .scene-balance { transform-origin: 100% 0%; }
 .scene-balance[data-tronc] { transform-origin: 100% 45%; }
 .scene-petales { pointer-events: none; }
