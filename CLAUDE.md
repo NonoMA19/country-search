@@ -379,3 +379,15 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 
 **Ce qui reste à faire**
 - 9 villes à dessiner : `docs/illustrations-manquantes.md`.
+
+### 24 décembre 2026 : page de résultat réorganisée
+**Ce qui est fait** (demande de Nolhan : vue globale d'abord, chiffres en gros, plus de pavés, détails à la demande ; aucun changement du calcul)
+- Les 3 pays côte à côte dès le premier écran (`Podium.tsx`), une seule fiche à la fois à toutes les tailles (`FichePays.tsx`).
+- Fiche : 3 chiffres clés, « Fait pour toi » (4 au plus), « Peut te gêner » (2 au plus), « Entre les deux » (tes priorités moyennes), « Peux-tu y aller ? » ; le reste dans deux volets fermés. Tuiles de chiffres (`Tuiles.tsx`, `src/lib/apercu.ts`) : valeur en gros, trait « France » sur la même échelle, source par le ⓘ. Ordre : tes priorités, puis `MESURES_ESSENTIELLES`, puis le reste.
+- « Tes priorités, pays par pays » (`FaceAFace.tsx`). Portrait et filtre des portes ouvertes descendus.
+- Corrigé : « Voir sa fiche » du pays surprise ne montrait pas le pays au téléphone.
+- Mesure (même quiz, 390 px) : 11,5 → environ 6 écrans, 1 274 → environ 670 mots.
+
+**Ce qui reste à faire**
+- Appliquer la même présentation au dossier du pays (`/pays/[id]`, 15 écrans au téléphone), en onglets.
+- Suisse : la donnée dit « On parle français », alors que la ville de référence est Zurich (germanophone) : à trancher.

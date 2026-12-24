@@ -96,7 +96,24 @@ for (const mode of Object.keys(MODES)) {
 {
   const { ctx, page } = await ouvrir("telephone", S.resultat, "/resultat");
   verifier(!(await page.getByRole("navigation", { name: "Ton classement" }).isVisible()), "téléphone : la liste de gauche est visible");
-  verifier((await page.locator("#fiche-choisie article h3:visible").count()) >= 3, "téléphone : le top 3 n'est pas affiché en entier");
+  // La vue d'ensemble : les 3 pays et leur score dans le premier écran, une seule fiche dessous, et chaque carte l'ouvre.
+  const podium = page.getByRole("group", { name: "Ton top 3" }).getByRole("button");
+  verifier(await podium.count() === 3, `téléphone : ${await podium.count()} pays dans la vue d'ensemble`);
+  const bas = await podium.last().boundingBox();
+  verifier(bas.y + bas.height <= 812, "téléphone : le top 3 ne tient pas dans le premier écran");
+  const fiche = page.locator("#fiche-choisie article h3");
+  for (let i = 2; i >= 0; i--) {
+    await podium.nth(i).click();
+    const nom = await podium.nth(i).locator("span span").filter({ hasNotText: /N°|%/ }).last().innerText();
+    verifier(await fiche.count() === 1 && await fiche.innerText() === nom, `téléphone : toucher ${nom} affiche ${await fiche.allInnerTexts()}`);
+  }
+  // Le pays surprise ouvre sa fiche au téléphone aussi, et la page y remonte.
+  const surprise = await page.locator("section[aria-labelledby='titre-surprise'] h3").innerText();
+  await page.getByRole("button", { name: "Voir sa fiche" }).click();
+  await page.waitForTimeout(900);
+  verifier(await fiche.innerText() === surprise, `téléphone : « Voir sa fiche » affiche ${await fiche.innerText()} au lieu de ${surprise}`);
+  const haut = (await page.locator("#fiche-choisie").boundingBox()).y;
+  verifier(haut > -50 && haut < 200, `téléphone : la fiche du pays surprise est à ${Math.round(haut)} px`);
   await ctx.close();
 }
 

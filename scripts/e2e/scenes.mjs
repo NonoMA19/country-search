@@ -120,21 +120,22 @@ async function ordinateur() {
 
 async function telephone() {
   const { ctx, page } = await ouvrir(TEL);
-  const cartes = page.locator("#fiche-choisie article");
-  await cartes.first().waitFor();
-  verifier(await cartes.nth(1).evaluate((a) => !("vu" in a.dataset)), "téléphone : la 2e carte s'anime avant d'être à l'écran");
+  const podium = page.getByRole("group", { name: "Ton top 3" }).getByRole("button");
+  const carte = page.locator("#fiche-choisie article");
+  await carte.waitFor();
   // 5. Fluidité : processeur ralenti 4 fois, temps entre deux images pendant l'arrivée de la carte et le défilement.
   const cdp = await ctx.newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   for (let i = 0; i < 3; i++) {
-    await cartes.nth(i).evaluate((a) => scrollTo(0, a.getBoundingClientRect().top + scrollY - 90));
+    if (i) await podium.nth(i).click();
+    await carte.evaluate((a) => scrollTo(0, a.getBoundingClientRect().top + scrollY - 90));
     const t = await page.evaluate(() => new Promise((fin) => {
       const temps = []; let avant = performance.now(); const debut = avant;
       requestAnimationFrame(function image(n) { temps.push(n - avant); avant = n; scrollBy(0, Math.sin((n - debut) / 300) * 2); if (n - debut < 6000) requestAnimationFrame(image); else { temps.sort((a, b) => a - b); fin({ median: temps[temps.length >> 1], p95: temps[Math.floor(temps.length * 0.95)] }); } });
     }));
     console.log(`téléphone, carte ${i + 1} (processeur ralenti 4 fois) : ${t.median.toFixed(1)} ms entre deux images, ${t.p95.toFixed(1)} ms au pire 95 %.`);
     verifier(t.median < 25, `téléphone, carte ${i + 1} : ${t.median.toFixed(1)} ms entre deux images`);
-    verifier(await cartes.nth(i).evaluate((a) => "vu" in a.dataset && "pret" in a.dataset), `téléphone : la carte ${i + 1} n'est pas lancée`);
+    verifier(await carte.evaluate((a) => "vu" in a.dataset && "pret" in a.dataset), `téléphone : la carte ${i + 1} n'est pas lancée`);
     await capture(page, `375-carte-${i + 1}`);
   }
   verifier(await deborde(page) <= 0, "téléphone : le résultat déborde");
