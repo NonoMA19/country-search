@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, ViewTransition, type ReactNode } from "react";
 import { DUREE_REVELATION, useFlip } from "@/lib/animation";
 import { ArrowUp, BadgeCheck, ChevronDown, CircleAlert, DoorOpen, Download, FileCheck, FolderOpen, Hourglass, Lock, RotateCcw, Sparkles } from "lucide-react";
 import { AvecDefinitions } from "@/components/Definition";
@@ -11,6 +11,7 @@ import EffacerReponses from "@/components/EffacerReponses";
 import { ErreurPdf } from "@/components/BoutonDossier";
 import Chargement from "@/components/Chargement";
 import Pastille from "@/components/Pastille";
+import SceneVille from "@/components/SceneVille";
 import Signe from "@/components/Signe";
 import PiedDePage from "@/components/PiedDePage";
 import SyntheseProfil from "@/components/SyntheseProfil";
@@ -26,6 +27,7 @@ import {
   faisabilite, lignesTop, paysSurprise, surprisePriorites, surpriseRepli, visaSimple, valeurFrance, valeurLisible, verdict, LIBELLE_ACCES,
   type Badge, type Budget, type Etat, type Ligne, type PointsPays, type Surprise,
 } from "@/lib/moteur";
+import { styleTeinte } from "@/lib/illustrations";
 import { accord, trouverPays } from "@/lib/pays";
 import { telechargerDossier } from "@/lib/pdf";
 import { prochainAffiner, questionnaireFini, resultatProvisoire } from "@/lib/parcours";
@@ -139,7 +141,7 @@ function DeuxMesures({ ligne }: { ligne: Ligne }) {
   );
 }
 
-function CartePays({ ligne, rang, egalite, etat, points, budget, provisoire = false }: { ligne: Ligne; rang: number; egalite: string | null; etat: Etat; points: PointsPays; budget: Budget | null; provisoire?: boolean }) {
+function CartePays({ ligne, rang, egalite, etat, points, budget, provisoire = false, avance = false }: { ligne: Ligne; rang: number; egalite: string | null; etat: Etat; points: PointsPays; budget: Budget | null; provisoire?: boolean; avance?: boolean }) {
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState(false);
   const score = Math.round(ligne.score);
@@ -161,15 +163,20 @@ function CartePays({ ligne, rang, egalite, etat, points, budget, provisoire = fa
   };
 
   return (
-    <article className="rounded-carte-grande border border-bord bg-blanc p-4 shadow-sm sm:p-6">
-      <p className="text-sm font-medium text-encre-douce">
-        N° {rang}
-        {egalite && ` · ${egalite}`}
-      </p>
-      <div className="mt-2 flex items-start gap-4">
+    <article data-scene="" className="rounded-carte-grande border border-bord bg-blanc shadow-sm">
+      <ViewTransition name={`ville-${p.id}`} share="ville" default="none">
+        <SceneVille pays={p} avance={avance} className="aspect-3/2 rounded-t-[17px] sm:aspect-2/1" sizes="(min-width: 1024px) 740px, (min-width: 672px) 640px, 100vw">
+          {/* Toucher l'image ouvre aussi le dossier ; au clavier et au lecteur d'écran, le bouton du bas suffit. */}
+          <Link href={`/pays/${p.id}`} tabIndex={-1} aria-hidden="true" data-ouvrir="" className="absolute inset-0 z-1" />
+          <p className="scene-etiquette pointer-events-none top-4 left-4 tabular-nums">N° {rang}</p>
+        </SceneVille>
+      </ViewTransition>
+      <div className="cascade relative z-1 -mt-5 rounded-carte-grande bg-blanc p-4 sm:p-6">
+      <div className="flex items-start gap-4">
         <Drapeau iso2={p.iso2} className="mt-1 h-10 w-15" />
         <div className="min-w-0 flex-1">
           <h3 className="text-2xl leading-tight font-bold break-words sm:text-3xl">{p.nom}</h3>
+          {egalite && <p className="text-sm font-medium text-encre-douce">{egalite}</p>}
           <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
             <span className="text-xl font-semibold text-violet">{provisoire ? "Résultat provisoire" : verdict(score)}</span>
             <span className="text-base font-medium whitespace-nowrap text-encre-douce tabular-nums">{score}{" "}%</span>
@@ -220,6 +227,7 @@ function CartePays({ ligne, rang, egalite, etat, points, budget, provisoire = fa
         </button>
       </div>
       <ErreurPdf visible={erreur} />
+      </div>
     </article>
   );
 }
@@ -229,7 +237,9 @@ function CarteSurprise({ s, remonter, voir }: { s: Surprise; remonter: () => voi
   const p = s.ligne.pays;
   const Le = p.le.charAt(0).toUpperCase() + p.le.slice(1);
   return (
-    <article className="rounded-carte-grande border border-dashed border-violet bg-blanc p-4 sm:p-6">
+    <article data-scene="" className="rounded-carte-grande border border-violet bg-blanc lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+      <SceneVille pays={p} className="aspect-2/1 rounded-t-[17px] lg:aspect-auto lg:min-h-64 lg:rounded-l-[17px] lg:rounded-tr-none" sizes="(min-width: 1024px) 480px, (min-width: 672px) 600px, 100vw" />
+      <div className="relative z-1 -mt-5 rounded-carte-grande bg-blanc p-4 sm:p-6 lg:mt-0">
       <div className="flex items-center gap-3">
         <Drapeau iso2={p.iso2} className="h-8 w-12" />
         <h3 className="min-w-0 text-xl font-bold break-words">{p.nom}</h3>
@@ -251,6 +261,7 @@ function CarteSurprise({ s, remonter, voir }: { s: Surprise; remonter: () => voi
           </button>
         )}
         <Link href={`/pays/${p.id}`} className="btn-secondaire px-4">Ouvrir le dossier</Link>
+      </div>
       </div>
     </article>
   );
@@ -401,6 +412,8 @@ export default function Resultat() {
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-5 lg:max-w-6xl lg:px-8 lg:py-10">
+      {/* La page prend la lumière du pays affiché (le n° 1 au téléphone, le pays choisi sur ordinateur). */}
+      <div aria-hidden="true" className="ambiance" style={styleTeinte(rienRepondu ? undefined : idChoisi)} />
       <h1 id="titre-resultat" tabIndex={-1} className="text-3xl font-bold tracking-tight outline-none">Ton résultat</h1>
       <p className="mt-2 text-encre-douce">
         Le pourcentage combine « Il te ressemble » (tes goûts face aux données) et « Il t’est accessible » (visa, budget, tes limites). C’est un indicateur, pas une vérité.{" "}
@@ -441,7 +454,7 @@ export default function Resultat() {
             top.map((l, i) => (
               // Téléphone et tablette : les 3 cartes l'une sous l'autre. Ordinateur : seulement celle du pays choisi à gauche.
               <div key={l.pays.id} data-flip={l.pays.id} className={`${i === 0 && arrivee ? "revelation" : ""} ${l.pays.id === idChoisi ? "" : "lg:hidden"}`}>
-                <CartePays ligne={l} rang={i + 1} egalite={avecQui(principaux, rangDe(l))} etat={etat} points={phrases.get(l.pays.id)!} budget={budgetDe(etat)} provisoire={provisoire} />
+                <CartePays ligne={l} rang={i + 1} egalite={avecQui(principaux, rangDe(l))} etat={etat} points={phrases.get(l.pays.id)!} budget={budgetDe(etat)} provisoire={provisoire} avance />
               </div>
             ))
           )}
@@ -449,7 +462,7 @@ export default function Resultat() {
         </Glissement>
         {choisieHorsTop && !rienRepondu && (
           <div className="hidden lg:block">
-            <CartePays ligne={choisieHorsTop} rang={rangDe(choisieHorsTop) + 1} egalite={avecQui(principaux, rangDe(choisieHorsTop))} etat={etat} points={lignesTop([choisieHorsTop], etat).get(choisieHorsTop.pays.id)!} budget={budgetDe(etat)} provisoire={provisoire} />
+            <CartePays key={choisieHorsTop.pays.id} ligne={choisieHorsTop} rang={rangDe(choisieHorsTop) + 1} egalite={avecQui(principaux, rangDe(choisieHorsTop))} etat={etat} points={lignesTop([choisieHorsTop], etat).get(choisieHorsTop.pays.id)!} budget={budgetDe(etat)} provisoire={provisoire} />
           </div>
         )}
         {!rienRepondu && top.some((l) => avecQui(principaux, rangDe(l))) && (

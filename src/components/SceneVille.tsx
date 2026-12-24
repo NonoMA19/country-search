@@ -1,0 +1,101 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, type ReactNode } from "react";
+import { MapPin } from "lucide-react";
+import { mouvementReduit } from "@/lib/animation";
+import { AMBIANCE_SIMPLE, ILLUSTRATIONS, type Forme } from "@/lib/illustrations";
+
+// La ville du pays, en trois plans : la ville au fond, la branche devant, puis quelques pétales ou feuilles.
+// À l'arrivée, la ville se pose, la branche se balance et s'arrête, les pétales tombent une fois (moins de 5 s en tout,
+// rien ne tourne en boucle). Ensuite, les plans suivent un peu la souris et le défilement. Styles : src/app/scene.css.
+// La carte qui contient la scène porte data-scene : elle reçoit data-vu (à l'écran) et data-pret (image chargée),
+// ce qui lance aussi les jauges de la carte. Une carte cachée (onglet) puis remontrée rejoue son arrivée.
+
+const DESSINS: Record<Forme, ReactNode> = {
+  petale: <path d="M10 1C15 5 16 13 10 19 4 13 5 5 10 1Z" />,
+  feuille: <path d="M10 0C13 3 17 5 16 10 15 15 12 16 10.6 17V20H9.4V17C8 16 5 15 4 10 3 5 7 3 10 0Z" />,
+  ginkgo: <path d="M9.5 20 9 12C5 12 1 9 0 5 4 1 8 2 10 5 12 2 16 1 20 5 19 9 15 12 11 12L10.5 20Z" />,
+  pompon: <circle cx="10" cy="10" r="7" />,
+};
+// Départ (en % de la largeur et de la hauteur), taille, retard et durée de chaque pétale : fixes, donc identiques partout.
+const CHUTES = [
+  { x: 92, y: 6, t: 15, d: 0.5, s: 3.6 }, { x: 78, y: 12, t: 12, d: 0.9, s: 3.9 }, { x: 86, y: 24, t: 17, d: 0.2, s: 3.4 },
+  { x: 68, y: 4, t: 11, d: 0.7, s: 4.1 }, { x: 97, y: 30, t: 13, d: 1, s: 3.7 }, { x: 73, y: 20, t: 14, d: 0.4, s: 4 },
+];
+
+function PaysageSimple() {
+  return (
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="scene-image">
+      <circle cx="800" cy="250" r="74" fill="var(--jaune)" />
+      <path d="M90 210h470c-40-22-96-14-120-34-34-26-96-24-126 0-40-12-150 8-224 34Zm650 150h390c-44-20-90-12-112-28-30-20-80-18-104 2-36-8-112 8-174 26Z" fill="var(--blanc)" />
+      <path d="M0 520 220 380l170 110 210-160 240 170 170-90 190 110v300H0Z" fill="color-mix(in srgb, var(--violet) 45%, var(--bleu))" />
+      <path d="M0 600c200-90 380-70 560-20s420 40 640-60v280H0Z" fill="var(--menthe)" />
+      <path d="M0 690c260-60 460-10 640 10s380 10 560-40v140H0Z" fill="var(--menthe-fonce)" />
+    </svg>
+  );
+}
+
+export default function SceneVille({ pays, className = "", sizes, immediat = false, avance = false, children }: {
+  pays: { id: string; ville: string };
+  className?: string;
+  sizes: string;
+  immediat?: boolean; // en haut de page : visible dès le HTML, sans attendre le JavaScript
+  avance?: boolean; // charger même si la carte est cachée (les onglets du top 3)
+  children?: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const image = ILLUSTRATIONS[pays.id];
+  const { forme, couleurs } = image ?? AMBIANCE_SIMPLE;
+
+  useEffect(() => {
+    const scene = ref.current;
+    if (!scene || immediat) return;
+    const carte = scene.closest<HTMLElement>("[data-scene]") ?? scene;
+    const pret = () => { carte.dataset.pret = ""; };
+    const img = scene.querySelector("img");
+    if (!img || img.complete) pret();
+    img?.addEventListener("load", pret);
+    img?.addEventListener("error", pret);
+    const vue = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) carte.dataset.vu = "";
+      else if (scene.offsetParent === null) delete carte.dataset.vu; // onglet refermé
+    }, { threshold: 0.25 });
+    vue.observe(scene);
+    return () => { vue.disconnect(); img?.removeEventListener("load", pret); img?.removeEventListener("error", pret); };
+  }, [immediat]);
+
+  // À la souris seulement : chaque plan se décale un peu, la branche plus que la ville.
+  const suivre = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || mouvementReduit()) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    e.currentTarget.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  };
+  const quitter = (e: React.PointerEvent<HTMLDivElement>) => { e.currentTarget.style.removeProperty("--px"); e.currentTarget.style.removeProperty("--py"); };
+
+  const chargement = immediat ? ({ preload: true } as const) : ({ loading: avance ? "eager" : "lazy" } as const);
+  return (
+    <div ref={ref} className={`scene ${className}`} data-immediat={immediat || undefined} data-illustration={image ? pays.id : "paysage"} onPointerMove={suivre} onPointerLeave={quitter}>
+      <div className="scene-plan scene-plan-fond">
+        <div className="scene-pose">
+          {image ? <Image src={`/illustrations/pays/${pays.id}-fond.webp`} alt={`Illustration de ${image.alt}`} fill sizes={sizes} className="scene-image" {...chargement} /> : <PaysageSimple />}
+        </div>
+      </div>
+      {image && (
+        <div className="scene-plan scene-plan-branche" aria-hidden="true">
+          <div className="scene-balance" data-tronc={image.tronc}>
+            <Image src={`/illustrations/pays/${pays.id}-branche.webp`} alt="" fill sizes={sizes} className="scene-image" loading={immediat || avance ? "eager" : "lazy"} />
+          </div>
+        </div>
+      )}
+      <div className="scene-petales" aria-hidden="true">
+        {CHUTES.map((c, i) => (
+          <svg key={c.x} viewBox="0 0 20 20" className="scene-petale" style={{ left: `${c.x}%`, top: `${c.y}%`, width: c.t, height: c.t, fill: `var(--${couleurs[i % 2]})`, animationDelay: `${c.d}s`, animationDuration: `${c.s}s` }}>{DESSINS[forme]}</svg>
+        ))}
+      </div>
+      {children}
+      <p className="scene-etiquette pointer-events-none bottom-8 left-4"><MapPin aria-hidden="true" className="h-4 w-4 text-violet" /> {pays.ville}</p>
+    </div>
+  );
+}

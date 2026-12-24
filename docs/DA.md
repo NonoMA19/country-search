@@ -1797,6 +1797,17 @@ Cette section prévaut sur toutes les précédentes, section 20 comprise.
 Le système visuel qui applique ces décisions est présenté sur
 `/prototypes/systeme`.
 
+# 22. Mise à jour du 24 décembre 2026 : illustrations animées
+
+Demande de Nolhan : une illustration liée au pays affiché, avec du mouvement, fluide. Cette section prévaut sur la section 12
+pour les illustrations de villes seulement.
+
+1.  **Trois plans** : la ville au fond, la branche fleurie devant, des pétales ou des feuilles qui tombent une fois.
+2.  **Rien en boucle** : tout s'arrête en moins de 5 secondes, puis suit un peu la souris et le défilement.
+3.  **La page prend la lumière du pays** : une teinte pâle de la palette derrière la fiche.
+4.  **Mouvement réduit** : un simple fondu.
+5.  **La ville est celle des données** (`content/pays.json`). Liste à dessiner : `docs/illustrations-manquantes.md`.
+
 # Sources de contexte utilisées pour ce brief
 
 -   **DA full.docx** --- document transmis le 28 novembre 2026 ;
