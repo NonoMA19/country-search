@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useState, ViewTransition, type ReactNode } from "react";
-import { ArrowRight, ChevronDown, Download, FolderOpen } from "lucide-react";
+import { useState, ViewTransition } from "react";
+import { ArrowRight, Download, FolderOpen } from "lucide-react";
 import { ErreurPdf } from "@/components/BoutonDossier";
 import Drapeau from "@/components/Drapeau";
 import Pastille from "@/components/Pastille";
 import SceneVille from "@/components/SceneVille";
 import Signe from "@/components/Signe";
+import Volet from "@/components/Volet";
 import BadgePorte from "@/components/resultat/BadgePorte";
+import Cle from "@/components/resultat/Cle";
 import Compteur from "@/components/resultat/Compteur";
 import { BadgeFiabilite, FicheFaisabilite, VisaCourt } from "@/components/resultat/Faisabilite";
 import TuileChiffre, { GroupeTuiles } from "@/components/resultat/Tuiles";
@@ -23,30 +25,6 @@ import { portrait } from "@/lib/portrait";
 
 // Combien de chiffres en vue avant « Tous les chiffres » : l'essentiel, pas l'inventaire.
 const MAX_BON = 4, MAX_GENE = 2;
-
-// Un chiffre clé en haut de la fiche : le nombre en gros, une barre, un mot.
-function Cle({ nom, children, part, mot }: { nom: string; children: ReactNode; part: number; mot: string }) {
-  return (
-    <li className="flex min-w-0 flex-col rounded-2xl border border-bord p-3">
-      <p className="text-xs leading-tight font-semibold text-encre-douce sm:text-sm">{nom}</p>
-      <p className="mt-auto pt-2 text-[1.625rem] leading-none font-extrabold tracking-tight sm:text-4xl">{children}</p>
-      <span aria-hidden="true" className="mt-2.5 block h-2 overflow-hidden rounded-full bg-bord"><span className="jauge block h-full rounded-full bg-violet" style={{ width: `${part * 100}%` }} /></span>
-      <p className="mt-1.5 text-xs leading-tight text-encre-douce">{mot}</p>
-    </li>
-  );
-}
-
-function Volet({ titre, sous, children }: { titre: string; sous?: string; children: ReactNode }) {
-  return (
-    <details className="group rounded-2xl border border-bord bg-blanc">
-      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-4 py-2">
-        <span className="min-w-0"><span className="block font-semibold">{titre}</span>{sous && <span className="block text-sm text-encre-douce">{sous}</span>}</span>
-        <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
-      </summary>
-      <div className="px-4 pb-4">{children}</div>
-    </details>
-  );
-}
 
 export default function FichePays({ ligne, rang, egalite, etat, points, provisoire, suivant, voirSuivant }: {
   ligne: Ligne; rang: number; egalite: string | null; etat: Etat; points: PointsPays; provisoire: boolean;

@@ -16,7 +16,7 @@ import { portrait, portraitComplet } from "@/lib/portrait";
 import { construireProfil, contradictions, niveauCertitude, syntheseProfil } from "@/lib/profil";
 import { intuition, zoneDuPays } from "@/lib/intuition";
 import { ECART_EX_AEQUO, MESURES_ESSENTIELLES } from "@/config";
-import { prioritesPays, tuilesPays } from "@/lib/apercu";
+import { DOSSIER, prioritesPays, tuilesDossier, tuilesPays } from "@/lib/apercu";
 import { DUREE_DEPLACEMENT, DUREE_REVELATION, dureeAnimation, mouvementReduit } from "@/lib/animation";
 import { pays, trouverPays } from "@/lib/pays";
 import { listeAVerifier } from "@/lib/averifier";
@@ -593,6 +593,25 @@ console.log(`Le projet change le top 3 dans ${changeAvecObjectif} profils sur ${
   for (const p of pays) for (const m of Object.keys(notesPays[p.id])) {
     const v = valeurLisible(p.id, m, {});
     if (v) verifier(!!v.mot, `valeur : pas de mot pour ${m} (${p.nom})`);
+  }
+}
+
+// Le dossier d'un pays : chaque mesure publiée a sa place, une seule fois ; une tuile par donnée sûre, aucune pour une
+// donnée « à vérifier », et aucun jugement sans quiz.
+{
+  const { enMots, ...groupes } = DOSSIER;
+  const places = Object.values(groupes).flat();
+  // Hors du dossier : l'indemnité VIE (dans la carte du VIE), le dépaysement (déduit du vol et du décalage) et l'ancien
+  // indice d'égalité (8 pays seulement, remplacé par egalite-genre).
+  const ailleurs = ["indemnite-vie", "depaysement", "egalite"];
+  const publiees = Object.values(mesures).filter((m) => !m.interne && !m.id.startsWith("secteur-") && paysCouverts(m.id) > 0).map((m) => m.id);
+  verifier(new Set(places).size === places.length, "dossier : une mesure est placée deux fois");
+  for (const m of publiees) verifier(places.includes(m) || ailleurs.includes(m), `dossier : ${m} n'est nulle part`);
+  verifier(enMots.every((m) => places.includes(m)), "dossier : une mesure en mots n'a pas d'onglet");
+  for (const p of pays) {
+    const t = tuilesDossier(p.id, places, null, null);
+    verifier(t.every((x) => x.avis === "info" && x.rang === null && !x.prefere && !!x.mot), `dossier : ${p.nom} est jugé sans quiz`);
+    for (const m of places) verifier(t.some((x) => x.mesure === m) === (notesPays[p.id]?.[m]?.statut === "verifie" && notesPays[p.id][m].note !== null), `dossier : ${m}, ${p.nom}, mal montré`);
   }
 }
 

@@ -10,7 +10,8 @@ import type { Preuve } from "./donnees";
 import type { Profil } from "./elements";
 
 export type Chiffre = { grand: string; petit: string };
-export type Avis = "bon" | "moyen" | "attention" | "inconnu";
+// « info » : un chiffre montré sans le juger (le dossier d'un pays, sans quiz ou hors de tes réponses).
+export type Avis = "bon" | "moyen" | "attention" | "inconnu" | "info";
 export type Tuile = {
   mesure: string;
   nom: string; // « Heures de travail »
@@ -63,21 +64,22 @@ function chiffreFrance(mesure: string): string | undefined {
 
 const avisDe = (accord: number): Avis => (accord >= ACCORD_ARGUMENT ? "bon" : accord <= ACCORD_A_SAVOIR ? "attention" : "moyen");
 
-function tuile(l: Ligne, mesure: string, avis: Avis, etat: Etat, d?: Detail): Tuile | null {
-  const v = valeurLisible(l.pays.id, mesure, etat.profil);
+function tuile(paysId: string, mesure: string, avis: Avis, etat: Etat | null, d?: Detail): Tuile | null {
+  const profil = etat?.profil ?? {};
+  const v = valeurLisible(paysId, mesure, profil);
   const m = mesures[mesure];
   if (!v || !m) return null;
-  const envie = d?.origine.startsWith("envie:") ? enviesDe(etat).indexOf(d.origine.slice(6)) : -1;
-  const pref = d && avis === "attention" ? preferenceDe(d, etat) : undefined;
+  const envie = etat && d?.origine.startsWith("envie:") ? enviesDe(etat).indexOf(d.origine.slice(6)) : -1;
+  const pref = etat && d && avis === "attention" ? preferenceDe(d, etat) : undefined;
   return {
     mesure, nom: m.court ?? m.nom, mot: v.mot, avis,
-    chiffre: decouper(mesure, v.valeur, notes[l.pays.id]?.[mesure]?.valeur),
-    niveau: d?.sens === "position" ? null : noteEffective(l.pays.id, mesure, etat.profil),
-    repere: repereFrance(l.pays.id, mesure, chiffreFrance(mesure)),
+    chiffre: decouper(mesure, v.valeur, notes[paysId]?.[mesure]?.valeur),
+    niveau: (d?.sens ?? m.sens) === "position" ? null : noteEffective(paysId, mesure, profil),
+    repere: repereFrance(paysId, mesure, chiffreFrance(mesure)),
     rang: envie >= 0 ? envie + 1 : null,
     prefere: pref ? `Tu préférais ${pref}` : null,
     categorie: categorieDe(mesure),
-    preuve: preuveDe(l.pays.id, mesure, etat.profil),
+    preuve: preuveDe(paysId, mesure, profil),
   };
 }
 
@@ -91,17 +93,36 @@ export function tuilesPays(l: Ligne, etat: Etat): Tuile[] {
   for (const d of l.details.filter((x) => !x.neutre && origineQuiParle(x)).sort((a, b) => envie(b) - envie(a) || poids(b) - poids(a))) {
     if (vues.has(d.mesure)) continue;
     vues.add(d.mesure);
-    const t = tuile(l, d.mesure, avisDe(d.accord), etat, d);
+    const t = tuile(l.pays.id, d.mesure, avisDe(d.accord), etat, d);
     if (t) res.push(t);
   }
   // Ton secteur : toujours montré quand il est connu, même s'il ne compte pas dans ton classement.
   const ms = mesureSecteur(etat.profil);
   const note = ms ? noteEffective(l.pays.id, ms, etat.profil) : null;
   if (ms && note !== null && !vues.has(ms)) {
-    const t = tuile(l, ms, note >= 4 ? "bon" : note <= 2 ? "attention" : "moyen", etat);
+    const t = tuile(l.pays.id, ms, note >= 4 ? "bon" : note <= 2 ? "attention" : "moyen", etat);
     if (t) res.push(t);
   }
   return res;
+}
+
+// Où se trouve chaque mesure dans le dossier d'un pays (onglets « Travailler » et « Vivre »). Une mesure qui se dit en
+// mots (langue, santé) garde sa phrase. Le test du moteur vérifie qu'aucune mesure n'est oubliée.
+export const DOSSIER = {
+  travail: ["salaire", "emploi", "heures", "francais", "anglais"],
+  quotidien: ["prix", "securite", "vol", "decalage", "sante-systeme", "manger-sain", "langue", "sante"],
+  valeurs: ["stabilite", "justice", "libertes", "expression", "egalite-genre", "droits-travail", "environnement", "air", "climat-prepare"],
+  style: ["hierarchie", "communication", "ponctualite", "decision", "pro-perso"],
+  climat: ["hiver", "ete", "doux", "soleil"],
+  villes: ["grande-ville", "ville-moyenne", "nature"],
+  enMots: ["anglais", "langue", "sante"],
+};
+
+// Le dossier d'un pays : une tuile par mesure demandée, dans cet ordre. Avec un quiz fini, celles qui comptent pour toi
+// portent ton avis ; les autres (et toutes, sans quiz) sont montrées sans jugement. Une mesure sans donnée n'a pas de tuile.
+export function tuilesDossier(paysId: string, liste: string[], etat: Etat | null, l: Ligne | null): Tuile[] {
+  const miennes = etat && l ? tuilesPays(l, etat) : [];
+  return liste.flatMap((m) => miennes.find((t) => t.mesure === m) ?? tuile(paysId, m, "info", etat) ?? []);
 }
 
 export type Priorite = { id: string; nom: string; emoji?: string; avis: Avis; valeur: string | null; unite: string | null };

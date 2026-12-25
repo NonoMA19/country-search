@@ -16,10 +16,10 @@ export const ETAPES_LIENS: { id: EtapeLien; titre: string; emoji: string }[] = [
 const ROLE: Record<string, { etape: EtapeLien; role: string }> = {
   visa: { etape: "visa", role: "Les règles officielles pour vivre et travailler dans ce pays." },
   pvt: { etape: "visa", role: "Le Programme Vacances-Travail, expliqué par France Diplomatie." },
-  cci: { etape: "emploi", role: "Le réseau des entreprises françaises sur place : utile pour viser un poste." },
+  cci: { etape: "emploi", role: "Le réseau des entreprises françaises sur place\u00a0: utile pour viser un poste." },
   conseils: { etape: "installer", role: "La sécurité et les alertes du moment." },
   consulat: { etape: "installer", role: "Les contacts de l’ambassade et des consulats de France." },
-  registre: { etape: "installer", role: "Te déclarer comme Français à l’étranger : utile en cas de crise ou pour voter." },
+  registre: { etape: "installer", role: "Te déclarer comme Français à l’étranger\u00a0: utile en cas de crise ou pour voter." },
   ufe: { etape: "installer", role: "Rencontrer d’autres Français sur place." },
   adfe: { etape: "installer", role: "Rencontrer d’autres Français sur place." },
 };

@@ -91,6 +91,21 @@ for (const mode of Object.keys(MODES)) {
   verifier(apres.length === 1 && apres[0] === nom, `résultat : la fiche affichée est ${apres.join(",")} au lieu de ${nom}`);
   const boxListe = await liste.boundingBox(), boxFiche = await page.locator("article:visible").first().boundingBox();
   verifier(boxListe.x + boxListe.width <= boxFiche.x, "résultat : la liste et la fiche ne sont pas côte à côte");
+  // Un second pays choisi pendant que la page remonte vers le premier : sa fiche s'ouvre quand même par le haut.
+  await page.evaluate(async () => {
+    const pause = (ms) => new Promise((f) => setTimeout(f, ms));
+    const boutons = document.querySelectorAll("nav[aria-labelledby=titre-classement] li button");
+    const milieu = document.getElementById("fiche-choisie").getBoundingClientRect().top + scrollY + 420;
+    scrollTo({ top: milieu, behavior: "instant" });
+    await pause(100);
+    boutons[1].click();
+    await pause(150);
+    scrollTo({ top: milieu, behavior: "instant" });
+    boutons[2].click();
+    await pause(1500);
+  });
+  const hautFiche = (await page.locator("#fiche-choisie").boundingBox()).y;
+  verifier(hautFiche > -5 && hautFiche < 100, `résultat : deux pays choisis coup sur coup, la fiche est à ${Math.round(hautFiche)} px`);
   await ctx.close();
 }
 {

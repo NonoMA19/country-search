@@ -12,8 +12,9 @@ export default function Compteur({ valeur, suite = "" }: { valeur: number; suite
   const affiche = useRef(0);
   useEffect(() => {
     const de = affiche.current;
-    if (mouvementReduit()) { affiche.current = valeur; return; }
     let image = 0;
+    // Réglage changé pendant un mouvement : on montre la valeur, pas le nombre où il s'est arrêté.
+    if (mouvementReduit()) { affiche.current = valeur; image = requestAnimationFrame(() => setVu(null)); return () => cancelAnimationFrame(image); }
     const depart = performance.now();
     const avancer = (n: number) => {
       const t = Math.min(1, Math.max(0, (n - depart) / 700));

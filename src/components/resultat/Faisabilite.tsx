@@ -1,15 +1,12 @@
 "use client";
 
-import { questionnaireFini } from "@/lib/parcours";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import Signe from "@/components/Signe";
 import Definition from "@/components/Definition";
 import LienOfficiel from "@/components/LienOfficiel";
-import { useSession } from "@/lib/memoire";
-import { LIBELLE_FIABILITE, NIVEAUX_PREUVE, budgetDe, completudePays, calculer, faisabilite, type Faisabilite, type Fiabilite, type NiveauPreuve, type VisaSimple } from "@/lib/moteur";
-import { trouverPays, type Pays } from "@/lib/pays";
+import { LIBELLE_FIABILITE, NIVEAUX_PREUVE, completudePays, type Faisabilite, type Fiabilite, type NiveauPreuve, type VisaSimple } from "@/lib/moteur";
 
 const MOT_NIVEAU: Record<NiveauPreuve, [string, string]> = {
   officiel: ["officielle", "officielles"],
@@ -95,32 +92,7 @@ export function VisaCourt({ v, paysId }: { v: VisaSimple; paysId: string }) {
         {v.points.map((x) => <li key={x} className="rounded-full bg-canvas px-2.5 py-1">{x}</li>)}
       </ul>
       {v.lien && <LienOfficiel url={v.lien.url} nom={v.lien.nom} className="mt-3" />}
-      <Link href={`/pays/${paysId}`} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-violet underline">Tout le détail dans le dossier du pays</Link>
+      <Link href={`/pays/${paysId}#partir`} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-violet underline">Tout le détail dans le dossier du pays</Link>
     </div>
   );
 }
-
-// Sur la fiche pays : la faisabilité pour toi, si tu as fait le quiz (lu dans ton navigateur, rien n'est envoyé).
-export function FaisabilitePourToi({ paysId }: { paysId: string }) {
-  const session = useSession();
-  const p: Pays | undefined = trouverPays(paysId);
-  if (!p) return null;
-  if (!session || !session.etat.profil.age) {
-    return (
-      <p className="mt-3 rounded-2xl border border-dashed border-bord p-4 text-sm text-encre-douce">
-        Fais le quiz pour voir ici les conditions que tu remplis déjà (âge, budget, nationalité). <Link href="/quiz" className="text-violet underline">Faire le quiz</Link>
-      </p>
-    );
-  }
-  const { etat } = session;
-  const budget = budgetDe(etat);
-  const ligne = calculer(etat).find((l) => l.pays.id === paysId);
-  return (
-    <div className="mt-3 rounded-2xl border border-bord bg-blanc p-4">
-      <p className="font-semibold">D’après tes réponses au quiz</p>
-      {ligne && questionnaireFini(etat) && <BadgeFiabilite f={ligne.fiabilite} paysId={ligne.pays.id} />}
-      <FicheFaisabilite f={faisabilite(p, etat.profil, budget)} />
-    </div>
-  );
-}
-

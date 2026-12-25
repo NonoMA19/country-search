@@ -389,5 +389,16 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 - Mesure (même quiz, 390 px) : 11,5 → environ 6 écrans, 1 274 → environ 670 mots.
 
 **Ce qui reste à faire**
-- Appliquer la même présentation au dossier du pays (`/pays/[id]`, 15 écrans au téléphone), en onglets.
 - Suisse : la donnée dit « On parle français », alors que la ville de référence est Zurich (germanophone) : à trancher.
+
+### 25 décembre 2026 : dossier du pays en onglets
+**Ce qui est fait** (même présentation que le résultat ; aucune donnée ni aucun calcul changé)
+- `/pays/[id]` : tes 3 chiffres (si le quiz est fini), 6 repères (`EnBref.tsx`), puis 4 onglets : Partir, Travailler, Vivre, S'installer. Composants dans `src/components/dossier/`. L'onglet suit l'adresse (`/pays/japon#vivre`, option `ancres` de `Onglets.tsx`), la barre reste en haut pendant la lecture ; sans JavaScript, tout est à la suite.
+- Une donnée = une tuile (`TuileChiffre`, option `dossier`), la phrase complète est dans la fenêtre du ⓘ ; `DOSSIER` (`src/lib/apercu.ts`) dit où va chaque mesure, et le test du moteur vérifie qu'aucune n'est oubliée. Avec un quiz fini, tes priorités et ton secteur sont signalés ; sans quiz, aucun jugement.
+- Portes d'entrée : âge, places, durée, argent en gros ; conditions complètes dans un volet. Culture au travail en curseurs, climat en températures, « Sur 100 € bruts, il te reste… ». Les liens officiels sont dans l'onglet où ils servent.
+- Mesure (Japon, 390 px, même quiz) : 16,5 → 2,5 à 4,5 écrans par onglet, 2 259 → environ 300 à 440 mots.
+- Corrigé sur le résultat (ordinateur) : un pays choisi dans la liste pendant que la page remontait s'ouvrait par le milieu de sa fiche.
+- `npm run e2e:dossier` : les 38 pays, 4 onglets, 320 à 1440 px, clavier, adresse, sans JavaScript.
+
+**Ce qui reste à faire**
+- L'onglet S'installer est presque vide : banque, carte SIM et logement ne sont écrits pour aucun pays.

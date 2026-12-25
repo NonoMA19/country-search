@@ -199,7 +199,9 @@ export default function Resultat() {
     setChoisi(id);
     requestAnimationFrame(() => {
       const fiche = document.getElementById("fiche-choisie");
-      if (fiche && (aller || fiche.getBoundingClientRect().top < 0)) fiche.scrollIntoView({ block: "start", behavior: mouvementReduit() ? "auto" : "smooth" });
+      if (!fiche || (!aller && fiche.getBoundingClientRect().top >= 0)) return;
+      // Dans la liste, tout de suite : la fiche a changé, et une remontée douce encore en cours ferait ignorer la suivante.
+      fiche.scrollIntoView({ block: "start", behavior: aller && !mouvementReduit() ? "smooth" : "instant" });
     });
   };
   // Au téléphone, en bas d'une fiche : passer au pays suivant du top 3.
