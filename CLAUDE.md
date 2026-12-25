@@ -402,3 +402,4 @@ Données de l'OMS (obésité des adultes, mesure « Manger sainement ») : CC BY
 
 **Ce qui reste à faire**
 - L'onglet S'installer est presque vide : banque, carte SIM et logement ne sont écrits pour aucun pays.
+- 9 villes à dessiner : prompts complets et plantes sans doublon dans `docs/illustrations-manquantes.md`. Génération automatique essayée le 25 décembre 2026 par le connecteur Vercel (AI Gateway, 5 $ offerts par mois, modèle `openai/gpt-image-2`, JPEG 1536x1024) : refusée, la connexion n'a pas accès à AI Gateway.
