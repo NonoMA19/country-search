@@ -38,7 +38,8 @@ const nommer = (urls: string[]) =>
 // La fenêtre est placée à la fin de la page (portail) : une pastille vit souvent
 // dans un paragraphe, et un paragraphe ne peut pas contenir de bloc.
 // « contexte » complète le nom lu par les lecteurs d'écran : toutes les pastilles ne s'appellent pas « Officiel ».
-export default function Pastille({ preuve, pays, contexte }: { preuve: Preuve; pays?: string; contexte?: string }) {
+// « compacte » : seulement le ⓘ, pour les tuiles de chiffres où la valeur doit rester seule en vue.
+export default function Pastille({ preuve, pays, contexte, compacte = false }: { preuve: Preuve; pays?: string; contexte?: string; compacte?: boolean }) {
   const [ouvert, setOuvert] = useState(false);
   return (
     <>
@@ -46,11 +47,13 @@ export default function Pastille({ preuve, pays, contexte }: { preuve: Preuve; p
         contenu={<><span className="font-semibold">{libelle(preuve)}{"\u00a0"}: </span>{EXPLICATION_TYPE[preuve.type]} Ouvre-la pour voir la source et la date.</>}
         activer={() => setOuvert(true)}
         haspopup="dialog"
-        className={`pastille-preuve relative ml-1 inline-flex min-h-7 max-w-full items-center gap-1 rounded-full border bg-violet-doux px-2.5 text-left align-middle text-[13px] font-semibold text-encre after:absolute after:-inset-x-2 after:-inset-y-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet ${STYLE[preuve.type]}`}
+        className={compacte
+          ? `pastille-preuve relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border bg-blanc after:absolute after:-inset-2 after:content-[''] ${preuve.type === "a-verifier" ? STYLE["a-verifier"] : "border-transparent"}`
+          : `pastille-preuve relative ml-1 inline-flex min-h-7 max-w-full items-center gap-1 rounded-full border bg-violet-doux px-2.5 text-left align-middle text-[13px] font-semibold text-encre after:absolute after:-inset-x-2 after:-inset-y-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet ${STYLE[preuve.type]}`}
         ariaLabel={`${libelle(preuve)} : voir la preuve pour ${contexte ?? preuve.titre}${pays ? `, ${pays}` : ""}`}
       >
-        {libelle(preuve)}
-        <Info aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-violet" />
+        {!compacte && libelle(preuve)}
+        <Info aria-hidden="true" className={`${compacte ? "h-4 w-4" : "h-3.5 w-3.5"} shrink-0 text-violet`} />
       </InfoBulle>
       {ouvert && createPortal(<Fenetre preuve={preuve} pays={pays} fermer={() => setOuvert(false)} />, document.body)}
     </>

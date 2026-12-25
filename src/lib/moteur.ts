@@ -1377,11 +1377,11 @@ export function faitMesure(paysId: string, mesureId: string, profil: Profil): st
 }
 
 // Seules les mesures liées à une de tes réponses parlent de toi : envie, projet, dilemme, autre élément du quiz, limite ou curseur.
-const origineQuiParle = (d: Detail) => /^(envie|objectif|dilemme|element|limite|reglage):/.test(d.origine) || d.origine === "langues";
+export const origineQuiParle = (d: Detail) => /^(envie|objectif|dilemme|element|limite|reglage):/.test(d.origine) || d.origine === "langues";
 const nomObjectif = (d: Detail) => quiz.objectifs[d.origine.split(":")[1]]?.nom ?? "ton projet";
 const personnel = (fait: string) => /^(Tu|Ton|Ta|Tes) /.test(fait);
 
-function preferenceDe(d: Detail, etat: Etat): string | undefined {
+export function preferenceDe(d: Detail, etat: Etat): string | undefined {
   if (!d.origine.startsWith("dilemme:")) return undefined;
   return optionChoisie(etat, d.origine.split(":")[1])?.preference;
 }

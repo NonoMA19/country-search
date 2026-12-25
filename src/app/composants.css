@@ -310,3 +310,11 @@
   .carte-reponse[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
   .btn-principal { border: 1px solid ButtonText; }
 }
+
+/* Le top 3 en haut du résultat : trois cartes à toucher. Choisie : contour violet épais et petite flèche vers la fiche. */
+@layer components {
+  .carte-podium { border-color: var(--bord); transition: border-color var(--d-selection) ease-out, box-shadow var(--d-selection) ease-out; }
+  .carte-podium:hover { border-color: var(--violet); }
+  .carte-podium[aria-pressed="true"] { border-color: var(--violet); box-shadow: 0 0 0 2px var(--violet), var(--ombre-douce); }
+}
+@media (forced-colors: active) { .carte-podium[aria-pressed="true"] { outline: 3px solid Highlight; } }

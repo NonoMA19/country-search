@@ -29,7 +29,7 @@ const CHUTES = [
   { x: 68, y: 4, t: 11, d: 0.7, s: 4.1 }, { x: 97, y: 30, t: 13, d: 1, s: 3.7 }, { x: 73, y: 20, t: 14, d: 0.4, s: 4 },
 ];
 
-function PaysageSimple() {
+export function PaysageSimple() {
   return (
     <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="scene-image">
       <circle cx="800" cy="250" r="74" fill="var(--jaune)" />
